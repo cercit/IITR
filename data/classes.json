@@ -149,8 +149,9 @@
    "notes": true,
    "words": 2074,
    "pdf": true,
-   "assignment": "done",
+   "assignment": "partly",
    "assignmentCounts": {
+    "Not started": 1,
     "Done": 1
    },
    "made": [
@@ -174,8 +175,9 @@
    "notes": true,
    "words": 2069,
    "pdf": true,
-   "assignment": "done",
+   "assignment": "partly",
    "assignmentCounts": {
+    "Not started": 1,
     "Done": 1
    },
    "made": []
@@ -214,8 +216,10 @@
    "notes": true,
    "words": 2064,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
+   "assignment": "open",
+   "assignmentCounts": {
+    "Not started": 1
+   },
    "made": []
   },
   {
@@ -275,8 +279,7 @@
     "Not started": 1
    },
    "made": [
-    "Usability-test-kit.md",
-    "Usability-test-kit.pdf"
+    "Usability-test-kit.md"
    ]
   },
   {
@@ -334,9 +337,9 @@
    "notes": true,
    "words": 2171,
    "pdf": true,
-   "assignment": "done",
+   "assignment": "partly",
    "assignmentCounts": {
-    "Done": 1
+    "Partly": 1
    },
    "made": []
   },
@@ -354,8 +357,10 @@
    "notes": true,
    "words": 2172,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
+   "assignment": "partly",
+   "assignmentCounts": {
+    "Partly": 1
+   },
    "made": []
   },
   {
@@ -474,7 +479,8 @@
    "pdf": true,
    "assignment": "partly",
    "assignmentCounts": {
-    "Partly": 1
+    "Not started": 1,
+    "Done": 1
    },
    "made": []
   },
@@ -492,13 +498,11 @@
    "notes": true,
    "words": 1973,
    "pdf": true,
-   "assignment": "partly",
+   "assignment": "open",
    "assignmentCounts": {
-    "Partly": 1
+    "Not started": 1
    },
-   "made": [
-    "cercit-strategy-canvas.md"
-   ]
+   "made": []
   },
   {
    "key": "22",
@@ -514,9 +518,9 @@
    "notes": true,
    "words": 1833,
    "pdf": true,
-   "assignment": "done",
+   "assignment": "partly",
    "assignmentCounts": {
-    "Done": 1
+    "Partly": 1
    },
    "made": []
   },
@@ -554,13 +558,12 @@
    "notes": true,
    "words": 2064,
    "pdf": true,
-   "assignment": "done",
+   "assignment": "partly",
    "assignmentCounts": {
-    "Done": 1
+    "Not started": 1,
+    "Partly": 1
    },
-   "made": [
-    "ai-pm-jd-skills-and-plan.md"
-   ]
+   "made": []
   },
   {
    "key": "24",
@@ -578,6 +581,7 @@
    "pdf": true,
    "assignment": "partly",
    "assignmentCounts": {
+    "Not started": 1,
     "Partly": 1
    },
    "made": []
@@ -616,13 +620,12 @@
    "notes": true,
    "words": 2176,
    "pdf": true,
-   "assignment": "done",
+   "assignment": "partly",
    "assignmentCounts": {
-    "Done": 2
+    "Not started": 1,
+    "Done": 1
    },
-   "made": [
-    "cercit-model-choice-cost-redteam.md"
-   ]
+   "made": []
   },
   {
    "key": "26",
@@ -638,13 +641,11 @@
    "notes": true,
    "words": 1933,
    "pdf": true,
-   "assignment": "done",
+   "assignment": "open",
    "assignmentCounts": {
-    "Done": 1
+    "Not started": 1
    },
-   "made": [
-    "cercit-metrics-and-prioritisation.md"
-   ]
+   "made": []
   },
   {
    "key": "27",
