@@ -7,11 +7,13 @@ Everything I need to run the same test with 3 to 5 people. Live app: https://own
 **Who:** someone who has ordered food in a group before (office lunch, flatmates, friends). Not someone who has seen the app.
 
 **What they need:**
+
 - Their own phone, with the app open in the browser
 - Their email open on the same phone (sign-in sends a 6-digit code)
 - About 20 minutes
 
 **What I need:**
+
 - My own phone, signed in, to play the friend who joins
 - This sheet (one copy per person) and a pen, or a notes app
 - A timer
@@ -55,7 +57,9 @@ After each task, ask:
 ## At the end
 
 > "What was the most confusing part?"
+
 > "What would you change first?"
+
 > "Would you use this for your next group order? Why or why not?"
 
 ## Sheet for each person
@@ -100,6 +104,11 @@ After each task, ask:
 | Problem | Task | How many people hit it | Severity (1–4) | Suggested fix |
 |---|---|---|---|---|
 | | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
+| | | | | |
 
 **3. Top three fixes**, ranked by severity × how many people hit it.
 
@@ -108,6 +117,7 @@ After each task, ask:
 ## Things to watch for
 
 These are places I suspect might trip people up. I won't point them out, just note if they happen:
+
 - Finding where to share the code (the "Show the code, link and QR" button)
 - Being asked for an address or mobile number before placing the order
 - Understanding "Lock the cart" before checkout
