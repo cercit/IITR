@@ -81,7 +81,7 @@
     "group": "Class 24 · Reimagining Products with AI"
    },
    {
-    "done": false,
+    "done": true,
     "id": "24.1",
     "text": "Prompt library: 3 recurring work tasks in Role–Context–Format, each tested once",
     "effort": "M"
@@ -119,7 +119,7 @@
     "effort": "M"
    },
    {
-    "done": false,
+    "done": true,
     "id": "21.1",
     "text": "Strategy critique of Spotify, PhonePe or Razorpay, in your own words first",
     "effort": "M"
@@ -137,31 +137,31 @@
     "effort": ""
    },
    {
-    "done": false,
+    "done": true,
     "id": "19.1",
     "text": "Spotify or Netflix funnel in Excel: CAC, LTV, LTV:CAC, with 10% what-ifs",
     "effort": "M"
    },
    {
-    "done": false,
+    "done": true,
     "id": "19.2",
     "text": "PhonePe A/B test design: hypothesis, metric, sample, guardrail",
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "18.1",
     "text": "30-day GTM plan (QuickFix or your product): segment, value, 3 channels, activation, metrics",
     "effort": "M"
    },
    {
-    "done": false,
+    "done": true,
     "id": "17.1",
     "text": "Pricing teardown: 6 real products, one per pricing model",
     "effort": "M"
    },
    {
-    "done": false,
+    "done": true,
     "id": "17.2",
     "text": "AI Career Coach Free / Pro / Premium tiers with upgrade triggers",
     "effort": "S"
@@ -173,13 +173,13 @@
     "effort": "M"
    },
    {
-    "done": false,
+    "done": true,
     "id": "15.1",
     "text": "Spotify TAM / SAM / SOM with every assumption written down",
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "15.2",
     "text": "Groww positioning statement",
     "effort": "S"
@@ -196,7 +196,7 @@
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "12.1",
     "text": "Journeys + data-flow diagrams for 3 products (Spotify, Swiggy, your product)",
     "effort": "M"
@@ -232,8 +232,8 @@
    {
     "done": false,
     "id": "W17.1",
-    "text": "Exercise 7, ZestCart capstone, parts 7A–7E: golden set, latency, cost, model choice",
-    "effort": "M"
+    "text": "Exercise 7, ZestCart capstone, parts 7A–7E: golden set, latency, cost, model choice (M) · 16 Nov: set up in `Workshop 2026-10-17 - LLM Selection/deliverable/zestcart-exercise.md`; you run Part A in a playground and fill the scores",
+    "effort": ""
    }
   ]
  },

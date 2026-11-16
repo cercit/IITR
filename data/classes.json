@@ -313,12 +313,13 @@
    "notes": true,
    "words": 2059,
    "pdf": true,
-   "assignment": "partly",
+   "assignment": "done",
    "assignmentCounts": {
-    "Not started": 1,
-    "Done": 1
+    "Done": 2
    },
-   "made": []
+   "made": [
+    "journeys-and-data-flows.md"
+   ]
   },
   {
    "key": "13",
@@ -372,11 +373,13 @@
    "notes": true,
    "words": 2030,
    "pdf": true,
-   "assignment": "open",
+   "assignment": "done",
    "assignmentCounts": {
-    "Not started": 1
+    "Done": 1
    },
-   "made": []
+   "made": [
+    "spotify-india-sizing-and-groww-positioning.md"
+   ]
   },
   {
    "key": "16",
@@ -412,11 +415,13 @@
    "notes": true,
    "words": 1975,
    "pdf": true,
-   "assignment": "open",
+   "assignment": "done",
    "assignmentCounts": {
-    "Not started": 1
+    "Done": 1
    },
-   "made": []
+   "made": [
+    "pricing-teardown-and-career-coach.md"
+   ]
   },
   {
    "key": "18",
@@ -432,11 +437,13 @@
    "notes": true,
    "words": 2067,
    "pdf": true,
-   "assignment": "partly",
+   "assignment": "done",
    "assignmentCounts": {
-    "Partly": 1
+    "Done": 1
    },
-   "made": []
+   "made": [
+    "cercit-30-day-gtm.md"
+   ]
   },
   {
    "key": "19",
@@ -452,11 +459,14 @@
    "notes": true,
    "words": 2084,
    "pdf": true,
-   "assignment": "open",
+   "assignment": "done",
    "assignmentCounts": {
-    "Not started": 1
+    "Done": 1
    },
-   "made": []
+   "made": [
+    "phonepe-ab-test-design.md",
+    "spotify-funnel-cac-ltv.xlsx"
+   ]
   },
   {
    "key": "20",
@@ -492,12 +502,13 @@
    "notes": true,
    "words": 1973,
    "pdf": true,
-   "assignment": "partly",
+   "assignment": "done",
    "assignmentCounts": {
-    "Partly": 1
+    "Done": 1
    },
    "made": [
-    "cercit-strategy-canvas.md"
+    "cercit-strategy-canvas.md",
+    "phonepe-strategy-critique.md"
    ]
   },
   {
@@ -576,11 +587,13 @@
    "notes": true,
    "words": 2015,
    "pdf": true,
-   "assignment": "partly",
+   "assignment": "done",
    "assignmentCounts": {
-    "Partly": 1
+    "Done": 1
    },
-   "made": []
+   "made": [
+    "prompt-library-3-work-tasks.md"
+   ]
   },
   {
    "key": "W 4 Oct",
@@ -708,11 +721,13 @@
    "notes": true,
    "words": 2006,
    "pdf": true,
-   "assignment": "open",
+   "assignment": "partly",
    "assignmentCounts": {
-    "Not started": 1
+    "Partly": 1
    },
-   "made": []
+   "made": [
+    "zestcart-exercise.md"
+   ]
   }
  ]
 }
