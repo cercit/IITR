@@ -33,25 +33,25 @@
     "group": "Class 26 · Metrics and Prioritisation"
    },
    {
-    "done": false,
+    "done": true,
     "id": "26.1",
     "text": "North star + 3 drivers + 2 counter metrics for your product",
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "26.2",
     "text": "AARRR table + HEART table for your product",
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "26.3",
     "text": "Prioritise 6 features: MoSCoW, then RICE",
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "26.4",
     "text": "Tinder download-drop root-cause analysis",
     "effort": "S"
@@ -60,19 +60,19 @@
     "group": "Class 25 · AI Strategy and Responsible AI"
    },
    {
-    "done": false,
+    "done": true,
     "id": "25.1",
     "text": "Compare 3 models (quality, TTFT, TTLT, cost) on Artificial Analysis for one AI feature",
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "25.2",
     "text": "Daily cost calculation at your volume, with the token sums shown",
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "25.3",
     "text": "5-test red-team list: jailbreak, injection, false premise, role-play, leakage",
     "effort": "S"
@@ -93,42 +93,18 @@
     "effort": "S"
    },
    {
-    "done": false,
-    "id": "24.3",
-    "text": "(optional) 8–10 page AI-tools experience document",
-    "effort": "L"
-   },
-   {
-    "done": false,
-    "id": "24.4",
-    "text": "(optional) ElevenLabs voiceover",
-    "effort": "S"
-   },
-   {
     "group": "Class 23 · AI Foundations for PMs"
    },
    {
-    "done": false,
+    "done": true,
     "id": "23.1",
     "text": "Collect 8–10 AI PM job descriptions (fintech first), list the skills and mark each have / learning / gap",
     "effort": "M"
    },
    {
-    "done": false,
+    "done": true,
     "id": "23.2",
     "text": "Turn the gaps into a crawl / walk / run plan",
-    "effort": "S"
-   },
-   {
-    "done": false,
-    "id": "23.3",
-    "text": "AI-industry table + mind map: rule-based, ML, deep learning, generative AI with examples",
-    "effort": "S"
-   },
-   {
-    "done": false,
-    "id": "23.4",
-    "text": "ARC puzzle screenshot",
     "effort": "S"
    }
   ]
@@ -137,7 +113,7 @@
   "title": "After the exam: Module 3 topics",
   "items": [
    {
-    "done": false,
+    "done": true,
     "id": "22.1",
     "text": "20 image prompts for one product visual, varying one setting each time, saved with outputs",
     "effort": "M"
@@ -149,7 +125,7 @@
     "effort": "M"
    },
    {
-    "done": false,
+    "done": true,
     "id": "21.2",
     "text": "Strategy canvas (8 fields) for your product",
     "effort": "S"
@@ -157,14 +133,8 @@
    {
     "done": false,
     "id": "20.1",
-    "text": "Finalise HireMate: remove \"DRAFT\" and check the 6–8 metrics",
-    "effort": "S"
-   },
-   {
-    "done": false,
-    "id": "20.2",
-    "text": "Explain a transformer to 4–5 people and note their questions",
-    "effort": "S"
+    "text": "Finalise HireMate: remove \"DRAFT\" and check the 6–8 metrics (S) · 16 Nov: metrics check passes (8); DRAFT stays until your survey responses and 5 interviews are in",
+    "effort": ""
    },
    {
     "done": false,
@@ -220,13 +190,7 @@
   "title": "Then: Module 2 tool skills (good for your CV)",
   "items": [
    {
-    "done": false,
-    "id": "14.1",
-    "text": "Recreate the Tiffin Track Scrum project in Jira: epics, pointed stories, one sprint, board, with screenshots",
-    "effort": "M"
-   },
-   {
-    "done": false,
+    "done": true,
     "id": "13.1",
     "text": "Work breakdown for one capability: epic → needs → scenarios → tasks → acceptance",
     "effort": "S"
@@ -253,30 +217,6 @@
     "id": "08.1",
     "text": "Design-thinking pass on one real process, for example car-loan document collection",
     "effort": "M"
-   },
-   {
-    "done": false,
-    "id": "07.1",
-    "text": "Join a beta programme, log first impressions, write a learnings note after 2–4 weeks",
-    "effort": "S"
-   },
-   {
-    "done": false,
-    "id": "05.1",
-    "text": "15 pain observations across three meals, over 3 days",
-    "effort": "S"
-   },
-   {
-    "done": false,
-    "id": "04.1",
-    "text": "ChatGPT user journey",
-    "effort": "S"
-   },
-   {
-    "done": false,
-    "id": "04.2",
-    "text": "Interview structure applied to the Google Maps case",
-    "effort": "S"
    },
    {
     "done": true,
