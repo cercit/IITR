@@ -4,7 +4,7 @@
   "url": "https://cercit.github.io/CERCIT_autoloan/", "linkText": "Open cercit"},
  {"short": "UPI Recover", "visual": "Wrong-payment recovery for PhonePe", "from": "PRD and sprint workshops", "status": "Live", "featured": true,
   "title": "UPI Recover", "story": "My own PRD for getting back money sent to the wrong UPI ID: persona, journey, RICE, eligibility rules, acceptance criteria, prototype and sprint plan.",
-  "url": "https://cercit.github.io/upi-wrong-payment-recovery/", "linkText": "Open the prototype"},
+  "url": "https://samsm.vercel.app/upi-wrong-payment-recovery/", "linkText": "Open the prototype"},
  {"short": "Module 4 prep", "visual": "Must reads + 3 timed mocks", "from": "Module 4 exam", "status": "Live", "featured": true,
   "title": "Exam prep site", "story": "The Module 4 syllabus condensed into must reads, with three mock exams in the real format: +4/−1 marking, a 90-minute timer and model answers.",
   "url": "https://samsm.vercel.app/pm-module4-prep/", "linkText": "Take a mock"},

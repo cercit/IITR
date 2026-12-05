@@ -11,7 +11,7 @@ MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid
 def page(name, title, body, script, libs=""):
     html = f"""<!doctype html>
 <html lang="en">
-<head>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
 {HEAD}<title>{title}</title>
 {libs}
 </head>
