@@ -8,11 +8,36 @@ V = "2"
 MARKED = '<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>'
 MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>'
 
+# SEO (audit 6 Dec 2026): public address, titles and descriptions per page
+ORIGIN = "https://samsm.vercel.app/IITR/"
+META = {
+    "index.html": ("Masai Classes: Product Management Notes and Projects | Sameer Mittimani",
+                   "Class-by-class notes, assignments and projects from the IIT Roorkee x Masai Future-Ready PM with Applied AI course, written in public by Sameer Mittimani."),
+    "projects.html": ("Projects Built While Learning PM | Masai Classes",
+                      "Projects from the Masai x IIT Roorkee PM course: cercit credit appraisal, UPI Recover PRD, exam prep site, Copilot-built games and more."),
+    "roadmap.html": ("Course Roadmap: Every Class and Workshop | Masai Classes",
+                     "Every class and workshop in the Masai x IIT Roorkee PM course, grouped by module, each with a readable note and PDF."),
+}
+LD = open(os.path.join(SITE, "tools", "schema-home.jsonld"), encoding="utf-8").read().strip()
+
+def seo(name, title):
+    title, desc = META.get(name, (title, ""))
+    url = ORIGIN + ("" if name == "index.html" else name)
+    tags = f'<title>{title}</title>\n'
+    if desc:
+        tags += f'<meta name="description" content="{desc}">\n<meta property="og:description" content="{desc}">\n'
+    if name != "class.html":  # class.html?id=N holds a different note per id: no single canonical
+        tags += f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n'
+    tags += f'<meta property="og:title" content="{title}">\n<meta property="og:type" content="website">\n<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">\n'
+    if name == "index.html":
+        tags += f'<script type="application/ld+json">{LD}</script>\n'
+    return tags
+
 def page(name, title, body, script, libs=""):
     html = f"""<!doctype html>
 <html lang="en">
 <head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
-{HEAD}<title>{title}</title>
+{HEAD}{seo(name, title)}
 {libs}
 </head>
 <body>
