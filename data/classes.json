@@ -291,7 +291,7 @@
    "module": 2,
    "workshop": false,
    "notes": true,
-   "words": 2175,
+   "words": 2167,
    "pdf": true,
    "assignment": "done",
    "assignmentCounts": {
@@ -311,7 +311,7 @@
    "module": 2,
    "workshop": false,
    "notes": true,
-   "words": 2059,
+   "words": 2051,
    "pdf": true,
    "assignment": "done",
    "assignmentCounts": {
@@ -333,7 +333,7 @@
    "module": 2,
    "workshop": false,
    "notes": true,
-   "words": 2171,
+   "words": 2163,
    "pdf": true,
    "assignment": "done",
    "assignmentCounts": {
@@ -371,7 +371,7 @@
    "module": 3,
    "workshop": false,
    "notes": true,
-   "words": 2030,
+   "words": 2022,
    "pdf": true,
    "assignment": "done",
    "assignmentCounts": {
@@ -413,7 +413,7 @@
    "module": 3,
    "workshop": false,
    "notes": true,
-   "words": 1975,
+   "words": 1967,
    "pdf": true,
    "assignment": "done",
    "assignmentCounts": {
@@ -435,7 +435,7 @@
    "module": 3,
    "workshop": false,
    "notes": true,
-   "words": 2067,
+   "words": 2059,
    "pdf": true,
    "assignment": "done",
    "assignmentCounts": {
@@ -457,7 +457,7 @@
    "module": 3,
    "workshop": false,
    "notes": true,
-   "words": 2084,
+   "words": 2065,
    "pdf": true,
    "assignment": "done",
    "assignmentCounts": {
@@ -563,7 +563,7 @@
    "module": 4,
    "workshop": false,
    "notes": true,
-   "words": 2064,
+   "words": 2066,
    "pdf": true,
    "assignment": "done",
    "assignmentCounts": {
@@ -705,7 +705,9 @@
    "assignmentCounts": {
     "Not started": 4
    },
-   "made": []
+   "made": [
+    "gamma-ai-pm-2027-content.md"
+   ]
   },
   {
    "key": "W 17 Oct",
@@ -728,6 +730,150 @@
    "made": [
     "zestcart-exercise.md"
    ]
+  },
+  {
+   "key": "29",
+   "num": 29,
+   "folder": "Class 29 - No-Code Foundations and Airtable",
+   "slug": "Class 29 - No-Code Foundations and Airtable",
+   "date": "2026-10-19",
+   "topic": "No-Code Foundations and Airtable",
+   "detail": "No-code choice, linked records, lookups and conditional rollups",
+   "portal": "29",
+   "module": 4,
+   "workshop": false,
+   "notes": true,
+   "words": 1924,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": []
+  },
+  {
+   "key": "30",
+   "num": 30,
+   "folder": "Class 30 - Building App UIs with Softr",
+   "slug": "Class 30 - Building App UIs with Softr",
+   "date": "2026-10-23",
+   "topic": "Building App UIs with Softr",
+   "detail": "Softr page and role plan, current-record filters and writeback tests",
+   "portal": "30",
+   "module": 4,
+   "workshop": false,
+   "notes": true,
+   "words": 1918,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": []
+  },
+  {
+   "key": "31",
+   "num": 31,
+   "folder": "Class 31 - APIs as a Product and n8n",
+   "slug": "Class 31 - APIs as a Product and n8n",
+   "date": "2026-10-26",
+   "topic": "APIs as a Product and n8n",
+   "detail": "API contracts, n8n automation, quotas and repeated-run checks",
+   "portal": "31",
+   "module": 4,
+   "workshop": false,
+   "notes": true,
+   "words": 1945,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": []
+  },
+  {
+   "key": "32",
+   "num": 32,
+   "folder": "Class 32 - First AI Agent in n8n",
+   "slug": "Class 32 - First AI Agent in n8n",
+   "date": "2026-10-30",
+   "topic": "First AI Agent in n8n",
+   "detail": "Bounded chat agents, structured output, fallbacks and human review",
+   "portal": "32",
+   "module": 4,
+   "workshop": false,
+   "notes": true,
+   "words": 1913,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": []
+  },
+  {
+   "key": "33",
+   "num": 33,
+   "folder": "Class 33 - AI App with Lovable and n8n",
+   "slug": "Class 33 - AI App with Lovable and n8n",
+   "date": "2026-11-02",
+   "topic": "AI App with Lovable and n8n",
+   "detail": "UI/backend contracts, webhooks, orchestration and live-run checks",
+   "portal": "33",
+   "module": 4,
+   "workshop": false,
+   "notes": true,
+   "words": 1925,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": []
+  },
+  {
+   "key": "34",
+   "num": 34,
+   "folder": "Class 34 - AI Product Strategy and Hugging Face",
+   "slug": "Class 34 - AI Product Strategy and Hugging Face",
+   "date": "2026-11-13",
+   "topic": "AI Product Strategy and Hugging Face",
+   "detail": "AI-added and AI-native strategy, Hugging Face model and dataset evaluation",
+   "portal": "34",
+   "module": 4,
+   "workshop": false,
+   "notes": true,
+   "words": 2363,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": []
+  },
+  {
+   "key": "35",
+   "num": 35,
+   "folder": "Class 35 - AI Safety, Privacy and Risk",
+   "slug": "Class 35 - AI Safety, Privacy and Risk",
+   "date": "2026-11-16",
+   "topic": "AI Safety, Privacy and Risk",
+   "detail": "Data handling, retrieval, hallucination checks and independent review",
+   "portal": "35",
+   "module": 4,
+   "workshop": false,
+   "notes": true,
+   "words": 2439,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": []
+  },
+  {
+   "key": "36",
+   "num": 36,
+   "folder": "Class 36 - AI App QA and Evaluations",
+   "slug": "Class 36 - AI App QA and Evaluations",
+   "date": "2026-11-20",
+   "topic": "AI App QA and Evaluations",
+   "detail": "Golden sets, evaluators, regressions, drift and app edge-case QA",
+   "portal": "36",
+   "module": 4,
+   "workshop": false,
+   "notes": true,
+   "words": 2341,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": []
   }
  ]
 }

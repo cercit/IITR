@@ -13,7 +13,7 @@
 ### The PM cycle, and work users never see
 The class showed the PM's work as a loop: discover customer problems, choose a strategy and define scope, build, test and launch, then measure and improve. Measures and complaints after launch send you back to discovery. **Stakeholders** are the people or teams whose needs, work or decisions affect the product, and the PM keeps them aligned.
 
-![Four connected parts of PM work](images/class1-01-pm-cycle.png)
+![Four connected parts of PM work](images/class02-01-pm-cycle.png)
 *Launch feeds learning. It does not end the PM's responsibility.*
 
 ```mermaid
@@ -97,7 +97,7 @@ flowchart TD
 5. Follow sales, but account for season and region before judging weak numbers.
 6. Fix failures, and roll back a bad release if needed.
 
-![AC customer journey and installation handoffs](images/class1-03-ac-journey.png)
+![AC customer journey and installation handoffs](images/class02-03-ac-journey.png)
 *The customer's task continues after payment.*
 
 The discovery side of the payments case: imagine five thousand complaints, four thousand nine hundred about payment failure. That shows a theme, not a cause. Split failures by credit card, debit card and UPI, and check whether a provider such as Razorpay is involved. That is **root cause analysis**.

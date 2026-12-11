@@ -1,6 +1,6 @@
 # Class 11: From research to requirements, PRD and user stories
 
-17 August 2026 · Arun Nandewal · portal title "Academic Session 11"; the long notes file calls it Class 9
+17 August 2026 · Arun Nandewal · portal title "Academic Session 11"
 
 ## The class in one minute
 
@@ -18,7 +18,7 @@ The first exercise asked the class to name the teams and say what each needs fro
 
 Developers need behaviour and integrations. Design needs the user problem. QA (quality assurance, the people who check that the product behaves as expected) needs conditions to test. Marketing needs messages and collateral (the material used to explain or sell the product). Leadership checks fit with business goals. Legal checks risk. Operations prepares fulfilment, support learns how to help users, sales needs the value story, and data needs measures. Sign-off means those people agree the work is clear enough to start.
 
-![From user problem to agreed and testable work](images/class9-01-document-chain.png)
+![From user problem to agreed and testable work](images/class11-01-document-chain.png)
 *The document chain: problem and evidence first, then concept note, PRD, stories and acceptance criteria.*
 
 ```mermaid
@@ -78,7 +78,7 @@ The problem template links three things: what the user cannot do, what that cost
 
 Goals state the outcome. Non-goals are problems deliberately left out so design, engineering and operations do not wander into side branches. The RedBus goal was finishing travel the same night or within 24 hours. Excluded: planned rescheduling, operator cancellations, travel on later dates, and shared arrangements such as cab-sharing with strangers. Non-goals are neutral boundaries, not a place to blame users.
 
-![Goals keep outcomes clear; non-goals bound this initiative](images/class9-02-scope-boundary.png)
+![Goals keep outcomes clear; non-goals bound this initiative](images/class11-02-scope-boundary.png)
 *Goals and non-goals together limit which solutions are worth considering.*
 
 ```mermaid
@@ -104,7 +104,7 @@ RedBus, step by step, with what the class actually did and what it did not.
 5. Review with each team: business for value, design for entry and clarity, engineering for dependencies, QA for failures, data for measures, operations and support for readiness.
 6. The recording stops here. The saved Word file goes further (a journey map, a GPS and ETA data flow, and a North Star of the share of tracking users who catch the bus), but that was prepared material, not taught live, and it shifts the focus from recovering after a miss to preventing the miss. That conflict was left open.
 
-![Proposed GPS and ETA flow with a reliability branch](images/class9-03-eta-dataflow.png)
+![Proposed GPS and ETA flow with a reliability branch](images/class11-03-eta-dataflow.png)
 *From the saved file, not the live class: location is validated, stored, turned into an ETA, and checked for reliability.*
 
 ```mermaid
@@ -132,7 +132,7 @@ The PRD checklist in the slides asks six questions: what problem, which user, wh
 
 User stories are checked with INVEST: Independent, Negotiable, Valuable, Estimable, Small. The slide's visible table omits the final T, so it was not shown. The slide's example for offline music listing needs an active Premium account, a download button on supported content, offline availability, sync when back online, and an error when storage is full. This is an illustration, not how the real service works.
 
-![Keep ease and effort scales separate](images/class9-04-priority-scales.png)
+![Keep ease and effort scales separate](images/class11-04-priority-scales.png)
 *In the Word exercise a higher number means easier; on an effort scale a higher number means more work.*
 
 Do not mix the two scales when ranking features. The saved file scored GPS tracking and an ETA calculator highest and chose them.

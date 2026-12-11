@@ -1,6 +1,6 @@
 # Class 12: Stakeholder management and finishing the PRD
 
-21 August 2026 · Arun Nandewal · portal title "Academic Session 12 - Stakeholder Management: Communication, Alignment & Case Study"; the long notes file calls it Class 10
+21 August 2026 · Arun Nandewal · portal title "Academic Session 12 - Stakeholder Management: Communication, Alignment & Case Study"
 
 ## The class in one minute
 
@@ -16,7 +16,7 @@
 
 The starting problem is the same: a traveller misses a booked bus and cannot find a quick alternative. The journey table puts each stage next to an action, a touchpoint (a place or channel where the user meets the product), a feeling, a pain and an opportunity. It is not a list of screens.
 
-![The journey includes uncertainty, price pressure and trust](images/class10-02-redbus-journey.png)
+![The journey includes uncertainty, price pressure and trust](images/class12-02-redbus-journey.png)
 *The useful opportunity comes from the pain at each step.*
 
 ```mermaid
@@ -41,7 +41,7 @@ The North Star for the feature was the percentage of people who used GPS/ETA and
 
 The other examples were teaching choices, not official company metrics: Amazon revenue as orders times average order value, Meta engagement, a course's placement outcome, and an airline's on-time arrival. The point on education was that the promised result is getting the intended job, not joining a class or leaving a rating. Ratings are subjective, so they explain problems but should not be the only primary measure.
 
-![Outcomes, direct drivers, supporting measures and failure checks](images/class10-03-metrics.png)
+![Outcomes, direct drivers, supporting measures and failure checks](images/class12-03-metrics.png)
 *A good primary result needs supporting evidence and a counter measure beside it.*
 
 ```mermaid
@@ -57,7 +57,7 @@ flowchart TB
 
 The first ChatGPT data-flow request stalled, so the instructor used DiagramGPT. He described what to draw, picked the participants (bus operators, GPS-equipped buses, location input, the ETA service and passengers) and the tool asked follow-up questions. Inputs were current location, route and stops, distance, historical travel, traffic and scheduled departures. Outputs went to the passenger app, an operator dashboard and notifications. If location data is missing, late or wrong, the user should be warned that the estimate may be unreliable.
 
-![Input, storage, calculation and a limited output](images/class10-04-dataflow.png)
+![Input, storage, calculation and a limited output](images/class12-04-dataflow.png)
 *A reliability question sits between calculating an ETA and showing it.*
 
 The case risks were dependence on a Google maps and GPS service, and users refusing location permission. The proposed fixes were storing offline maps and a banner explaining that location needs to be on. Neither was demonstrated, and offline maps alone cannot replace live vehicle location. User stories, epics and acceptance criteria were left for later sprint classes.
@@ -74,7 +74,7 @@ Misalignment is a chain: product defines something, engineering reads it differe
 
 Power is influence over the outcome; interest is involvement in this product. High power and high interest means manage closely. High power and low interest means keep satisfied. Low power and high interest means keep informed. Low power and low interest means monitor. These are communication choices, not a ranking of people, and a job title does not fix the position. The live discussion rated compliance interest low and designer power low where the slide said medium, so map each project afresh.
 
-![The four communication approaches in the power-interest matrix](images/class10-05-power-interest.png)
+![The four communication approaches in the power-interest matrix](images/class12-05-power-interest.png)
 *Low day-to-day interest can sit next to a power to block a release.*
 
 The instructor warned against managing every detail yourself: set expected outcomes and dates, agree owners and ask for early warnings when work slips. He still recommended daily contact with engineering and regular design and marketing reviews.
@@ -85,7 +85,7 @@ The instructor warned against managing every detail yourself: set expected outco
 
 Responsible does the work. Accountable owns the final outcome. Consulted gives input before a decision. Informed gets updates. The point is that the PM does not own every specialist task.
 
-![RACI makes four different relationships to work visible](images/class10-06-raci.png)
+![RACI makes four different relationships to work visible](images/class12-06-raci.png)
 *Doing the work and owning its result are different roles.*
 
 ```mermaid

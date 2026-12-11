@@ -30,7 +30,7 @@ The class brainstormed missing needs for Blinkit or Zepto: delivery estimates, t
 
 The statement that held up best was the stockout: the user cannot complete their regular grocery batch because some items are unavailable, so they must go to another platform. It names a failure and does not dictate the fix. Others were challenged. "Compare prices side by side" and "add products after ordering" were later classed as features. "Choose the best product on many criteria" was too broad. A search complaint lacked what was searched and what happened. The heuristic: a complaint that offers only one solution is often a feature in disguise. It is a way to challenge wording, not a test that proves a problem invalid. (One recap line in the captions reverses the rule. The repeated explanation and the Word document support this reading.)
 
-![Filter feedback before assigning product work](images/class4-02-feedback-filter.png)
+![Filter feedback before assigning product work](images/class05-02-feedback-filter.png)
 *Clarify what happened and who should act before choosing a solution.*
 
 ```mermaid
@@ -60,7 +60,7 @@ He argued for one accountable outcome per PM. Course certificates, applications,
 ### Persona: who are we solving for?
 A **persona** is a generalised picture of a target user segment. The instructor said it is not fiction and is based on user findings; the deck recommends interviews, surveys, analytics and regular revision. Four dimensions: **demographics** (age, location, occupation), **psychographics** (motivations, values, pains, gains), **tech proficiency** (devices, app habits, digital comfort) and **product-specific behaviour** (usage, touchpoints, struggles, alternatives).
 
-![Persona dimensions](images/class4-03-persona.png)
+![Persona dimensions](images/class05-03-persona.png)
 *A useful profile includes behaviour and outcomes, not only age and city.*
 
 Primary, secondary and tertiary personas mean majority, minority and occasional users. Two, at most three, is enough. The class sketches (Nykaa: women 20–30 primary; Zoom: professionals 25–35 primary) were illustrations, not distributions.

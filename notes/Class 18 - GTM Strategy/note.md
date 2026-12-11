@@ -1,6 +1,6 @@
 # Class 18: Go-to-market strategy
 
-11 September 2026 · Arun Nandewal · portal "Academic Session 18 - GTM Strategy"; the long notes file calls it Class 15
+11 September 2026 · Arun Nandewal · portal "Academic Session 18 - GTM Strategy"
 
 ## The class in one minute
 
@@ -20,7 +20,7 @@ Students proposed advertising, introductory prices, referrals, influencers, pick
 
 His concern was not that awareness is worthless, but that an answer made only of discounts and publicity stops before sustained use. A complete plan also says how the first customer gets value, how quality holds up and why they return when the offer ends.
 
-![The complete GTM chain](images/class15-01-gtm-chain.png)
+![The complete GTM chain](images/class18-01-gtm-chain.png)
 *Discovery connects to repeat value and feeds distribution again.*
 
 ```mermaid
@@ -61,7 +61,7 @@ A classroom table for a payments app showed how conversion (trying the feature o
 
 This is a qualitative illustration, not data about PhonePe. Define the event before comparing rates, since the class used "conversion" both for first trial and for purchase.
 
-![First use and repeat use answer different questions](images/class15-02-conversion-retention.png)
+![First use and repeat use answer different questions](images/class18-02-conversion-retention.png)
 *High initial interest can sit beside weak return behaviour.*
 
 ```mermaid
@@ -101,12 +101,12 @@ The illustrative Zomato funnel from the Word file and workbook (teaching figures
 
 40,000 ÷ 100,000 = 40% is progression, while 100,000 − 40,000 = 60,000 is the number who did not move on. The labels overlap (activation is first order, conversion is payment, and repeat behaviour appears too), so reconcile them before building such a model.
 
-![Read the illustrative funnel and its denominator](images/class15-03-zomato-funnel.png)
+![Read the illustrative funnel and its denominator](images/class18-03-zomato-funnel.png)
 *These counts are teaching figures. A low percentage alone does not tell you where to invest.*
 
 A second exercise (a productivity app, from the deck) shows the bottleneck idea. 100,000 visitors lead to 20,000 signups (20%), 3,000 activated (15%) and 600 paying (20%). Marketing spend of 300,000 rupees gives CAC of 300,000 ÷ 600 = 500. With estimated LTV of 2,400, LTV:CAC is 2,400 ÷ 500 = 4.8, although the slide labelled it 4:1. If a simpler onboarding lifted activation from 15% to 25% on the same 20,000 signups, activated users would be 5,000 and, with paid conversion held at 20%, payers would be 1,000 instead of 600. That is a hypothetical, not a result. The deck's point was to fix the activation bottleneck before spending another 10 lakh on marketing.
 
-![Fix the activation constraint before assuming more traffic is enough](images/class15-04-bottleneck.png)
+![Fix the activation constraint before assuming more traffic is enough](images/class18-04-bottleneck.png)
 *The improved counts hold signup volume and paid conversion constant.*
 
 The workbook's retargeting sheet has a trap. It applies the same 10% buy rate to every left-out group, and it costs 10 rupees per targeted person, which is a campaign cost per target, not CAC per paying customer. Its LTV figures also differ (350, 720 and 700 appear in separate places), so it supports no single winning segment.

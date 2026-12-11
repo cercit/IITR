@@ -28,7 +28,7 @@ The six measures named were adoption, engagement, repeat rate, revenue per custo
 
 Do not compare only with companies of your own size. A startup can change a giant's market and a giant can add a feature that threatens a startup, the David and Goliath point. The remark that such startups "closed overnight" was rhetorical and is unsupported. Also, user research and competitor research run in parallel. Customers name other products they use, which points your competitor research. A competitor feature you spot becomes a prototype to show users.
 
-![User and competitor research inform each other](images/class5-02-research-loop.png)
+![User and competitor research inform each other](images/class06-02-research-loop.png)
 *Neither stream has to finish before the other begins.*
 
 ```mermaid
@@ -67,7 +67,7 @@ From the five Blinkit candidates (stronger loyalty tiers, partner bundles, deepe
 
 A **dark store** is a fulfilment location for orders, not for browsing. **Cannibalisation** is one offer taking demand from another of your own. **Capex** is spending on long-lived assets. The conclusion was conditional: a separate "Bazaar" or "Weekly" flow could protect the fast-delivery promise better than mixing big slow orders into the core app. Two conflicts stand: the feature table already marks scheduled orders as present for Blinkit while recommending them as an opportunity, and the image says average order value rises while one spoken line said it would fall. The notes keep both unresolved.
 
-![SWOT for Blinkit's proposed bulk-order flow](images/class5-03-bulk-swot.png)
+![SWOT for Blinkit's proposed bulk-order flow](images/class06-03-bulk-swot.png)
 *A redraw of the class's generated analysis. It is not verified company data.*
 
 **Remember:** a feature table finds possibilities. The SWOT checks whether this company can actually deliver one.
@@ -81,7 +81,7 @@ flowchart TD
  B --> C["SOM: realistic obtainable share"]
 ```
 
-![Market scope narrows before a capture estimate](images/class5-04-market-scope.png)
+![Market scope narrows before a capture estimate](images/class06-04-market-scope.png)
 *Whole opportunity, service reach, realistic capture.*
 
 The deck added two methods: **top-down** (start with an industry number and narrow it) and **bottom-up** (users times price), with **triangulation** meaning check with more than one approach. Its Airbnb example worked as 20% of a $300 billion SAM giving $60 billion, a deck figure, with the share applied to the SAM and not the TAM.

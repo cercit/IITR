@@ -1,6 +1,6 @@
 # Class 17: Pricing, packaging and business models
 
-7 September 2026 · Arun Nandewal · portal "Academic Session 17 - Pricing, Packaging & Business Model Analysis"; the long notes file calls it Class 13
+7 September 2026 · Arun Nandewal · portal "Academic Session 17 - Pricing, Packaging & Business Model Analysis"
 
 ## The class in one minute
 
@@ -16,7 +16,7 @@
 
 A functional requirement is a feature or behaviour, for example "a user sends a one-to-one message to a contact". A non-functional requirement (NFR) states the quality conditions around it. PQRSTU gives six questions to ask of any action.
 
-![Six quality questions for a functional action](images/class13-01-pqrstu.png)
+![Six quality questions for a functional action](images/class17-01-pqrstu.png)
 *PQRSTU surrounds the useful action rather than adding unrelated features.*
 
 ```mermaid
@@ -41,7 +41,7 @@ How do you pick the number? Look at existing peaks, sale events or the biggest s
 
 The live example used a 100-rupee food order. Seventy goes to the restaurant and thirty stays with the platform. Delivery (10) and packaging (5) leave 15 before advertising. The final slide uses these figures; an earlier spoken version used 18 in costs and 12 left, so use one version consistently.
 
-![The final classroom money-flow example](images/class13-02-order-economics.png)
+![The final classroom money-flow example](images/class17-02-order-economics.png)
 *The platform fee changes one assumed contribution calculation. It does not show any real firm's profit.*
 
 ```mermaid
@@ -66,7 +66,7 @@ Value-based pricing asks what the outcome is worth to the customer. It needs cus
 
 Freemium gives a useful basic version free and charges for upgrades or limits. It must give a reason to upgrade, and the narration sometimes mixed it up with a free trial, which is time-limited. Usage-based charges by measured consumption such as transactions, API calls (requests between software), storage or compute. The slide said "X rupees per thousand API calls" with no X, so the lesson is to choose a unit that tracks customer value and can be measured.
 
-![Four questions, four pricing approaches](images/class13-03-pricing-models.png)
+![Four questions, four pricing approaches](images/class17-03-pricing-models.png)
 *Cost, value, entry and consumption are four different decisions.*
 
 **Remember:** each approach answers a different question, and none is best just because a famous company uses it.
@@ -75,7 +75,7 @@ Freemium gives a useful basic version free and charges for upgrades or limits. I
 
 The free-to-paid path runs from a free product to adoption, habit and then a premium upgrade. The slide examples were Canva assets, longer Zoom meetings and Notion collaboration features. Low marginal cost means serving one more user is cheap, not that the whole product was cheap to build. Ad-supported apps such as YouTube have a different payer: an advertiser, not the viewer.
 
-![A free tier must lead to experienced value and a meaningful upgrade](images/class13-04-free-to-paid.png)
+![A free tier must lead to experienced value and a meaningful upgrade](images/class17-04-free-to-paid.png)
 *Charging before the benefit is experienced can break the path.*
 
 Buying access, using the product and renewing are three different observations. The class gave forty Figma licences, unplayed games and unused gym memberships as examples of paying without using. A flat rate (one plan, one price) is simple. Tiers let customers pick a package, and good tiers reflect different needs with a clear upgrade path, not random feature differences. Price endings such as 299 versus 300 were discussed for perceived choice, but no test showed which converts better.

@@ -17,7 +17,7 @@ Here a **hypothesis** means the PM's expectation of what users should be able to
 
 Next, define five screens, each by what the user can do. The Uber illustration: enter source and destination, inspect prices and vehicles, track and contact the driver, give the trip code and follow the trip, pay and rate. For children, text alone will not explain investing, so the discussion used animation, familiar sweets and treats, and visible consequences. Several student proposals were reviewed (toys and a limited wallet, an animal video and investment categories, puzzles to earn coins). The selected one used sweets and water parks to show seasonal demand, then tracked changes. The coin-loss story in one sample prompt was a classroom device and not validated financial education.
 
-![From an activity to screens](images/class8-02-kid-flow.png)
+![From an activity to screens](images/class10-02-kid-flow.png)
 *The screens serve the learning activity. Adding screens does not by itself show learning.*
 
 ```mermaid
@@ -37,7 +37,7 @@ The first generation was not accepted. The instructor looked at the content, bro
 
 Export to Figma worked through the Export control, with advice to try one screen when selecting all failed. Preview shows desktop, tablet and mobile and offers a QR code for a phone. A 404 was fixed by enabling project sharing. If buttons do nothing, you may be looking at a static preview. Then select the right screens, right-click, choose Generate, then Instant prototype, and click through it. Animations and back or forward transitions can be wrong, so the PM states what should happen after each click and which screen follows. The instructor admitted several screens were still broken and asked learners to perfect the prototype and take its QR code to intended users. A working mock-up is not a production app or a validated MVP.
 
-![Prototype repair loop](images/class8-03-iteration.png)
+![Prototype repair loop](images/class10-03-iteration.png)
 *Name the broken action and its intended result, then regenerate and try again.*
 
 ```mermaid
@@ -62,7 +62,7 @@ Formats: **moderated** (researcher present) and **unmoderated** (user alone), **
 
 Moderating: do not point at the blue button or say which menu to click. Ask "What would you do next?" or "What does this mean?" When the participant asks what to do, ask what they would do if you were not there. **Moderator bias** is the researcher's behaviour changing what is observed, and **confirmation bias** is favouring evidence that supports your idea. Watch for clicks on non-interactive things, backtracking, hesitation and errors, and note feelings (confusion then relief is different from confident completion). Keep observation apart from interpretation.
 
-![Neutral observation](images/class8-04-observe.png)
+![Neutral observation](images/class10-04-observe.png)
 *The moderator's job is to find out whether independent success happens, and where it breaks.*
 
 | Avoid coaching | Ask instead | Tests |
@@ -88,7 +88,7 @@ flowchart TD
  A --> E["P3 minor: small inconvenience"]
 ```
 
-![Severity scale](images/class8-05-severity.png)
+![Severity scale](images/class10-05-severity.png)
 *Classify by what the problem prevents, then tie it to observed evidence.*
 
 **Remember:** collect measurable task outcomes plus an explanation grounded in what you saw.

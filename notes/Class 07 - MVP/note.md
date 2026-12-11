@@ -15,7 +15,7 @@ The opening scenario was zero-to-one: an unlaunched product, a founder who belie
 
 The second scenario removed the team. A solo founder has an AI daily-task tracker usable through Instagram, WhatsApp or LinkedIn (tasks like assignments, bookings, reminders and emails). The goal was the number of tasks successfully completed with the app. Not downloads, not followers, not nice comments. Students offered gym members, friends, local communities, influencers, a landing page and short demos. The instructor kept asking who the users are and where the founder would find them. The sharpest suggestion was vegetable or milk sellers who already send bills and chase payments on WhatsApp, because it ties the channel to a recurring task. It was not tested in class.
 
-![A tracker test must end in a completed useful task](images/class6-03-task-tracker.png)
+![A tracker test must end in a completed useful task](images/class07-03-task-tracker.png)
 *Reaching people is different from learning whether the intended task was completed.*
 
 ```mermaid
@@ -74,7 +74,7 @@ A campus delivery story had a student forward a delivery one-time password, a gu
 ### Failure stories and the ten MVP formats
 Juicero showed over-engineering: if a person can squeeze the packet by hand, the machine's extra value needs proof. Yik Yak showed harm and missing moderation at scale. Facebook Deals showed weak adoption (the deck) or confusion with Marketplace (the live talk). Hike lost focus after stickers drew interest. Foodpanda struggled with logistics, vendors and per-order economics. Stayzilla targeted smaller cities where hotels were not full, unlike the Airbnb shortage. Shorter comparisons (Justdial, Orkut, Yahoo, Paytm) were opinions, not failure histories.
 
-![Four checks that remain after an encouraging early signal](images/class6-05-failure-checks.png)
+![Four checks that remain after an encouraging early signal](images/class07-05-failure-checks.png)
 *Demand alone does not prove good operations, the right segment or lasting value.*
 
 ```mermaid
@@ -100,7 +100,7 @@ The deck listed ten MVP formats, and they overlap, so classify by the assumption
 | Physical | Small batch or form | Paperboat |
 | Community-led | Learn with a niche community | Notion |
 
-![Ten formats grouped as small tests of different assumptions](images/class6-04-mvp-formats.png)
+![Ten formats grouped as small tests of different assumptions](images/class07-04-mvp-formats.png)
 *Some formats measure interest, others deliver the outcome.*
 
 Dos and don'ts: one core problem and persona, early real feedback, low-cost or manual learning, enough to finish the useful action, measures set before launch. Avoid every feature in the first release, treating assumptions as facts, months of build before validation, polishing first, and launching without a feedback plan. Formal prioritisation was deferred. MoSCoW was named, but no scoring was taught.

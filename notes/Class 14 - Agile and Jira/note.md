@@ -1,6 +1,6 @@
 # Class 14: Agile in practice, Jira ceremonies and execution
 
-27 August 2026 · Sarvana Jaikumar (as written in the transcript header) · portal "Academic Session 14"; the long notes file is called Session 14
+27 August 2026 · Saravana Jaikumar (as written in the transcript header) · portal "Academic Session 14"; the long notes file is called Session 14
 
 ## The class in one minute
 

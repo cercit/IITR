@@ -17,7 +17,7 @@ The class opened by revisiting the Google Maps exercise from the previous class:
 
 A few words to keep apart. A **touchpoint** is a point where a person interacts with the product. A **pain point** is a specific difficulty in that experience. An **opportunity** is a problem the company could address. Keep the observed event and the inferred opportunity separate.
 
-![Interview conversation from comfort and context to an event, probing and closure](images/class3-01-conversation.png)
+![Interview conversation from comfort and context to an event, probing and closure](images/class04-01-conversation.png)
 *Follow-up questions grow out of what the user says.*
 
 ```mermaid
@@ -39,7 +39,7 @@ The class demonstrated with Blinkit. The weak version: "orders groceries and qui
 
 That detail opens different questions. A browsing session without a purchase could mean suitable snacks are missing, freshness is doubted, or the person simply likes browsing. Those are competing explanations to investigate, not findings.
 
-![Four different Blinkit contexts](images/class3-02-blinkit.png)
+![Four different Blinkit contexts](images/class04-02-blinkit.png)
 *One person, several use cases, including a visit that ends without a purchase.*
 
 ```mermaid
@@ -66,7 +66,7 @@ flowchart LR
  C --> D["Investigate context in search"]
 ```
 
-![Observation, context, pain point and opportunity kept separate](images/class3-05-evidence.png)
+![Observation, context, pain point and opportunity kept separate](images/class04-05-evidence.png)
 *An observed difficulty justifies an investigation. It does not establish a solution.*
 
 **Remember:** follow the user's own terms, compare what good looks like, and leave room for topics you missed.
@@ -81,7 +81,7 @@ The **Mom Test** is a way to avoid polite approval, even from someone kind. Talk
 | Specifics, not hypotheticals | Would you use this feature? | How do you solve it today? |
 | Stories, not approval | Is the idea good? | Tell me about a time you struggled |
 
-![Four groups of interview bias](images/class3-03-bias.png)
+![Four groups of interview bias](images/class04-03-bias.png)
 *Check the pressure a question creates, not only whether it sounds open.*
 
 The bias families from the class: **leading** (steers towards praise or blame), **solution** (puts your feature in the question), **confirmation** (assumes your belief is true, such as "older rural users don't use Instagram"), and **social desirability** (answering in a way that looks respectable, as with settling debts promptly). A **double-barrelled question** combines two questions that may need separate answers. **Jargon** means terms the person may not know. Recency and recall bias means treating what you just saw as universal.

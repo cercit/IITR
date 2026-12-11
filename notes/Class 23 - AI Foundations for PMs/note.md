@@ -1,6 +1,6 @@
 # Class 23: AI foundations for product managers
 
-28 September 2026 · Arun Nandewal · replacement lecture, the PDF in the folder is named "Class 24 - Re-imagining products with an AI Lens"
+28 September 2026 · Arun Nandewal · replacement lecture, the supporting slide deck retains its original Drive title, "Class 24 - Re-imagining products with an AI Lens"
 
 This class is on the Module 4 exam (31 Oct 2026). Material marked "in the slides, not taught live" is still in the exam syllabus.
 

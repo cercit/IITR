@@ -1,6 +1,6 @@
 # Class 19: Growth loops, product lifecycle and A/B testing
 
-12 September 2026 · Arun Nandewal · portal "Academic Session 19"; the long notes file calls it Class 16. The folder name mentions A/B testing, but the live class ended before reaching it. That material comes from the slide deck only and was not taught live.
+12 September 2026 · Arun Nandewal · Portal: Academic Session 19. The live class ended before the A/B testing segment. The supporting Drive deck covers that material.
 
 ## The class in one minute
 
@@ -16,7 +16,7 @@
 
 The class reused the illustrative Zomato funnel: 1,000,000 aware, 100,000 acquired (10%), 40,000 activated (40%), 8,000 converted (20%), 5,000 retained (62.5%) and 1,000 referring (20%). Each rate uses the previous stage as its base. The slide calls these figures illustrative, and it defines activation as first order and conversion as becoming a paying customer, which could overlap in a real system. Students first picked awareness because its loss is biggest, or conversion because it is closest to revenue. Neither is enough alone. A drop-off tells you where to investigate, not what to build.
 
-![Illustrative Zomato funnel with source counts and stage rates](images/class16-02-funnel.png)
+![Illustrative Zomato funnel with source counts and stage rates](images/class19-02-funnel.png)
 *Every percentage uses the stage immediately before it as the denominator.*
 
 Retargeting means contacting people who have already met the product. The class assumed 10 rupees per person contacted. Reaching the 900,000 who never became users costs 9,000,000 rupees (90 lakh), and the 60,000 who were acquired but never activated cost 6 lakh. These are contact costs, not the cost of acquiring each recovered customer. The first discussion used an LTV (customer lifetime value) of 350 rupees. Later homework changed that to 720 and also mentioned about 700 over a year with an average order of 200. Those are sensitivity cases, not one customer profile.
@@ -33,7 +33,7 @@ Sales-led growth (SLG) runs: lead, qualification (is this a fit?), discovery (wh
 
 A hybrid combines the two on purpose. For the security case, sales finds the account, a limited pilot proves value to the security team, and product use then spreads to more teams and supports renewal. Track qualified opportunities, closed-won over eligible opportunities, and pilots completed successfully, separately, since a customer can sign without adopting.
 
-![Product-led and sales-led paths meet in a hybrid enterprise journey](images/class16-03-growth-models.png)
+![Product-led and sales-led paths meet in a hybrid enterprise journey](images/class19-03-growth-models.png)
 *Sales can win the account while the product proves value and drives expansion.*
 
 ```mermaid
@@ -58,7 +58,7 @@ A funnel asks how users progress. A growth loop asks how one user's activity hel
 
 Marketplaces add a twist: you need both supply and demand, and a low commission does not help if restaurants, customers or reliable delivery are missing.
 
-![Three growth loops and their reinvested outputs](images/class16-04-growth-loops.png)
+![Three growth loops and their reinvested outputs](images/class19-04-growth-loops.png)
 *Every loop needs an output that creates the next input.*
 
 ```mermaid
@@ -85,7 +85,7 @@ The five stages and what a PM does in each:
 
 Product-market fit means the product meets a real need strongly enough to support continued use. Retirement is product work too, because paying users and customers with stored data cannot simply be abandoned.
 
-![Five lifecycle stages and their different PM priorities](images/class16-05-lifecycle.png)
+![Five lifecycle stages and their different PM priorities](images/class19-05-lifecycle.png)
 *The same growth tactic is not right at every stage.*
 
 The deck placed products in stages (for example Google Lens in introduction, YouTube in maturity, Stadia in retirement, and Indian examples such as Zepto, Paytm and Snapdeal). These are illustrations, and some are awkward, so use them for the priority lesson, not as status reports. The BCG matrix compares market growth with relative share: star (high, high), question mark (high growth, low share), cash cow (low growth, high share), dog (low, low). The instructor then drew a separate customer lens on excitement and innovation potential. The placements (AI models as stars, the metaverse as a dog) were opinion with no share data. A quadrant label is a discussion aid, not a measured diagnosis.
@@ -119,7 +119,7 @@ The A/B experiment brief below comes from the deck only.
 | Assignment | [ ] | Random, comparable groups |
 | Guardrails | [ ] | Failures, refunds, complaints, transaction value |
 
-![Randomized control and variant with primary metric and guardrails](images/class16-07-ab-test.png)
+![Randomized control and variant with primary metric and guardrails](images/class19-07-ab-test.png)
 *A difference in results starts the analysis. Reliability and side effects still matter.*
 
 ```mermaid

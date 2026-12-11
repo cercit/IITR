@@ -15,7 +15,7 @@ A learner asked how a prototype differs from an MVP (minimum viable product). Th
 
 The design-thinking recap was simple. Talk to users, define the pain point, consider options, build the most workable one, let users try it, then continue, change or discard. The image used empathise, define, ideate, prototype and test, and the Word table used "build" and "try" for the last two. The home-help example began with unreliable arrival, trouble finding help, trust over keys and inconsistent work. The need was reframed as availability when required for specified tasks. The business illustrations (laundry, childcare) were the instructor's, not verified claims about markets.
 
-![Prototype and MVP compared by the question and commitment in this class](images/class7-02-prototype-mvp.png)
+![Prototype and MVP compared by the question and commitment in this class](images/class09-02-prototype-mvp.png)
 *The distinction is about what you are testing and how much of the product must work.*
 
 ```mermaid
@@ -40,7 +40,7 @@ The deck's house analogy: a wireframe is the floor plan, a mockup is the interio
 
 A **mockup** can look real and still not respond to a tap. A prototype shows an experience without proving that real routing or payments are connected. The lecture rejected the idea that these terms mean HTML and CSS: the representation is not defined by technology.
 
-![User flow, wireframe, mockup and prototype answer different design questions](images/class7-01-design-stages.png)
+![User flow, wireframe, mockup and prototype answer different design questions](images/class09-01-design-stages.png)
 *Notice the question each representation is meant to answer.*
 
 **Fidelity** is the resemblance to the final product. Low fidelity uses boxes, lines and placeholder text and tests whether the structure is sensible. High fidelity uses real content, colour, spacing and brand detail. The class argued that low-fidelity work stays useful even when AI can make polished screens quickly, because you can discuss and change it cheaply on paper. The deck's spectrum runs: user flow, sketch, low-fidelity wireframe, mid-fidelity wireframe, high-fidelity mockup, interactive prototype, production product. One conflict stayed open. The lecture said interactive prototypes are high fidelity, while the deck's exercise accepts a low-fidelity wireframe for an early interaction question.
@@ -64,7 +64,7 @@ The task: a mobile experience for ordering chocolates for schoolchildren. Learne
 
 The class then asked what matters for chocolate: flavour, cocoa or sugar, allergens, brand, price, packaging, occasions, gifts, melting. These were possible considerations, not research findings. A user flow begins before the purchase screen: an occasion, craving, gift or appealing picture may create the wish to buy. An inspiration-led opening, compared with Pinterest, was offered as an alternative to a seller catalogue, with images leading to purchase options and a quick order path. The class did not prove it better. It also asked whether children would want such an app at all, and no test results were supplied.
 
-![Generic catalogue and inspiration-first opening as alternatives to investigate](images/class7-05-chocolate.png)
+![Generic catalogue and inspiration-first opening as alternatives to investigate](images/class09-05-chocolate.png)
 *The inspiration-led option was an idea from class, not a tested winner.*
 
 ```mermaid
@@ -91,7 +91,7 @@ Editing basics from the demo:
 - The deck added seven building blocks: frame, shape, text, image, component, group and auto layout. A **component** is a reusable element. **Auto layout** lets elements rearrange as content changes. A deck example changed ten buttons from 48 to 52 pixels (a 4-pixel change) once through a shared component instead of ten edits.
 - A prototype link follows trigger, action, destination: tap Start, navigate, reach the navigation screen.
 
-![Annotated Figma workspace with toolbar, layers, canvas and properties](images/class7-04-workspace.png)
+![Annotated Figma workspace with toolbar, layers, canvas and properties](images/class09-04-workspace.png)
 *Select the intended object in the hierarchy before changing its properties.*
 
 Slice and Motion were shown only briefly and not as complete workflows, and exact shortcut keys in the captions are unreliable.

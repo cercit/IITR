@@ -1,6 +1,6 @@
 # Class 15: Roadmaps, vision, market sizing and positioning
 
-31 August 2026 · Arun Nandewal · portal "Academic Session 15 - Market Analysis & Product Positioning"; the long notes file calls it Class 12
+31 August 2026 · Arun Nandewal · portal "Academic Session 15 - Market Analysis & Product Positioning"
 
 ## The class in one minute
 
@@ -27,7 +27,7 @@ Scope grows with seniority, as the instructor sketched it (not a hiring policy):
 
 Roadmap planning comes before sprint planning, and a sprint is a short work cycle, not a synonym for the whole roadmap.
 
-![Connect strategy to execution](images/class12-01-strategy.png)
+![Connect strategy to execution](images/class15-01-strategy.png)
 *Market and customer value guide direction; the roadmap turns a chosen outcome into coordinated delivery.*
 
 ```mermaid
@@ -73,7 +73,7 @@ Before detailed execution, ask whether the problem is worth solving, how many re
 
 The made-up counts were 100 Delhi schools, 40 reachable and 20 willing to use the service. The unit is schools, so multiplying by a per-student price needs a conversion to students first. Reach and willingness to buy are different filters. A safety feature does not tell you how many customers exist.
 
-![Market reach and acquisition](images/class12-02-market.png)
+![Market reach and acquisition](images/class15-02-market.png)
 *The market boundary, ability to serve and expected acquisition are three separate statements.*
 
 ```mermaid
@@ -93,7 +93,7 @@ For the Spotify AI music tutor exercise the class picked India, consumer sales, 
 
 Product positioning is how the customer should understand the product relative to alternatives. It answers who it is for, what problem or benefit it addresses and why choose it. The deck's formula: For [target customer] who [need], our product provides [primary benefit], unlike [alternative], because [differentiator]. Examples: Flipkart against traditional retail, INDmoney's single view against separate investment apps, Airbnb's local homes against hotels. These are teaching descriptions, not recommendations or checked product specs.
 
-![Positioning needs an alternative](images/class12-06-positioning.png)
+![Positioning needs an alternative](images/class15-06-positioning.png)
 *Say why a relevant customer should choose the product over an actual alternative.*
 
 Positioning moves as segments, features and competitors change, for example from an early bookstore to a wide marketplace. The deck's Groww exercise asked for a young first-time investor who is confused about starting, a benefit, a chosen alternative (another app, a bank or a savings account) and a defensible difference. No final answer was given.
@@ -112,7 +112,7 @@ The Spotify AI tutor numbers come from the deck, not the live India exercise, an
 
 The slides are inconsistent here: an earlier table says adoption is 5% of SAM, which would give 250 million × 5% = 12.5 million, not 3.75 million. The worked slide adds the extra 30% filter. State the intended funnel and denominator before using the figure.
 
-![Spotify assumptions funnel](images/class12-05-spotify.png)
+![Spotify assumptions funnel](images/class15-05-spotify.png)
 *Every multiplication needs a named denominator.*
 
 ```mermaid

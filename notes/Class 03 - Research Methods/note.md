@@ -13,7 +13,7 @@
 ### What research is for, and where evidence comes from
 Research gathers evidence about requirements, pain points, buying behaviour, expectations and the market. It can reject an attractive idea before the team spends time on it, and poor questions can make an unwanted feature look useful. The deck (a 37-page slide deck that came with this class) names four things to understand about a user: needs (stated problems), behaviour (actual actions), motivation (reasons) and attitude (perceptions). A stated need is only one of the four.
 
-![Needs, behavior, motivation, attitude](images/class2-02-four-lenses.png)
+![Needs, behavior, motivation, attitude](images/class03-02-four-lenses.png)
 *A stated need is only one part of understanding a user.*
 
 The class listed many kinds of research: user, market, competitor, customer, technical (can it be built?), product-market fit (does it suit its target market?) and financial viability (can it make money?). **Primary research** collects evidence first-hand through a new interview, observation or survey. **Secondary research** reuses what already exists: reports, reviews, academic work, public data. The class was inconsistent about your own company's analytics, calling it secondary in one list and primary in the live exercise. So describe how the data was collected and whether you are reusing it, instead of trusting the label.
@@ -44,7 +44,7 @@ Questions that were rejected, and why:
 
 A better student question asked how much people trust labels like Healthy, Diet and Diabetic-Friendly. The main question asked for the biggest concern on the last Swiggy order, with options for no concern, health impact, blood-sugar impact, delivery, packaging or quality, and another concern not listed. A respondent can then disagree with the PM. The "80% have no concern" remark was hypothetical, not a threshold.
 
-![Hypothesis, past event, alternatives and decision](images/class2-03-survey-logic.png)
+![Hypothesis, past event, alternatives and decision](images/class03-03-survey-logic.png)
 *"No concern" and "other concern" leave room for evidence the PM did not expect.*
 
 **Remember:** the answer options must allow your hypothesis to lose.

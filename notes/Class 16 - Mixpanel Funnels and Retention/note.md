@@ -20,7 +20,7 @@ The assignment asked for a short deck covering data-quality checks, a before-and
 
 A preview from his submission gave June figures read aloud: roughly 6,918 sessions, 4,900 reaching a listing, 1,700 a product page, 484 add-to-cart and 313 checkout, with July showing more product-page arrivals but a smaller share going on to the cart. These came from a presentation, not a spreadsheet we can check.
 
-![From a product question to a decision](images/class12-01-measurement-chain.png)
+![From a product question to a decision](images/class16-01-measurement-chain.png)
 *A decision comes after definitions and validation, not straight after receiving a file.*
 
 ```mermaid
@@ -42,7 +42,7 @@ The Titan journey runs home page, listing page (PLP, a collection of products), 
 
 An event is one recorded action. Properties are details attached to it. The instructor split them into app or device context (device type, operating system, app version, network, logged-in or anonymous) and product data (which screen, which button, product, price and currency, size, stock status, campaign). "Anonymous" does not mean "new customer": a returning customer may simply not be logged in. Names must be consistent, because two platforms calling the same thing by different field names make reconciliation hard.
 
-![An event has several different kinds of information](images/class12-02-event-anatomy.png)
+![An event has several different kinds of information](images/class16-02-event-anatomy.png)
 *Action, identity, context and product details are separate parts of one event.*
 
 A payload is the structured data sent for an event, often in JSON (named fields and values). ChatGPT produced sample payloads in the style of Google Analytics and CleverTap, and the class used a T-shirt selection to practise. The full output was not saved. A data dictionary explains what each column and event means, so you do not guess that every ID is a customer or every checkout flag means a finished checkout. The instructor also warned that an LLM reading a spreadsheet has not observed user behaviour: if an event was never recorded, the data cannot answer the question. His claims about automatic tracking, device IDs and personal data were broad, so treat them as questions to check for each app.
@@ -69,7 +69,7 @@ Mixpanel was previewed as a way to keep funnel views updated as events arrive, i
 
 The onboarding path is signup, mobile verification, PAN details (the Indian tax ID), KYC documents (know-your-customer checks), a KYC decision, then bank linking. KYC rejection is a branch to inspect, not a step every user passes. The investing path covers explore, stock or fund detail, buy order, payment and execution. People can browse before finishing KYC, so a single long funnel mixes populations and questions.
 
-![Separate onboarding from investing](images/class12-03-two-funnels.png)
+![Separate onboarding from investing](images/class16-03-two-funnels.png)
 *Notice the rejection branch and the difference between onboarding and repeat activity.*
 
 ```mermaid
@@ -105,7 +105,7 @@ Step rates are the next count divided by the previous one: 900 ÷ 1,000 = 90%, 7
 
 Then came the catch. The instructor corrected himself: the distinct IDs may be sessions, not people. So the right label for these numbers is "distinct IDs as described", until the dictionary says what the ID means. Sorting by count or alphabetically does not give the path either, since repeats and branches break a simple descending order. Also, a simple pivot does not prove the same people were followed from step to step.
 
-![Counting units and the danger of an attractive ratio](images/class12-04-counting-contract.png)
+![Counting units and the danger of an attractive ratio](images/class16-04-counting-contract.png)
 *Repeated actions and repeated visits change the denominator, so check the unit first.*
 
 ```mermaid

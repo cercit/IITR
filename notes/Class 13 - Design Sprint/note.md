@@ -1,6 +1,6 @@
 # Class 13: End-to-end sprint planning and roadmaps
 
-24 August 2026 · Arun Nandewal · portal "Academic Session 13", transcript titled "Workshop: End-to-End Design Sprint". Despite the title, the class is about delivery planning, not the five-day design sprint method. The long notes file calls it Class 11.
+24 August 2026 · Arun Nandewal · portal "Academic Session 13", transcript titled "Workshop: End-to-End Design Sprint". Despite the title, the class is about delivery planning, not the five-day design sprint method.
 
 ## The class in one minute
 
@@ -16,7 +16,7 @@
 
 The class opened with a wedding. The goal: a wedding on 24 February 2024, six hours long, 150 guests, planned over six months with a budget of 20 lakh rupees (an example, not advice). It split into three responsibilities: venue and caterer, guest list and travel, shopping and decoration. Under the venue came scenarios (two meals and a snack, date available, guests served) and tasks (check availability, check budget, merge the two families' guest lists, check venue capacity). Unknown room needs and transport created a dependency on the guest and travel work. A dependency is work or a condition another task needs before it can go ahead.
 
-![Wedding goal linked to responsibility, scenario and checking tasks](images/class11-02-wedding.png)
+![Wedding goal linked to responsibility, scenario and checking tasks](images/class13-02-wedding.png)
 *The venue-capacity task exists because it supports the guest and event requirements.*
 
 ```mermaid
@@ -43,7 +43,7 @@ The deck's goals were a 30% rise in offline session starts and a 15% fall in pre
 
 Scenarios for downloading included Wi-Fi, mobile data, switching networks, flight mode and a manual pause. Engineering tasks were the download API, on-device storage and preventing stored files from being copied out. Design needed mock-ups and marketing a campaign.
 
-![Subscription and app conditions, network conditions, download behaviour and validation](images/class11-03-offline.png)
+![Subscription and app conditions, network conditions, download behaviour and validation](images/class13-03-offline.png)
 *A feature needs conditions and failure behaviour, not just a Download button.*
 
 ```mermaid
@@ -64,7 +64,7 @@ Given/When/Then splits a case into a starting condition, an event and an expecte
 
 The house exercise (five bedrooms on 1,500 square feet, three master bedrooms) confused people because labels changed as the talk went on. The later clarification used three Amazon-style initiatives of different sizes: wishlisting, AI-enabled shopping (a hypothetical 2028 goal) and transaction security. Each can be an epic in its own context. A task such as "get material" means nothing until you know its parent; "improve load time by five seconds" must say whether that is screen, tap, API or database time.
 
-![Epic, user story, scenario and accountable task or output](images/class11-01-hierarchy.png)
+![Epic, user story, scenario and accountable task or output](images/class13-01-hierarchy.png)
 *Every low-level task needs a visible link to the larger user outcome.*
 
 The class wants a PRD clear enough that a colleague can follow the plan if the PM is absent. A sprint is a time-boxed set of work, two weeks in most examples (one caption said four months, likely a transcription error). A backlog is work waiting to be scheduled. Story points were once described as person-days; no shared estimation method was taught, so do not assume a conversion.
@@ -75,7 +75,7 @@ The class wants a PRD clear enough that a colleague can follow the plan if the P
 
 The task owner estimates the work, not the PM alone. The PM agrees tasks with the engineering lead, who assigns people in most organisations. A change request (CR) goes through the company's approval process. The class's advice: keep the sprint timebox, adjust what is inside it, and make the reason and impact visible to affected teams. Repeatedly adding work after a commitment destroys trust.
 
-![Change request, approval decision, impact and communicated replan](images/class11-06-changes.png)
+![Change request, approval decision, impact and communicated replan](images/class13-06-changes.png)
 *The changed commitment and its reason should be visible to affected teams.*
 
 ```mermaid
@@ -94,12 +94,12 @@ A buffer is a reasoned allowance for risk and testing, not padding. One clean ex
 
 Cost covers people's time, maintenance and the opportunity cost, the value of the work you give up. Build versus buy asks whether to create a capability or obtain one. Scope creep was shown with a washing analogy: you agree to wash clothes, then ironing and putting them in the wardrobe are added without a decision. Overpromising loses trust, and a needlessly long estimate hides poor understanding.
 
-![Scope, time and cost are connected delivery choices](images/class11-04-tradeoffs.png)
+![Scope, time and cost are connected delivery choices](images/class13-04-tradeoffs.png)
 *Holding one commitment fixed can force a change in the others.*
 
 A roadmap communicates direction, priorities and major milestones across teams. An execution plan records tasks, owners, estimates, dependencies and status.
 
-![Direction and major milestones compared with specific delivery commitments](images/class11-07-roadmap.png)
+![Direction and major milestones compared with specific delivery commitments](images/class13-07-roadmap.png)
 *Roadmap and execution tracking answer different questions.*
 
 The class ended with a sequencing exercise (interviews, competitor research, goals and metrics, concept note, PRD, prototype, samples to users, sprint planning, build, test plan, support documents, sales training, launch, measurement) and said there is no single right order.
