@@ -14,6 +14,7 @@ MODULES = [
     {"id": 2, "name": "Module 2", "range": [9, 14], "exam": "2026-09-19", "label": "Academic Sessions 9–14"},
     {"id": 3, "name": "Module 3", "range": [15, 22], "exam": "2026-10-10", "label": "Academic Sessions 15–22"},
     {"id": 4, "name": "Module 4", "range": [23, 28], "exam": "2026-10-31", "label": "Academic Sessions 23–28"},
+    {"id": 5, "name": "Module 5", "range": [29, 36], "exam": "2026-12-12", "label": "Academic Sessions 29–36"},
 ]
 
 def module_for(num, date):
