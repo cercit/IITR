@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 14: Agile and Jira | Masai PM Course Notes</title>
+<meta name="description" content="Class 14 notes, Agile and Jira (27 Aug 2026): Agile means bringing customer feedback in early, on small pieces of work, instead of building everything and...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-14-agile-and-jira/">
+<meta property="og:title" content="Class 14: Agile and Jira | Masai PM Course Notes">
+<meta property="og:description" content="Class 14 notes, Agile and Jira (27 Aug 2026): Agile means bringing customer feedback in early, on small pieces of work, instead of building everything and...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-14-agile-and-jira/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-08-27">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 14: Agile and Jira", "item": "https://samsm.vercel.app/IITR/classes/class-14-agile-and-jira/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-14-agile-and-jira/#article", "headline": "Class 14: Agile and Jira", "description": "Class 14 notes, Agile and Jira (27 Aug 2026): Agile means bringing customer feedback in early, on small pieces of work, instead of building everything and...", "url": "https://samsm.vercel.app/IITR/classes/class-14-agile-and-jira/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-14-agile-and-jira/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-08-27", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 14</span><span><time datetime="2026-08-27">27 Aug 2026</time></span><span>Module 2</span></div>
+    <h1>Agile and Jira</h1><p class="section-intro">Agile in practice: Jira ceremonies and execution</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2014%20-%20Agile%20and%20Jira/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>27 August 2026 · Saravana Jaikumar (as written in the transcript header) · portal "Academic Session 14"; the long notes file is called Session 14</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>Agile means bringing customer feedback in early, on small pieces of work, instead of building everything and finding out at the end.</li>
+<li>Five routines (called ceremonies) keep a team in step: backlog grooming, sprint planning, daily stand-up, sprint review and retrospective. Each has one job.</li>
+<li>Jira is the shared record of the work. Its board, backlog and timeline are views of it, and it does not replace conversation.</li>
+<li>A vague request becomes ready work only after it gets context, acceptance criteria, an epic and a team estimate. AI can polish the wording after the team decides what it means.</li>
+<li>Story points compare the size of work inside one team, and velocity records what that team really finishes. Use the history to push back on unrealistic plans.</li>
+</ul>
+<p>The three supporting documents the instructor mentioned (a ceremony deck, a Jira screenshot deck and a handout) were not saved with this class. The notes below follow the spoken account only.</p>
+<h2>Core ideas</h2>
+<h3>Waterfall versus Agile, using an exam-marking product</h3>
+<p>The running case was a product that marks exam answer sheets. An instructor creates a course and exam, uploads the question paper, confirms a rubric (the criteria used to judge an answer), and uploads answers. Handwritten answers must be turned into text with OCR (software that reads text from an image). Several AI models then grade each answer as a "council", a supervisor combines their marks and confidence, low-confidence cases go to a human, and reports are produced.</p>
+<p>In the waterfall comparison you write the whole requirements document, build the product, test it, and only then let the customer see it. If the customer wants something different, the document, build and tests all repeat. Organisations still use waterfall, so it is not extinct. The lesson is the cost of discovering a misunderstanding late.</p>
+<p>Agile starts by asking which parts could make or break the product. Here that is reading handwriting and grading reliably. If handwriting cannot be read, a handwritten-exam product fails. If a human must recheck almost everything (the 95% figure was a hypothetical), it delivers no benefit. So build and test those two parts first with varied handwriting samples and a confirmed rubric, show the client early, then do question structuring, setup and reports. Integration is still real work, and early feedback plus fixed-price contracts can lead to scope disputes, so boundaries need attention.</p>
+<pre class="mermaid">flowchart TD
+ A[Evaluation product] --&gt; B[Can handwriting be read?]
+ A --&gt; C[Can grading be trusted?]
+ B --&gt; D[Samples and client feedback]
+ C --&gt; D
+ D --&gt; E[Structure questions, confirm rubric]
+ E --&gt; F[Setup, reports, integration]
+</pre>
+<p><strong>Remember:</strong> test the uncertainty that could sink the product first, and keep integration and scope visible.</p>
+<h3>Measurable acceptance and spikes</h3>
+<p>"OCR the answer sheets" is too vague. Break the PDF into pages, map content to question numbers, extract a block per question and flag low-confidence text for human reading. "Grades correctly" is also too vague. The class suggested a gold set (reference examples with agreed answers), for instance thirty scripts marked by the instructor, and agreement within one mark. The rule for larger differences was cut off in the transcript. Scores should cite the rubric point and record the model and prompt version used, so every result can be traced.</p>
+<p>A spike is a time-boxed investigation whose output is a decision. Examples: can an open model read the sample handwriting well enough, do three grading models beat one on the gold set, and what does an eighty-script exam cost in tokens (the units AI models charge by). No duration, result or price was given.</p>
+<p>Two human decisions are required: approving the rubric, and reviewing low-confidence grading. Unclear handwriting is flagged separately. Confidence in reading the text is not the same as confidence in the grade. Invisible platform work (login permissions, storage, audit records, logging, cost controls) belongs in the backlog too.</p>
+<p><strong>Remember:</strong> specify the sample, the measurement and the acceptable evidence, and use a spike when the answer is unknown.</p>
+<h3>Sprints and the five ceremonies</h3>
+<p>A sprint is a fixed block of time, two weeks in the examples. If work is unfinished, the period still ends. The list is agreed at the start; if urgent work arrives, something else leaves. Something working that you can show a customer should exist at the end.</p>
+<p>With a few people in one room everyone knows what is happening. With many people or sites, two engineers duplicate work, an almost-done ticket sits for weeks and a dependency goes unspoken. The routines fix that, and each has one question.</p>
+<table>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Question it answers</th>
+<th>Audience and length (class example)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grooming</td>
+<td>Is the work clear enough to start?</td>
+<td>Team, during the current sprint</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Can we finish this selection?</td>
+<td>People doing the work, 1–2 hours on day one</td>
+</tr>
+<tr>
+<td>Stand-up</td>
+<td>Who is stuck, and what dependency needs help?</td>
+<td>Team, 15 minutes daily</td>
+</tr>
+<tr>
+<td>Review</td>
+<td>Did we build the right thing?</td>
+<td>Stakeholders and team, about 1 hour</td>
+</tr>
+<tr>
+<td>Retrospective</td>
+<td>How can we work better together?</td>
+<td>Team only, about 45 minutes</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart LR
+ A[Refine future work] --&gt; B[Plan current sprint]
+ B --&gt; C[Work and daily unblock]
+ C --&gt; D[Review with stakeholders]
+ D --&gt; E[Team retrospective]
+ E --&gt; A
+</pre>
+<p><strong>Remember:</strong> ask what each routine decides or changes, not whether a meeting took place.</p>
+<h3>Jira vocabulary and the Tiffin Track case</h3>
+<p>An issue is any unit of work in Jira (feature, bug, chore). A story is work written from the user's view. An epic groups related stories. The backlog holds possible future work, not yet committed. A blocker is an obstacle that stops work, such as waiting on an outside party; it is not a person.</p>
+<p>The case was Tiffin Track: students pre-order campus lunch the night before, pick a 15-minute pickup slot and pay in the app. It started with four engineers and one canteen, then grew to forty campuses and five squads (the transcript gives conflicting headcounts). Four epics: Ordering, Payments and Refunds, Notifications and Vendor Console.</p>
+<p>Jira was described as a database of work with board, backlog and timeline views. If a meeting reaches a decision and the ticket does not change, the next person cannot act on it. The demo used a free account, the Scrum template, a team-managed space (less admin than company-managed), project key TFN, story points instead of hours, and five statuses: Backlog, Ready for Sprint, In Progress, In Review, Done.</p>
+<p><img alt="The five-column work board" src="../../notes/Class%2014%20-%20Agile%20and%20Jira/images/session14-05-board.png">
+<em>Work moves left to right; stand-up attention starts near the right to help items finish.</em></p>
+<p><strong>Remember:</strong> learn the hierarchy and the customer workflow before treating a board as a delivery system.</p>
+<h3>Grooming a vague request</h3>
+<p>The raw backlog held lines like "users want to save favourites", "make search better" and "can we do dinner too?". Grooming means asking what the user needs, writing a title and story, adding observable acceptance criteria, choosing the epic, estimating and keeping the request's origin. Only then does the ticket go to Ready for Sprint.</p>
+<p><img alt="From one-line request to ready work" src="../../notes/Class%2014%20-%20Agile%20and%20Jira/images/session14-03-refinement.png">
+<em>AI improves the wording after people decide the behaviour and edge cases.</em></p>
+<p>The "make search better" example used meaning-based search (semantic search), where "bhindi" and "lady's fingers" find the same item. The pointers were: the wanted item in the first three results, results in two to three seconds, and accurate multilingual input. A student asked whether multilingual support is feasible. The instructor agreed the demo assumed it. If it does not exist, create separate work to decide the languages, translation service and how input reaches the search. Writing a criterion does not create a capability.</p>
+<p><strong>Remember:</strong> a polished story helps only when the requirement is understood and its dependencies are real.</p>
+<h3>Planning, points, velocity, stand-up and review</h3>
+<p>Story points size work relative to a small known task called one, using steps like 1, 2, 3, 5, 8, and counting effort, complexity and uncertainty. The same task is the same size for a senior and a newcomer. Points are not hours and not a measure of a person. Velocity is the points one team actually finishes per sprint, so do not compare teams by it.</p>
+<p>In planning, create the sprint, drag in prepared items, assign owners, check the point total against history, and start. The example history was 26, 29, 32 and 36 points over sprints 11 to 14. The instructor said 38 was a fair next discussion and 50 was not, since a team that keeps committing fifty and finishing thirty is making an unreal plan. The 38 is a judgement, not a forecast.</p>
+<p>At stand-up, the board is the agenda, walked from right to left so nearly finished work is completed first. A weak update lists tickets. A good one says that TFN-43 has waited since Tuesday for payment-gateway test credentials, the vendor has not replied, and a named person with vendor access will chase it by a deadline. Two blocked days in a ten-day sprint is one fifth, or 20%, of the period. The review shows working Done items to stakeholders and collects reactions. The retrospective, held with the team only, covers what helped, what did not, and what to change.</p>
+<p><strong>Remember:</strong> completed work is evidence, a desired number is not; name the blocked work, the action owner and the next step.</p>
+<h2>Worked example</h2>
+<p>The favourites request, TFN-51, from raw line to ready work.</p>
+<ol>
+<li>Capture the line "users want to save favourites" in the backlog, uncommitted.</li>
+<li>Clarify the benefit: reorder a usual meal without browsing the menu.</li>
+<li>Settle the product decisions: a past order can be saved; at most five favourites; adding a sixth drops the oldest; favourites appear on the home screen with one-tap reorder; an item not on today's menu shows as unavailable rather than hidden.</li>
+<li>Title it "Save up to five favourite meals and reorder them from the home screen", link it to Ordering, give it five points, move it to Ready for Sprint, and keep a note of where the request came from.</li>
+<li>Try Jira's AI writing help to expand the story, then check it kept the team's criteria. The assistant's name was garbled in the captions.</li>
+<li>Compare the planned sprint with recent completed work, then take the item through In Progress, In Review and Done, surfacing blockers early.</li>
+</ol>
+<p>Applied to car loans: a request such as "make dealer payout faster" is the same kind of raw line. Grooming asks which dealers, which step is slow, what counts as paid, and what happens if the bank account check fails. The ticket also gets an owner for the bank-integration dependency. If an AI step suggests dealer risk flags, run a spike on a set of past files first instead of promising the feature.</p>
+<h2>Frameworks to reuse</h2>
+<p>Refine a raw request:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Blank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origin</td>
+<td>Where did the request come from?</td>
+</tr>
+<tr>
+<td>User and need</td>
+<td>Who wants what, and why?</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>A clear outcome</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>Observable behaviour and edge cases</td>
+</tr>
+<tr>
+<td>Parent</td>
+<td>Which epic?</td>
+</tr>
+<tr>
+<td>Estimate</td>
+<td>Team-relative points</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Ready only once clear</td>
+</tr>
+</tbody>
+</table>
+<p>Board status meanings: Backlog (possible, may be raw), Ready for Sprint (clear enough to start), In Progress (ideally one item per person), In Review (built, awaiting a check), Done (meets the agreed definition of done and can be shown).</p>
+<p><img alt="The repeating delivery rhythm" src="../../notes/Class%2014%20-%20Agile%20and%20Jira/images/session14-04-rhythm.png">
+<em>Prepare future work during the current cycle; product feedback and process learning feed the next one.</em></p>
+<h2>Self-test</h2>
+<ol>
+<li>Why test handwriting recognition early in the exam-marking product?</li>
+<li>Name four things "users want favourites" needs before it can go to Ready for Sprint.</li>
+<li>Are five story points five hours?</li>
+<li>What is the difference between an issue and a blocker?</li>
+<li>A team finished 26, 29, 32 and 36 points. A stakeholder asks for 50 next sprint. What do you do?</li>
+</ol>
+<p><strong>Answers</strong></p>
+<ol>
+<li>Failure there would invalidate the product, so the risk comes first.</li>
+<li>Any four of: user and context, a clear title, acceptance criteria with edge cases, an epic, an estimate, and the origin of the request.</li>
+<li>No. Points are relative size within one team, covering effort and uncertainty, with no fixed hours conversion.</li>
+<li>An issue is a Jira work record; a blocker is the obstacle stopping work, which can be flagged on an issue.</li>
+<li>Use actual completion as evidence and discuss availability and uncertainty. The class discussed about 38, not 50.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Create a free Jira account and reach the workspace.</li>
+<li>Recreate the Tiffin Track setup: team-managed Scrum project with key TFN, epics, the five statuses, backlog, story-point estimation and a sprint workflow.</li>
+<li>Practise refining stories, planning a sprint, flagging blockers and recording what changes after a retrospective.</li>
+<li>Repeat the setup for a second, hypothetical project so the tool feels familiar.</li>
+</ul>
+<p>No deadline, submission format or rubric was given. The instructor said the three reference documents would be shared in chat.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-13-design-sprint/"><small>← Previous</small><b>Design Sprint</b></a><a href="../class-15-market-analysis-and-positioning/"><small>Next →</small><b>Market Analysis and Positioning</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

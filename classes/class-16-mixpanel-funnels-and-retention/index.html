@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 16: Mixpanel Funnels and Retention | Masai PM Course Notes</title>
+<meta name="description" content="Class 16 notes, Mixpanel Funnels and Retention (4 Sep 2026): A product journey becomes measurable when important actions are recorded as named events, with...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-16-mixpanel-funnels-and-retention/">
+<meta property="og:title" content="Class 16: Mixpanel Funnels and Retention | Masai PM Course Notes">
+<meta property="og:description" content="Class 16 notes, Mixpanel Funnels and Retention (4 Sep 2026): A product journey becomes measurable when important actions are recorded as named events, with...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-16-mixpanel-funnels-and-retention/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-09-04">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 16: Mixpanel Funnels and Retention", "item": "https://samsm.vercel.app/IITR/classes/class-16-mixpanel-funnels-and-retention/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-16-mixpanel-funnels-and-retention/#article", "headline": "Class 16: Mixpanel Funnels and Retention", "description": "Class 16 notes, Mixpanel Funnels and Retention (4 Sep 2026): A product journey becomes measurable when important actions are recorded as named events, with...", "url": "https://samsm.vercel.app/IITR/classes/class-16-mixpanel-funnels-and-retention/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-16-mixpanel-funnels-and-retention/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-09-04", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 16</span><span><time datetime="2026-09-04">4 Sep 2026</time></span><span>Module 3</span></div>
+    <h1>Mixpanel Funnels and Retention</h1><p class="section-intro">Events, funnels and retention</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2016%20-%20Mixpanel%20Funnels%20and%20Retention/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip todo">Assignment to do</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>4 September 2026 · Arun Nandewal · portal "Academic Session 16 - Workshop: Mixpanel Mastery, Funnels and Retention". The title mentions retention, but this recording does not show a retention report or calculate a retention rate. Mixpanel itself was only previewed; setup was left for later sessions.</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>A product journey becomes measurable when important actions are recorded as named events, with extra details called properties. A tool can only analyse what someone captured.</li>
+<li>Decide what you are counting before you count: an event row, a session (one visit) and a person are three different units.</li>
+<li>A funnel lists events in the order of the real journey. Sorting alphabetically or by biggest count does not give you that order.</li>
+<li>Keep onboarding (done once) apart from repeat investing, because they answer different questions about different people.</li>
+<li>AI can draft an analysis, but the PM must explain the fields, reproduce the numbers and defend the conclusion.</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Start from a business question, not a column</h3>
+<p>The class opened with a practical interview case: Titan, a watch and accessories retailer, had redesigned its product listing page. Discovery improved, yet July revenue was below expectations. A delivery-date experiment had begun in July and support tickets were another thing to check. Saying "page views went up" does not answer why revenue fell. More people may reach the product page while fewer go on to the cart, and the PM has to find which step, which people and which conditions.</p>
+<p>The assignment asked for a short deck covering data-quality checks, a before-and-after funnel, conversion, average order value, availability, errors and speed, three to five segments, acquisition and first-session cohorts (a cohort is a group with a shared starting condition), an experiment assessment, three priority actions, a mini-PRD and a roadmap. The instructor said a team of three spent about two and a half days on his own version, using Claude. The advice was to judge the scope honestly and say so if you need more time. The actual brief and data files are not saved here.</p>
+<p>A preview from his submission gave June figures read aloud: roughly 6,918 sessions, 4,900 reaching a listing, 1,700 a product page, 484 add-to-cart and 313 checkout, with July showing more product-page arrivals but a smaller share going on to the cart. These came from a presentation, not a spreadsheet we can check.</p>
+<p><img alt="From a product question to a decision" src="../../notes/Class%2016%20-%20Mixpanel%20Funnels%20and%20Retention/images/class16-01-measurement-chain.png">
+<em>A decision comes after definitions and validation, not straight after receiving a file.</em></p>
+<pre class="mermaid">flowchart TD
+ A[Business question] --&gt; B[Map the journey]
+ B --&gt; C[Define events and properties]
+ C --&gt; D[Capture and validate data]
+ D --&gt; E[Choose identity and counting unit]
+ E --&gt; F[Build ordered funnels]
+ F --&gt; G[Find segments and causes]
+ G --&gt; H[Choose action and check outcome]
+</pre>
+<p><strong>Remember:</strong> more discovery can hide leakage later in the journey, so follow the steps all the way down.</p>
+<h3>Events, properties and the data dictionary</h3>
+<p>The Titan journey runs home page, listing page (PLP, a collection of products), product page (PDP, one selected product), cart, checkout, payment. The class kept "started", "submitted", "failed" and "completed" apart, since reaching checkout is not an order and a cart addition is not a payment.</p>
+<p>An event is one recorded action. Properties are details attached to it. The instructor split them into app or device context (device type, operating system, app version, network, logged-in or anonymous) and product data (which screen, which button, product, price and currency, size, stock status, campaign). "Anonymous" does not mean "new customer": a returning customer may simply not be logged in. Names must be consistent, because two platforms calling the same thing by different field names make reconciliation hard.</p>
+<p><img alt="An event has several different kinds of information" src="../../notes/Class%2016%20-%20Mixpanel%20Funnels%20and%20Retention/images/class16-02-event-anatomy.png">
+<em>Action, identity, context and product details are separate parts of one event.</em></p>
+<p>A payload is the structured data sent for an event, often in JSON (named fields and values). ChatGPT produced sample payloads in the style of Google Analytics and CleverTap, and the class used a T-shirt selection to practise. The full output was not saved. A data dictionary explains what each column and event means, so you do not guess that every ID is a customer or every checkout flag means a finished checkout. The instructor also warned that an LLM reading a spreadsheet has not observed user behaviour: if an event was never recorded, the data cannot answer the question. His claims about automatic tracking, device IDs and personal data were broad, so treat them as questions to check for each app.</p>
+<p><strong>Remember:</strong> write the event name, its trigger, the unit and the properties down before anyone builds anything.</p>
+<h3>Sessions, identity and data quality</h3>
+<p>A session groups activity into a visit under the tool's rule. A user identity groups activity believed to belong to one person or account. An event is a single action. One person can have several sessions and each session many events. The instructor said a background app continues and a closed-then-reopened app starts a new session, but that is his classroom explanation, so check your tool's setting.</p>
+<p>Data quality checks come before insight. Look for empty, null and unexpected values. Zero can be a real value, so do not delete all zeroes. An email can look valid and still belong to the wrong person. Logs help trace a failure because what the user saw, what was sent and what the payment system reported can differ. A second journey (Groww mutual fund SIP: home, fund, start SIP, details, mandate set-up, bank authorisation) showed the same point, since a request being sent is not the same as a successful outcome.</p>
+<p><strong>Remember:</strong> read the dictionary and settle what one ID means before you trust a ratio.</p>
+<h3>Funnels and signs of struggle</h3>
+<p>A funnel measures progress through chosen, ordered steps. Struggle also shows up as repeated searches, switching between screens, failed clicks, payment or link failures, network problems and more support requests. A long time on a page is a signal to investigate, not proof the page is bad: the person could be reading, comparing or interrupted. The instructor challenged the answer "the description is not appealing". That is a hypothesis. Useful signals to test it include whether the page finished loading, scroll depth, review use, a postcode check and payment-option clicks.</p>
+<p>Mixpanel was previewed as a way to keep funnel views updated as events arrive, instead of recounting every extract by hand. He pointed to a simpler Groww events dataset for practice, with 21 event types and fields like city, city tier, app version and SIP amount. The file itself was not saved.</p>
+<p><strong>Remember:</strong> time on page is a clue, and a hypothesis is not something recorded in the data.</p>
+<h3>Two funnels, not one</h3>
+<p>The onboarding path is signup, mobile verification, PAN details (the Indian tax ID), KYC documents (know-your-customer checks), a KYC decision, then bank linking. KYC rejection is a branch to inspect, not a step every user passes. The investing path covers explore, stock or fund detail, buy order, payment and execution. People can browse before finishing KYC, so a single long funnel mixes populations and questions.</p>
+<p><img alt="Separate onboarding from investing" src="../../notes/Class%2016%20-%20Mixpanel%20Funnels%20and%20Retention/images/class16-03-two-funnels.png">
+<em>Notice the rejection branch and the difference between onboarding and repeat activity.</em></p>
+<pre class="mermaid">flowchart TD
+ A[Signup] --&gt; B[Mobile verification]
+ B --&gt; C[PAN details]
+ C --&gt; D[KYC documents]
+ D --&gt; E{KYC decision}
+ E --&gt;|Approved| F[Bank linked]
+ E --&gt;|Rejected| G[Investigate rejection]
+ H[Explore] --&gt; I[Stock or fund detail]
+ I --&gt; J[Buy order]
+ J --&gt; K[Payment]
+ K --&gt; L[Execution]
+</pre>
+<p><strong>Remember:</strong> choose the required steps for the question you are asking, not every event that exists.</p>
+<h2>Worked example</h2>
+<p>The Excel pivot exercise on the Groww events file. A pivot table groups rows and summarises them. The instructor saved an Excel copy, put event name in rows and set the value to a distinct count of IDs (not a plain row count, since repeated actions inflate the total). The class then put the onboarding events into journey order.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th style="text-align: right;">Spoken count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signup started</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td>Mobile number verified</td>
+<td style="text-align: right;">900</td>
+</tr>
+<tr>
+<td>PAN details</td>
+<td style="text-align: right;">793</td>
+</tr>
+<tr>
+<td>KYC documents uploaded</td>
+<td style="text-align: right;">675</td>
+</tr>
+<tr>
+<td>KYC approved or rejected</td>
+<td style="text-align: right;">not stated clearly</td>
+</tr>
+<tr>
+<td>Bank linked</td>
+<td style="text-align: right;">552</td>
+</tr>
+</tbody>
+</table>
+<p>Step rates are the next count divided by the previous one: 900 ÷ 1,000 = 90%, 793 ÷ 900 ≈ 88.1%, 675 ÷ 793 ≈ 85.1%. Bank linked over signup is 552 ÷ 1,000 = 55.2%. These are my calculations from numbers read aloud, and the file is not here to check them.</p>
+<p>Then came the catch. The instructor corrected himself: the distinct IDs may be sessions, not people. So the right label for these numbers is "distinct IDs as described", until the dictionary says what the ID means. Sorting by count or alphabetically does not give the path either, since repeats and branches break a simple descending order. Also, a simple pivot does not prove the same people were followed from step to step.</p>
+<p><img alt="Counting units and the danger of an attractive ratio" src="../../notes/Class%2016%20-%20Mixpanel%20Funnels%20and%20Retention/images/class16-04-counting-contract.png">
+<em>Repeated actions and repeated visits change the denominator, so check the unit first.</em></p>
+<pre class="mermaid">flowchart LR
+ A[One person] --&gt; B[Several sessions]
+ B --&gt; C[Several event rows]
+ C --&gt; D[Choose a distinct key]
+ D --&gt; E[Check order and eligibility]
+ E --&gt; F[Calculate and label the rate]
+</pre>
+<p>Applied to car loans: picture the loan journey as application started, PAN and income documents uploaded, bureau pulled, credit decision, dealer invoice, disbursement. If a dashboard shows 1,000 applications and 552 disbursed, first ask whether a row is an application, a customer or a login session. A customer who applied twice at two dealers would count twice. Then ask whether "rejected at bureau" belongs inside the path or is a branch, and whether you are comparing the same people at each step.</p>
+<h2>Frameworks to reuse</h2>
+<p>Event definition:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Fill in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product question</td>
+<td>What decision needs evidence?</td>
+</tr>
+<tr>
+<td>Event name and exact trigger</td>
+<td>Action, and when it fires</td>
+</tr>
+<tr>
+<td>Counting unit</td>
+<td>Person, session, order or event</td>
+</tr>
+<tr>
+<td>Identity fields</td>
+<td>Account or session keys, and their meaning</td>
+</tr>
+<tr>
+<td>Properties</td>
+<td>Screen, item, context, status</td>
+</tr>
+<tr>
+<td>Allowed and missing values</td>
+<td>Dictionary rules</td>
+</tr>
+<tr>
+<td>Success and failure</td>
+<td>What each outcome means</td>
+</tr>
+<tr>
+<td>Validation and owner</td>
+<td>How capture is checked, who is responsible</td>
+</tr>
+</tbody>
+</table>
+<p>Funnel contract: business question, eligible population, counting unit and identity, required events in order, optional events and branches, conversion window, filters, definition of completion and drop-off, and a check of the counts.</p>
+<p>Root-cause canvas: observed symptom, evidence available, hypotheses, signals that tell them apart, segments to compare, unknowns, next action.</p>
+<p>Assignment checklist: quality, funnel, segments, cohorts, experiment, priorities, mini-PRD, roadmap. For each, write the question, field definitions, evidence, uncertainty and next decision.</p>
+<h2>Self-test</h2>
+<ol>
+<li>What is the difference between an event and a property?</li>
+<li>Why can you not build a funnel by sorting events by count?</li>
+<li>The pivot shows 1,000 signups and 552 bank-linked. What must you check before calling it 55% conversion?</li>
+<li>Why keep onboarding and investing as separate funnels?</li>
+<li>A user spends a long time on a product page and leaves. What can you conclude?</li>
+</ol>
+<p><strong>Answers</strong></p>
+<ol>
+<li>An event is a named recorded action; a property is a detail attached to it, such as product, price or device.</li>
+<li>Repeats, branches and people entering at different points make counts out of line with the real path. Use the journey and the dictionary.</li>
+<li>What an ID represents (person or session), whether the same eligible people are followed through, the time window and whether step order was checked.</li>
+<li>Onboarding happens once, investing repeats, and people can browse before KYC, so mixing them blurs the question.</li>
+<li>Nothing certain. It is a signal to test: loading, reviews, delivery, payment concerns or an interruption.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Practise with the shared events data until you are comfortable with the fields and funnels, and leave class feedback.</li>
+<li>A study sequence that follows the class (a suggestion, not a graded task): get the dataset and dictionary, reproduce the pivot, explain what each count means, separate the two journeys, and write a short diagnosis with evidence and unknowns.</li>
+<li>For the Titan exercise, read the written brief first. Do not invent experiment results, support-ticket categories or revenue impact from the verbal overview.</li>
+</ul>
+<p>No deadline or marking rubric was stated. Later sessions will cover Mixpanel setup and more views. The dataset links were shared in the live chat but are not saved with these notes.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-15-market-analysis-and-positioning/"><small>← Previous</small><b>Market Analysis and Positioning</b></a><a href="../class-17-pricing-and-business-models/"><small>Next →</small><b>Pricing and Business Models</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

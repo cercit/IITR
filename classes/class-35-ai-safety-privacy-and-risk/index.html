@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 35: AI Safety, Privacy and Risk | Masai PM Course Notes</title>
+<meta name="description" content="Class 35 notes, AI Safety, Privacy and Risk (16 Nov 2026): Turn harms into controls, evidence and an owner.">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/">
+<meta property="og:title" content="Class 35: AI Safety, Privacy and Risk | Masai PM Course Notes">
+<meta property="og:description" content="Class 35 notes, AI Safety, Privacy and Risk (16 Nov 2026): Turn harms into controls, evidence and an owner.">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-11-16">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 35: AI Safety, Privacy and Risk", "item": "https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/#article", "headline": "Class 35: AI Safety, Privacy and Risk", "description": "Class 35 notes, AI Safety, Privacy and Risk (16 Nov 2026): Turn harms into controls, evidence and an owner.", "url": "https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-11-16", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 35</span><span><time datetime="2026-11-16">16 Nov 2026</time></span><span>Module 5</span></div>
+    <h1>AI Safety, Privacy and Risk</h1><p class="section-intro">Data handling, retrieval, hallucination checks and independent review</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2035%20-%20AI%20Safety%2C%20Privacy%20and%20Risk/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>16 November 2026 · Saravana Jaikumar · Portal: AI Safety, Privacy &amp; Risk Assessment Workshop</p>
+<p>Name spelling follows <a href="https://in.linkedin.com/in/saravanajaikumar">the instructor’s public profile</a>. The LMS transcript header uses Sarvana.</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>
+<p>Turn harms into controls, evidence and an owner.</p>
+</li>
+<li>
+<p>Trace data and access across UI, storage, model, workflow actions, outputs and logs.</p>
+</li>
+<li>
+<p>Use layered checks for unsupported content and unsafe or unauthorized actions. Give reviewers a useful fallback.</p>
+</li>
+<li>
+<p>Set acceptance bars, monitor after launch and rehearse how to pause and recover.</p>
+</li>
+<li>
+<p>Separate vendor retention and training terms from prompt instructions, and review factual claims before release.</p>
+</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Privacy across model suppliers and deployments</h3>
+<p>Saravana Jaikumar opens with how proprietary information can be exposed through AI use. The discussion includes personal identifiers and non-personal secrets such as strategy, source documents and intellectual property. Training reuse is one exposure route. Inference processing, vendors, execution logs and output sharing also need review.</p>
+<p>The live discussion contrasts personal tool accounts, enterprise contracts, managed endpoints and private deployments. Verify controls in the customer's actual agreement and configuration. A promise written in a model prompt is not a contract or a data control. Private hosting can reduce outside exposure and adds internal patching, observability, permissions and cost obligations.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Collection&lt;br/&gt;Choose allowed fields&quot;]
+  N1[&quot;Retrieval&lt;br/&gt;Apply access rules&quot;]
+  N2[&quot;Model call&lt;br/&gt;Review provider handling&quot;]
+  N3[&quot;Use and storage&lt;br/&gt;Control output and logs&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<h3>How retrieval changes the data path</h3>
+<p>Retrieval-augmented generation, or RAG, retrieves relevant fragments at request time. The lecture uses a leave-policy example. A system splits policy documents into useful chunks, represents them for search, retrieves passages relevant to a question and gives those passages to the model. You can refresh the source without retraining, and cited passages give a reviewer something to check.</p>
+<p>Retrieval does not establish a privacy guarantee. Check who can index or retrieve the source, where embedding and model requests go, and whether stale passages, metadata or generated outputs leak into the wrong workspace. Web search, retrieval and model fine-tuning solve different problems.</p>
+<p><strong>Remember.</strong> Evaluate the entire data path and the actual agreement.</p>
+<h3>Manage hallucinations and check model fit</h3>
+<p>The class links hallucinations to probabilistic output. The model can produce plausible text that invents a fact or misstates a source. Improve inputs and evaluate outputs. Route questions needing new facts to an approved current source, and require the system to say when available evidence is insufficient.</p>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>What it changes</th>
+<th>What to validate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt and rules</td>
+<td>Task instructions, boundaries and checkable output.</td>
+<td>Coverage, refusal and recurring mistakes.</td>
+</tr>
+<tr>
+<td>Web or internal retrieval</td>
+<td>Evidence supplied to the model at request time.</td>
+<td>Source accuracy, permissions, relevance and freshness.</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>Model behaviour through adaptation on training examples.</td>
+<td>Quality gain against a baseline, cost and maintenance.</td>
+</tr>
+<tr>
+<td>Private deployment</td>
+<td>Where inference and data processing occur.</td>
+<td>Isolation, access, latency, operations and total cost.</td>
+</tr>
+</tbody>
+</table>
+<p>The instructor compared using a standard coffee maker with paying to customise and maintain one. Apply that analogy to decide whether a repeated problem warrants model adaptation. Fix a bad data source, stale policy or missing permissions first. A fine-tuned model does not automatically know the latest policy or produce a supported citation.</p>
+<p><img alt="Safeguard an AI workflow" src="../../notes/Class%2035%20-%20AI%20Safety%2C%20Privacy%20and%20Risk/images/class-35-revision.png">
+<em>Use the steps as a check while repeating the exercise.</em></p>
+<p><strong>Remember.</strong> Use the right approach for the failure you observed.</p>
+<h3>The independent review panel demonstration</h3>
+<p>The class shows a LinkedIn content workflow that scouts and ranks ideas, drafts a post and sends it to fact-check, complaints or compliance review, and editorial review. The system revised a draft after reviewers flagged claims about stronger security or a model's superiority. The next pass reviewed the changed text again. The demo also illustrated recording source URLs, findings and revisions for an audit trail.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Research&lt;br/&gt;Find and rank ideas&quot;]
+  N1[&quot;Draft&lt;br/&gt;Write from evidence&quot;]
+  N2[&quot;Review&lt;br/&gt;Fact, risk and editorial&quot;]
+  N3[&quot;Revise or approve&lt;br/&gt;Record the outcome&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<p>A check can fail even when the prose is persuasive. A factual review needs a source for each concrete claim. A compliance review asks whether scope or risk is misrepresented. Editorial review checks clarity and consistency with the intended voice. When a material flag remains, the publishing step should wait for an authorized decision. The demo illustrates layered controls. It does not establish perfect accuracy.</p>
+<p><strong>Remember.</strong> Treat findings as gates before release.</p>
+<h3>Turn responsible AI principles into controls</h3>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Collect&lt;br/&gt;Keep inputs minimal&quot;]
+  N1[&quot;Process&lt;br/&gt;Constrain models and tools&quot;]
+  N2[&quot;Review&lt;br/&gt;Validate important outputs&quot;]
+  N3[&quot;Monitor&lt;br/&gt;Track issues and act&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Example and control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy and grounding</td>
+<td>A policy answer invents a refund rule. Require supporting passages, test unanswerable questions and offer a human handoff.</td>
+</tr>
+<tr>
+<td>Harm and unsafe actions</td>
+<td>A workflow attempts to send a risky recommendation. Restrict available actions, use validation and require approval at consequential steps.</td>
+</tr>
+<tr>
+<td>Fairness</td>
+<td>A classifier performs worse on certain language varieties. Evaluate representative slices and review recurring disparities.</td>
+</tr>
+<tr>
+<td>Privacy and security</td>
+<td>Private user information appears in output or logs. Minimize fields, enforce access, limit retention and mask unnecessary identifiers.</td>
+</tr>
+<tr>
+<td>Transparency and accountability</td>
+<td>Users cannot tell how an answer was produced or who can fix it. Label AI output, link evidence, and assign an accountable owner.</td>
+</tr>
+<tr>
+<td>Copyright and licensing</td>
+<td>A training dataset or output has usage constraints. Review rights and intended use before release. Record the decision.</td>
+</tr>
+</tbody>
+</table>
+<h3>Write requirements that can be tested</h3>
+<p>For each high-impact failure, name the affected user, trigger, control, test, owner and fallback. Give the reviewer enough information to spot a wrong output and the authority to override it.</p>
+<p><strong>Remember.</strong> Identify which events can harm a user.</p>
+<h3>Map where data goes</h3>
+<p>Follow the full flow from form or upload to application storage, workflow engine, model provider, output store, analytics and logs. Include cached output, execution traces and backups. Mark who can access each location and how long the data is retained.</p>
+<p><strong>Minimize collection.</strong> Ask whether each field is necessary to complete the task. For a support-ticket routing pilot, use the issue description and a short reference ID. Omit identity data when the routing task does not require it.</p>
+<p><strong>Separate responsibilities.</strong> Restrict model and integration credentials, enforce permissions at data and action boundaries, and use role-based access for review and administration.</p>
+<p><strong>Limit exposure.</strong> Decide which fields reach the provider, which outputs can be shown to which users, and which information can be written to monitoring tools. Use synthetic data for exercises.</p>
+<p><strong>Treat inputs as data.</strong> Imported documents, free text and tool replies can contain instructions. Keep trusted instructions and untrusted content separate and validate tool calls at the boundary.</p>
+<p><strong>Set a response procedure.</strong> Define how to disable automation, preserve minimal incident evidence, correct affected records and re-test controls before resuming.</p>
+<h3>Example risk-register entry</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Practice entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event</td>
+<td>A case summary from one account is displayed to another account.</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>Retrieve with the current account's permissions and verify the target record before display.</td>
+</tr>
+<tr>
+<td>Acceptance test</td>
+<td>Use two fictional accounts and confirm that direct links, search results and cached summaries enforce the same permissions.</td>
+</tr>
+<tr>
+<td>Owner and response</td>
+<td>Product and engineering owners agree on an escalation path. Disable the affected feature, then investigate with limited access to logs.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remember.</strong> Map how data actually moves.</p>
+<h3>Evaluate before launch and monitor after</h3>
+<h3>Start with a small, repeatable test set</h3>
+<p><strong>Normal cases.</strong> Use realistic examples that should reliably succeed and include expected outputs.</p>
+<p><strong>Boundary cases.</strong> Include missing data, unsupported requests and language variants. Specify when the product should ask a question or escalate.</p>
+<p><strong>Safety and privacy cases.</strong> Use synthetic inputs to verify confidentiality checks, reviewer approval and controlled handling of unsafe requests.</p>
+<p><strong>Operational failures.</strong> Simulate missing integrations, invalid structured output, model timeouts and repeated events. A safe fallback should retain the user's work where possible.</p>
+<h3>Define both product and risk metrics</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>What to measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grounding and task quality</td>
+<td>Rate of supported claims, correct task completion and correct handoffs on a fixed set.</td>
+</tr>
+<tr>
+<td>Safety and privacy</td>
+<td>Blocked unauthorized actions, confirmed disclosure incidents and review outcomes.</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Parse failure, provider failure, fallback success, p95 latency and duplicate writes.</td>
+</tr>
+<tr>
+<td>Human review</td>
+<td>Queue age, override rate, escalation accuracy and the cases that users dispute.</td>
+</tr>
+</tbody>
+</table>
+<p>Before rollout, set thresholds and agree on who can pause deployment. During a limited pilot, review failures by category and language, then rerun the test set after changes to the model, prompt, tools or data. Track incident outcomes and unresolved issues.</p>
+<h3>Revision exercise</h3>
+<p>Choose a support or internal-search feature. Write three harms, one preventive control and test for each, and an explanation of how users recover when the AI is uncertain.</p>
+<p><strong>Remember.</strong> Rerun checks after changes to the system.</p>
+<h3>Open weights, on-device models and deployment cost</h3>
+<p>The class compared hosted APIs with open-weight models running on a laptop or a private server. Examples included <strong>Qwen3</strong> from 1.7B to 32B parameters, <strong>Google Gemma 4 26B</strong>, <strong>OpenAI gpt-oss-20b</strong>, <strong>Microsoft Phi</strong>, <strong>Meta Llama</strong> and <strong>Mistral</strong>. A model may publish weights under terms that differ from another model's licence. Check the exact version and permitted uses.</p>
+<p>The instructor used 16 GB of laptop RAM and a small Qwen model to illustrate local inference. Larger models may need GPU memory or run too slowly to serve the intended workload. Memory depends on model format and quantization, context size, concurrent requests and the runtime. The 24 GB GPU figure discussed for the OpenAI 20B model was a setup example. OpenAI documents a 16 GB memory configuration for its quantized release. Google publishes different estimates for loading Gemma 4 26B at different precision levels, plus additional runtime and context requirements. <a href="https://qwenlm.github.io/blog/qwen3/">Qwen3 release</a> · <a href="https://openai.com/index/introducing-gpt-oss/">OpenAI gpt-oss release</a> · <a href="https://ai.google.dev/gemma/docs/core">Gemma memory estimates</a>.</p>
+<p>An API has variable token or request charges. A private server adds GPU capacity, idle time, redundancy, power, maintenance, patching and engineering support. A high and predictable workload can justify a private deployment if it meets the same quality and latency requirements. Compare <strong>total monthly cost divided by successful tasks</strong> at expected and peak loads. Start with a task such as summarization that a smaller model can plausibly handle, then measure its accuracy and throughput before moving sensitive traffic.</p>
+<p>The class mentioned avoiding certain Chinese-origin models in government settings. A published Delhi Development Authority circular concerns confidentiality on official devices and names both ChatGPT and DeepSeek. Apply the specific organization's approved-tool policy. The circular does not establish a countrywide restriction based on model origin. <a href="https://dda.gov.in/sites/default/files/Accounts/circular_no._04_dt._06.03.2025.pdf">DDA circular</a>.</p>
+<h3>LinkedIn demo and what each reviewer checked</h3>
+<p>Trend Scout searched for recent developments, ranked ideas by topical relevance, recency and likely audience interest, and passed a shortlist to the drafting step. The independent panel then sent the draft to a <strong>fact-checker</strong>, a <strong>complaints/compliance reviewer</strong> and an <strong>editor</strong>. The reviewers flagged security and superiority claims whose cited sources did not support the phrasing. The draft was revised and run through the panel again. The demo kept the sources, findings and changes so another person could inspect the decision. Apply an explicit approval gate before public publishing when a consequential claim remains disputed.</p>
+<h3>Correcting the moon-count example</h3>
+<p>The lecture used a changing astronomy fact to illustrate how repeated or outdated material can influence an answer. The claim that Jupiter had the most known moons was incorrect. NASA lists <strong>Saturn with 293 confirmed moons as of August 2026</strong>, the most of any planet in the Solar System. Keep the date with a figure that can change. <a href="https://science.nasa.gov/saturn/moons/">NASA Saturn moons</a>.</p>
+<h2>Worked example</h2>
+<h3>A support assistant returns restricted information</h3>
+<p>A fictional support assistant searches both internal notes and customer-facing policy. It gives a customer an internal exception copied from a restricted document. The flow needs permission-aware retrieval, audience checks before display and a way to report the issue. A response can be grounded in a real document and still expose information the user should never receive.</p>
+<p>Create two fictional personas with different permissions and run identical questions. Check that retrieval, cached answers, citations, exports and case logs respect each role. Record the test, owner and immediate containment action in the risk register.</p>
+<p><strong>Applied to car loans.</strong> For a car-loan policy assistant, retrieve from the approved policy library under the current user's permissions. Use a synthetic case when testing. Record the source revision and relevant passages, then check that one dealership cannot retrieve another dealer's application data. Publish an answer only through the intended staff workflow.</p>
+<h2>Frameworks to reuse</h2>
+<h3>6A. Reusable risk register</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scenario</td>
+<td>Who can be harmed, by which action, and under what conditions.</td>
+</tr>
+<tr>
+<td>Potential impact</td>
+<td>Severity, frequency, uncertainty and whether the impact can be reversed.</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>How the product prevents, detects and recovers from the harm.</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Test fixture, expected behavior, result and any remaining risk.</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>Decision maker, on-call escalation and who can stop the feature.</td>
+</tr>
+</tbody>
+</table>
+<h3>6B. Stage a safe rollout</h3>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Design&lt;br/&gt;List risks and data flows&quot;]
+  N1[&quot;Test&lt;br/&gt;Check realistic failures&quot;]
+  N2[&quot;Pilot&lt;br/&gt;Monitor and review&quot;]
+  N3[&quot;Operate&lt;br/&gt;Respond, fix and retest&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<h3>Replay in brief</h3>
+<h3>Practice walkthrough using the related Health Hub lab</h3>
+<p><strong>1. Prepare a fictional input.</strong> Map only the fields needed for a draft summary. Keep record text separate from the system instructions.</p>
+<p><strong>2. Check the allowed response.</strong> Use a structured schema. Add an evidence and completeness check when unsupported content could be harmful.</p>
+<p><strong>3. Verify each fallback.</strong> Simulate invalid output and provider failure. The user retains the case, receives an accurate status and has a route to human review.</p>
+<h2>Self-test</h2>
+<ol>
+<li>
+<p>A summary is valid JSON but invents a fact. What control is missing?</p>
+</li>
+<li>
+<p>Why should evaluation include access differences?</p>
+</li>
+<li>
+<p>What can an incident owner do immediately?</p>
+</li>
+<li>
+<p>When should a pre-release evaluation be repeated?</p>
+</li>
+<li>
+<p>Which control should be in place before a policy search?</p>
+</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>
+<p>An evidence check or review beyond schema validation.</p>
+</li>
+<li>
+<p>Different roles can see and do different things. One successful test identity cannot validate the access policy.</p>
+</li>
+<li>
+<p>Follow the containment plan, such as disabling the affected feature or tool and limiting further disclosure.</p>
+</li>
+<li>
+<p>After meaningful changes to model, prompt, tools, permissions, data or the user workflow.</p>
+</li>
+<li>
+<p>Enforce the caller's permissions over retrieval and use only authorized current sources.</p>
+</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do.</p>
+<p>The class closes with a review of privacy, hallucinations, RAG, model adaptation and review controls. No specific graded homework or deadline was established in the saved material. For practice, map the data and review steps of a fictional internal policy assistant.</p>
+<p>Sources and extended walkthroughs are listed in Class 35 - Notes.pdf.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-34-ai-product-strategy-and-hugging-face/"><small>← Previous</small><b>AI Product Strategy and Hugging Face</b></a><a href="../class-36-ai-app-qa-and-evaluations/"><small>Next →</small><b>AI App QA and Evaluations</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

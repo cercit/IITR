@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 08: Design Thinking | Masai PM Course Notes</title>
+<meta name="description" content="Class 08 notes, Design Thinking (6 Aug 2026): Start with the user&#x27;s whole process. An exam-grading product begins with the exam and the answer sheets, not...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-08-design-thinking/">
+<meta property="og:title" content="Class 08: Design Thinking | Masai PM Course Notes">
+<meta property="og:description" content="Class 08 notes, Design Thinking (6 Aug 2026): Start with the user&#x27;s whole process. An exam-grading product begins with the exam and the answer sheets, not...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-08-design-thinking/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-08-06">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 08: Design Thinking", "item": "https://samsm.vercel.app/IITR/classes/class-08-design-thinking/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-08-design-thinking/#article", "headline": "Class 08: Design Thinking", "description": "Class 08 notes, Design Thinking (6 Aug 2026): Start with the user's whole process. An exam-grading product begins with the exam and the answer sheets, not...", "url": "https://samsm.vercel.app/IITR/classes/class-08-design-thinking/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-08-design-thinking/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-08-06", "dateModified": "2026-10-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 08</span><span><time datetime="2026-08-06">6 Aug 2026</time></span><span>Module 1</span></div>
+    <h1>Design Thinking</h1><p class="section-intro">Design thinking for PMs</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2008%20-%20Design%20Thinking/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip todo">Assignment to do</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>6 August 2026 · Prof. Saravana Jaikumar (spelled "Sarvana" in the transcript header) · Portal title: Academic Session 8</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>Start with the user's whole process. An exam-grading product begins with the exam and the answer sheets, not with a prompt that asks a model to award marks.</li>
+<li>Adoption depends on how much work you ask people to change. QR labels, fixed booklets and page-by-page preparation can cancel the benefit of automation.</li>
+<li>Break the journey into stages: create the evaluation, structure the questions, confirm a rubric, read handwriting, match students, grade, resolve exceptions, report.</li>
+<li>Prototype the two assumptions that can break the product (reading handwriting and grading reliably) before building the whole portal, and compare grading with independent human evaluators.</li>
+<li>Check three lenses before trusting a good demo: do people want it, can we build it, and can it sustain and scale?</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Start with the user's whole job</h3>
+<p>The class worked backwards from a real product idea into design-thinking principles, and the framework came last. The pain: one MBA section of about 80 students, each writing roughly ten pages, makes about 800 handwritten pages. The instructor said manual evaluation across several sections can take months. These are his examples, not data from the folder.</p>
+<p>Pasting a question paper and an answer sheet into a chat box might produce marks, but different prompts, users and replies give inconsistent judgements. The process starts earlier: prepare course content, set the paper, run a handwritten exam, collect the scripts, and only then evaluate and give feedback. A tool for the last step alone leaves the most inconvenient work untouched.</p>
+<p><img alt="Design thinking connects the user's process, product stages, separate prototypes and evidence" src="../../notes/Class%2008%20-%20Design%20Thinking/images/session8-01-concept.png">
+<em>Evaluation is one stage inside a larger user journey.</em></p>
+<pre class="mermaid">flowchart LR
+ A[&quot;Understand the existing process&quot;] --&gt; B[&quot;Frame the user's problem&quot;]
+ B --&gt; C[&quot;Explore and choose options&quot;]
+ C --&gt; D[&quot;Prototype critical modules&quot;]
+ D --&gt; E[&quot;Compare with evidence&quot;]
+ E --&gt; C
+ E --&gt; F[&quot;Build a usable whole product&quot;]
+</pre>
+<p><strong>Remember:</strong> define the complete job, including the work before and after the obvious AI task.</p>
+<h3>Fit into the process, and do not add manual work</h3>
+<p>Scanning showed this best. Staff can scan each script separately (about 80 PDFs) or put the whole batch through a fast scanner into one 800-page PDF, which then needs separating. The class designed the simpler separate-PDF route first and kept bulk separation as an open problem.</p>
+<p>Students proposed ways to tell scripts apart, and each had a hidden cost.</p>
+<ul>
+<li>QR or barcodes: a student who asks for an extra sheet needs a matching label, and that could mean a printer in every exam room.</li>
+<li>Fixed booklets or pre-printed question layouts: every institute must change how it runs exams.</li>
+<li>A colour for each of 80 students: impractical.</li>
+</ul>
+<p>The proposed lighter change was to have students write their name and roll number on every page. It needs no new hardware or format. The transcript does not show that it handles every missing, wrong or unreadable identifier. A fixed "last page" idea fails because scripts differ in length, and a missing roll number is an exception the system must handle, not a reason to demand perfect student behaviour.</p>
+<p><strong>Remember:</strong> do not automate one activity by adding difficult manual work somewhere else.</p>
+<h3>The product as a chain of stages</h3>
+<p>The stages the class designed, each with a human check where it counts:</p>
+<ol>
+<li><strong>Create an evaluation.</strong> The instructor logs in and enters the course and exam. Nothing is graded yet.</li>
+<li><strong>Structure the paper.</strong> The instructor uploads the typed question paper. The model returns each question's number, type, text and maximum marks, and the instructor edits and confirms. For a longer case, the model may propose a split (three issues of ten marks in a thirty-mark case), which still needs approval. Handwriting OCR is not needed for this typed document.</li>
+<li><strong>Build the rubric.</strong> A <strong>grading rubric</strong> is the set of criteria used to judge an answer and allocate marks. A two-mark question might become checkpoints of 1, 0.5 and 0.5. Inputs can be a model answer, notes, slides, a class transcript or free-text pointers. The model proposes checkpoints, and the instructor edits and confirms. The model should test whether a concept is expressed, not hunt for an exact keyword.</li>
+<li><strong>Read the handwriting.</strong> <strong>OCR</strong> (optical character recognition) turns writing in an image into text. <strong>AI vision</strong> uses a model to interpret the page image and was described as better for hard or cursive handwriting at a higher cost. An <strong>orchestration</strong> layer (coordinating which component runs next) tries OCR first and falls back to vision. A confidence threshold of 90%, which the user can raise to 95%, flags unreadable scripts for a person. That confidence is about reading the handwriting, not about the student's score. The percentages were illustrative, and the class did not show how confidence is checked against real errors.</li>
+<li><strong>Match students.</strong> Extract names and roll numbers and map them to the official list. Show ambiguities for the instructor to resolve. A plausible match is not a confirmed identity.</li>
+<li><strong>Grade independently.</strong> Three evaluators each get the same rubric and answer text and score by question and checkpoint, with awarded marks and a reason. A supervisor then sees everything and reconciles the differences. A simple average was rejected, because one mistaken zero drags it down. The class called this an <strong>LLM council</strong> (several model evaluations plus a supervisor). Its reliability is untested in the folder.</li>
+<li><strong>Resolve and report.</strong> The instructor must clear flagged checkpoints before the system lets reporting proceed. Reports include student feedback with reasons, class marks and dashboards. Feedback that explains the question, marks and reasoning is expected to reduce re-evaluation requests, though no before-and-after count was supplied.</li>
+</ol>
+<p><img alt="Routing between reading methods using a confidence threshold" src="../../notes/Class%2008%20-%20Design%20Thinking/images/session8-03-routing.png">
+<em>Easy pages take the cheap route. Uncertain ones go to a stronger route or to a person.</em></p>
+<pre class="mermaid">flowchart TD
+ A[&quot;Scanned script&quot;] --&gt; B[&quot;Check a sample page&quot;]
+ B --&gt; C{&quot;OCR good enough?&quot;}
+ C --&gt;|Yes| D[&quot;Use OCR text&quot;]
+ C --&gt;|No| E[&quot;Use AI vision&quot;]
+ D --&gt; F{&quot;Above confidence threshold?&quot;}
+ E --&gt; F
+ F --&gt;|Yes| G[&quot;Match student, then grade&quot;]
+ F --&gt;|No| H[&quot;Flag for human handling&quot;]
+</pre>
+<p><strong>Remember:</strong> reading confidence is a routing signal. It is not a mark and not proof of correct transcription.</p>
+<h3>Prototype what can break, and compare with humans</h3>
+<p>Design thinking in this class: <strong>empathy</strong> is understanding the user's situation (exam hall, variable script lengths, scanners, preparation work). <strong>Problem framing</strong> is stating the job precisely, which here is dependable end-to-end evaluation with manageable work. <strong>Diverge</strong> means consider many options and <strong>converge</strong> means choose, as the class did with identification methods and upload routes. <strong>Prototyping</strong> means building enough to learn whether a key assumption holds.</p>
+<p>Two modules could sink the product. For handwriting, test varied writing through the OCR and vision routing. If it cannot beat a hypothetical 70% level, the instructor suggested starting with digital exams and working on handwriting separately. For grading, prepare the structured paper and rubric by hand and use already-digital answers, which separates grading from handwriting errors. Have the instructor and a teaching assistant grade ten or fifty scripts independently, compare with the AI, study where and why they differ, change the system and repeat. The instructor does not require fine-tuning before testing whether the foundation-model workflow works.</p>
+<p><img alt="The council of evaluators and a supervisor" src="../../notes/Class%2008%20-%20Design%20Thinking/images/session8-04-council.png">
+<em>Three independent evaluations are reconciled by a supervisor, and unresolved checkpoints go to the instructor.</em></p>
+<p><strong>Remember:</strong> test the assumption that can break the product before polishing the rest.</p>
+<h3>Three lenses and adoption</h3>
+<p>A good decision passes three tests: <strong>desirability</strong> (do people want it), <strong>feasibility</strong> (can we build it) and <strong>viability</strong> (can it sustain and scale). A tool can be possible but too burdensome to adopt, or wanted but too costly. Questions on cost got the answer that automated work can run in parallel or overnight, compared with months of faculty effort. Runtimes of a few hours were illustrative, not guarantees, and token optimisation was deferred.</p>
+<p>On trust, the instructor separated people who are willing but unaware from people who are sceptical. Start with willing users, collect results, and let evidence persuade the rest. He argued for bottom-up adoption grounded in a real process. He described a prototype tested on courses and then built into a product used at some institutions, but the folder holds no deployment record or independent check.</p>
+<p><strong>Remember:</strong> a useful claim should lead to a testable result and a clear account of whom it helps.</p>
+<h2>Worked example</h2>
+<p><strong>One exam batch, step by step.</strong> The numbers are the class's illustrations.</p>
+<ol>
+<li>Define the batch: 80 students at about ten pages each is 800 pages, although real scripts vary in length.</li>
+<li>Choose the first route: one PDF per student, about 80 PDFs.</li>
+<li>Create the assessment, upload the paper, correct the extracted question types and marks, and confirm.</li>
+<li>Prepare the grading basis and review checkpoints (for example 1, 0.5 and 0.5 for a two-mark question).</li>
+<li>Inspect a handwriting sample, choose OCR or vision, and apply the confidence threshold.</li>
+<li>In one illustration 75 scripts are readable and five are held for manual handling (75 + 5 = 80). The five are not marked low because they were hard to read.</li>
+<li>Compare names and roll numbers with the official list, and have the instructor resolve gaps before attaching grades.</li>
+<li>Each of three evaluators scores the readable scripts against the confirmed rubric. The supervisor reconciles.</li>
+<li>The instructor reviews flagged checkpoints and commits the marks.</li>
+<li>Produce checkpoint-level reasons and reports. Faster turnaround and fewer appeals are expected benefits to test.</li>
+</ol>
+<p><strong>Applied to car loans.</strong> The same pattern fits reading a customer's salary slips and bank statements for a new-car loan. Do not start with "AI reads the file." Map the whole path first: how the dealer collects documents, how scans arrive, how files are matched to applications, where the credit officer reviews. Run the cheap reader first and send low-confidence pages to a person. Test reading and judging separately, and compare the tool's output with two officers working independently. This is my illustration, not class content.</p>
+<h2>Frameworks to reuse</h2>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Question</th>
+<th>Class example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Journey and adoption</td>
+<td>What work does my feature push onto the user?</td>
+<td>QR labels and fixed booklets in exams</td>
+</tr>
+<tr>
+<td>Human gate</td>
+<td>Where must a person confirm before moving on?</td>
+<td>Question breakdown, rubric, identity mapping, flagged marks</td>
+</tr>
+<tr>
+<td>Confidence routing</td>
+<td>Which pages are cheap, which need more, which need a person?</td>
+<td>OCR, then vision, then manual</td>
+</tr>
+<tr>
+<td>Independent evaluation</td>
+<td>Who else judges, and who reconciles?</td>
+<td>Three evaluators and a supervisor</td>
+</tr>
+<tr>
+<td>Prototype list</td>
+<td>Which assumptions can break the product?</td>
+<td>Reading handwriting, grading reliably</td>
+</tr>
+<tr>
+<td>Evidence loop</td>
+<td>How do I compare with humans and improve?</td>
+<td>Instructor and TA grade independently, compare, change, repeat</td>
+</tr>
+<tr>
+<td>Three lenses</td>
+<td>Wanted? Buildable? Sustainable?</td>
+<td>Desirability, feasibility, viability</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Practice template:</strong> process __ · users __ · stages of the journey __ · what each stage asks users to change __ · simplest option __ · riskiest assumption __ · prototype and human comparison __.</p>
+<h2>Self-test</h2>
+<ol>
+<li>Why was putting a QR code on every page rejected?</li>
+<li>What does the confidence threshold measure, and what happens below it?</li>
+<li>Why does the supervisor reconcile three evaluations instead of averaging them?</li>
+<li>Which two modules did the instructor say to prototype first, and why those?</li>
+<li>Name the three lenses.</li>
+</ol>
+<p><strong>Answers</strong></p>
+<ol>
+<li>Extra sheets would need matching labels, perhaps requiring a printer in every exam room, which swaps one manual process for another.</li>
+<li>Confidence in reading the handwriting, not the student's score. Below it the script is flagged for human handling.</li>
+<li>A mistaken score, such as an erroneous zero, drags an average down. The supervisor looks at why they differ and highlights unresolved checkpoints.</li>
+<li>Handwriting conversion and grading, because either failing makes the whole product unreliable.</li>
+<li>Desirability, feasibility and viability.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Read the promised material and relate each design-thinking stage to the exam-evaluation case. The reading, the design-thinking image and the whiteboards were promised but are not in the folder.</li>
+<li>Practice task: pick another process, understand its users and journey, document it, ideate at each stage and simplify it.</li>
+<li>No submission format, rubric or deadline was given. A later demonstration of the prototype and final product was promised without a date.</li>
+</ul>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-07-mvp/"><small>← Previous</small><b>MVP</b></a><a href="../class-09-figma-and-prototyping/"><small>Next →</small><b>Figma and Prototyping</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

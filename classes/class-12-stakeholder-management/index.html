@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 12: Stakeholder Management | Masai PM Course Notes</title>
+<meta name="description" content="Class 12 notes, Stakeholder Management (21 Aug 2026): This class continues the RedBus PRD from Class 11 and adds the journey, priorities, features...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-12-stakeholder-management/">
+<meta property="og:title" content="Class 12: Stakeholder Management | Masai PM Course Notes">
+<meta property="og:description" content="Class 12 notes, Stakeholder Management (21 Aug 2026): This class continues the RedBus PRD from Class 11 and adds the journey, priorities, features...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-12-stakeholder-management/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-08-21">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 12: Stakeholder Management", "item": "https://samsm.vercel.app/IITR/classes/class-12-stakeholder-management/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-12-stakeholder-management/#article", "headline": "Class 12: Stakeholder Management", "description": "Class 12 notes, Stakeholder Management (21 Aug 2026): This class continues the RedBus PRD from Class 11 and adds the journey, priorities, features...", "url": "https://samsm.vercel.app/IITR/classes/class-12-stakeholder-management/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-12-stakeholder-management/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-08-21", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 12</span><span><time datetime="2026-08-21">21 Aug 2026</time></span><span>Module 2</span></div>
+    <h1>Stakeholder Management</h1><p class="section-intro">Stakeholder communication and alignment</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2012%20-%20Stakeholder%20Management/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><ul class="made-files"><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2012%20-%20Stakeholder%20Management/deliverable/journeys-and-data-flows.md" target="_blank" rel="noopener">Journeys and data flows ↗</a></li></ul></section>
+  <article class="note" id="note">
+<p>21 August 2026 · Arun Nandewal · portal title "Academic Session 12 - Stakeholder Management: Communication, Alignment &amp; Case Study"</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>This class continues the RedBus PRD from Class 11 and adds the journey, priorities, features, measures, data flow and risks.</li>
+<li>The exercise moved the case from recovering after a missed bus to preventing the miss. The class picked GPS and ETA (estimated time of arrival) as the features.</li>
+<li>Measures come in layers: one North Star (the main measure of success), direct supporting measures, other useful ones, and counter metrics that watch for harm.</li>
+<li>Stakeholder management means matching how often and how much you tell people to how much power and interest they have in the product.</li>
+<li>RACI is the framework for ownership: who does the work, who owns the result, who gives input and who is kept informed.</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>The journey and the scope change</h3>
+<p>The starting problem is the same: a traveller misses a booked bus and cannot find a quick alternative. The journey table puts each stage next to an action, a touchpoint (a place or channel where the user meets the product), a feeling, a pain and an opportunity. It is not a list of screens.</p>
+<p><img alt="The journey includes uncertainty, price pressure and trust" src="../../notes/Class%2012%20-%20Stakeholder%20Management/images/class12-02-redbus-journey.png">
+<em>The useful opportunity comes from the pain at each step.</em></p>
+<pre class="mermaid">flowchart LR
+ A[Notice missed bus] --&gt; B[Search and compare]
+ B --&gt; C[Confirm and pay]
+ C --&gt; D[Use tracking next time]
+ D --&gt; E[Trust and return]
+</pre>
+<p>The class then collected four pain areas: finding urgent alternatives, high last-minute fares with few seats, not knowing whether you will catch the bus, and the experience after taking an alternative (the narration for this fourth one is incomplete). A class vote put accurate tracking, meaning prevention, first, labelled P0, and recovery second. The instructor warned against calling everything P0. The vote was an exercise, because there were no real customers or business stakeholders in the room. Real choices come from customer evidence, data and business priorities.</p>
+<p>Someone asked why you cannot just add every useful non-goal. The answer was limited people, time and decision capacity. His example assumed four engineers at fifty lakh rupees a year each, which is two crore. Losing four of twelve months to scope debate burns about a third of that, roughly sixty-six lakh. These are hypothetical teaching inputs, not real salary data.</p>
+<p><strong>Remember:</strong> a PRD must say which problem and which boundaries are current, so write the scope change down instead of letting it slip in.</p>
+<h3>Choosing features and measuring them</h3>
+<p>The brainstorm gave GPS tracking, a "Bus Catcher" score, a Journey Mapper, a chatbot called Redbot, and an ETA calculator. The Bus Catcher idea used values like 100 for "will catch", below 50 for "may miss" and 10 for "already gone". Those were illustrative, not a calibrated model. Features were rated on customer impact (1 low, 5 high) and a second axis the class called effort but defined as ease: 1 difficult, 5 easy. A high number on that axis means easy, not more effort. GPS (ease 5) and ETA (ease 4) were selected. The instructor challenged the idea that a chatbot is simple, since it must handle unexpected questions. No engineering estimate was made.</p>
+<p>The North Star for the feature was the percentage of people who used GPS/ETA and caught the bus. The wording switched between people and trips, so a real plan must pick one unit and denominator first. L1 measures contribute directly (the shape of usage, misses despite use, trips where tracking was unavailable). L2 measures still matter but contribute less directly. A counter metric watches for a harmful side effect. For RedBus the class named booking cancellations and GPS/ETA failure.</p>
+<p>The other examples were teaching choices, not official company metrics: Amazon revenue as orders times average order value, Meta engagement, a course's placement outcome, and an airline's on-time arrival. The point on education was that the promised result is getting the intended job, not joining a class or leaving a rating. Ratings are subjective, so they explain problems but should not be the only primary measure.</p>
+<p><img alt="Outcomes, direct drivers, supporting measures and failure checks" src="../../notes/Class%2012%20-%20Stakeholder%20Management/images/class12-03-metrics.png">
+<em>A good primary result needs supporting evidence and a counter measure beside it.</em></p>
+<pre class="mermaid">flowchart TB
+ N[North Star: catch bus after GPS/ETA use] --&gt; L1[Direct supporting measures]
+ L1 --&gt; L2[Other useful measures]
+ N --&gt; C[Counter: cancellation and feature failure]
+</pre>
+<p><strong>Remember:</strong> measure the promised result, then watch whether improving it damages something else.</p>
+<h3>Data flow and risks</h3>
+<p>The first ChatGPT data-flow request stalled, so the instructor used DiagramGPT. He described what to draw, picked the participants (bus operators, GPS-equipped buses, location input, the ETA service and passengers) and the tool asked follow-up questions. Inputs were current location, route and stops, distance, historical travel, traffic and scheduled departures. Outputs went to the passenger app, an operator dashboard and notifications. If location data is missing, late or wrong, the user should be warned that the estimate may be unreliable.</p>
+<p><img alt="Input, storage, calculation and a limited output" src="../../notes/Class%2012%20-%20Stakeholder%20Management/images/class12-04-dataflow.png">
+<em>A reliability question sits between calculating an ETA and showing it.</em></p>
+<p>The case risks were dependence on a Google maps and GPS service, and users refusing location permission. The proposed fixes were storing offline maps and a banner explaining that location needs to be on. Neither was demonstrated, and offline maps alone cannot replace live vehicle location. User stories, epics and acceptance criteria were left for later sprint classes.</p>
+<p>A concept note explores whether an idea is worth pursuing, and a one-pager is a short proposal for discussion and approval. The class allowed about one to two pages for each and five to twenty for a detailed PRD. That is the class's guidance, not a universal standard.</p>
+<p><strong>Remember:</strong> show what happens when data is unreliable, not just the successful path.</p>
+<h3>Stakeholders, power and interest</h3>
+<p>A stakeholder is anyone who can affect the product or be affected by it. Internal ones include engineering, design, QA, leadership, marketing, sales, support, analytics, finance and legal. External ones include customers, partners, vendors, regulators and investors. The deck used the PhonePe UPI Lite launch as an illustration of how many parties must see the same plan. These are slide summaries, not verified project histories.</p>
+<p>Misalignment is a chain: product defines something, engineering reads it differently, design builds a second version, marketing promises extra and support knows nothing. Delay, rework and lost trust follow.</p>
+<p>Power is influence over the outcome; interest is involvement in this product. High power and high interest means manage closely. High power and low interest means keep satisfied. Low power and high interest means keep informed. Low power and low interest means monitor. These are communication choices, not a ranking of people, and a job title does not fix the position. The live discussion rated compliance interest low and designer power low where the slide said medium, so map each project afresh.</p>
+<p><img alt="The four communication approaches in the power-interest matrix" src="../../notes/Class%2012%20-%20Stakeholder%20Management/images/class12-05-power-interest.png">
+<em>Low day-to-day interest can sit next to a power to block a release.</em></p>
+<p>The instructor warned against managing every detail yourself: set expected outcomes and dates, agree owners and ask for early warnings when work slips. He still recommended daily contact with engineering and regular design and marketing reviews.</p>
+<p><strong>Remember:</strong> pick the information and the rhythm to fit the dependency and the decision.</p>
+<h3>RACI and launch readiness</h3>
+<p>Responsible does the work. Accountable owns the final outcome. Consulted gives input before a decision. Informed gets updates. The point is that the PM does not own every specialist task.</p>
+<p><img alt="RACI makes four different relationships to work visible" src="../../notes/Class%2012%20-%20Stakeholder%20Management/images/class12-06-raci.png">
+<em>Doing the work and owning its result are different roles.</em></p>
+<pre class="mermaid">flowchart LR
+ T[Activity] --&gt; R[Responsible: performs]
+ T --&gt; A[Accountable: owns outcome]
+ T --&gt; C[Consulted: gives input]
+ T --&gt; I[Informed: receives update]
+</pre>
+<p>The live narration briefly swapped doing and owning (calling the manager responsible and the coder accountable), then corrected itself. The deck's AutoPay example table also leaves some rows without a clear doer or owner. Treat it as a teaching sketch and confirm real assignments for a real project. In the class's reading, the PM is responsible and accountable for requirements, consulted on design, and accountable for the launch with engineering and marketing doing the work.</p>
+<p><strong>Remember:</strong> name the task, then agree the owner and contributors, because a RACI letter does not do the work.</p>
+<h2>Worked example</h2>
+<p>The AutoPay case from the deck shows what a missing alignment costs. It is a teaching case, not a verified PhonePe incident.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What went wrong</th>
+<th>Preventive action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Product defines scope</td>
+<td>Scope not explained the same way to everyone</td>
+<td>Walk through the PRD and agree the boundary</td>
+</tr>
+<tr>
+<td>Engineering builds</td>
+<td>Monthly payments only, while product expected weekly and monthly</td>
+<td>Review requirements and acceptance criteria together first</td>
+</tr>
+<tr>
+<td>Design</td>
+<td>Pause and cancel not clearly explained</td>
+<td>Product and design review before final UX</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>"Never miss a bill" message though some billers unsupported</td>
+<td>Share final MVP scope and approve the message</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>No training on setup, cancellation or failure</td>
+<td>Train and write FAQs before release</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>Conflicting answers reduce trust</td>
+<td>Make sure every customer-facing team is ready</td>
+</tr>
+</tbody>
+</table>
+<p>Applied to car loans: say your team adds a new instant-approval check for new-car loans. Credit writes the rule, IT builds it, the dealer team promises "same-day approval for every file", and branch staff are never trained on what happens when the bureau check fails. That is the AutoPay chain with different names. Prevent it by agreeing scope, reviewing acceptance conditions with IT, approving the dealer message against the actual scope, and training branches before the day it goes live.</p>
+<h2>Frameworks to reuse</h2>
+<p>Power and interest plan, one row per stakeholder:</p>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Role</th>
+<th>Power / interest</th>
+<th>PM action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(example from slide) VP Product</td>
+<td>Roadmap approval</td>
+<td>High / high</td>
+<td>Weekly review</td>
+</tr>
+<tr>
+<td>Engineering manager</td>
+<td>Deliver feature</td>
+<td>High / high</td>
+<td>Daily collaboration</td>
+</tr>
+<tr>
+<td>Compliance</td>
+<td>Approval</td>
+<td>High / medium</td>
+<td>Consult early</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Customer readiness</td>
+<td>Low / high</td>
+<td>Product training</td>
+</tr>
+</tbody>
+</table>
+<p>Communication plan from the deck: leadership weekly through an executive summary, engineering daily by stand-up or Slack, design twice a week in a design review, marketing weekly in planning, support before launch with a training session, analytics at sprint planning by dashboard review.</p>
+<p>Blank RACI: Activity [ ] · Deliverable [ ] · R [ ] · A [ ] · C [ ] · I [ ] · open gap [ ].</p>
+<p>Launch readiness checklist from the deck: product (PRD approved, requirements final, acceptance criteria complete); engineering (development done, critical bugs fixed, performance validated); leadership (risks communicated, approval received, success measures agreed); business (campaign ready, support trained, FAQs written, dashboards set up). Passing it does not guarantee success.</p>
+<p>Data-flow template: actors, inputs, storage, processing, output, failure path, open technical design. The GPS/ETA example fills it in as above.</p>
+<h2>Self-test</h2>
+<ol>
+<li>What scope change happened in the RedBus exercise?</li>
+<li>Why is not every pain point P0?</li>
+<li>On the second feature axis a score of 5 means: greatest effort, easiest, or strongest proof?</li>
+<li>How does a North Star differ from a counter metric?</li>
+<li>Compliance has little daily involvement but can block the release. Which matrix approach fits, and what would be the mistake?</li>
+</ol>
+<p><strong>Answers</strong></p>
+<ol>
+<li>Recovery after a missed bus became prevention through GPS and ETA. Update the boundaries instead of quietly merging both.</li>
+<li>Capacity is limited, so choices must come from customer evidence and business value.</li>
+<li>Easiest. The axis runs from 1 difficult to 5 easy.</li>
+<li>The North Star is the main intended result; a counter metric watches for harm or failure.</li>
+<li>Keep satisfied and consult early. The mistake is ignoring them because their interest is low.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<p>Create customer journeys, PRDs and data-flow diagrams for portfolio and LinkedIn practice. The strongest instruction was to complete at least two PRDs, one written yourself and one generated with the shared prompt, for any product or feature. The instructor also suggested practising journeys across five or six products and sharing them regularly. His named examples were Spotify, Swiggy and JioHotstar. Give diagrams clear names. No submission deadline or grading rubric was given. An evaluation was mentioned for the following day, but the instructor did not know the rules, so ask the programme coordinator. A readiness checklist was previewed for the next class.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-11-prd-and-user-stories/"><small>← Previous</small><b>PRD and User Stories</b></a><a href="../class-13-design-sprint/"><small>Next →</small><b>Design Sprint</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

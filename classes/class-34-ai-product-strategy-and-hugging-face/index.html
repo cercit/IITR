@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 34: AI Product Strategy and Hugging Face | Masai PM Course Notes</title>
+<meta name="description" content="Class 34 notes, AI Product Strategy and Hugging Face (13 Nov 2026): AI-added features start with an existing habit and context. AI-native product...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/">
+<meta property="og:title" content="Class 34: AI Product Strategy and Hugging Face | Masai PM Course Notes">
+<meta property="og:description" content="Class 34 notes, AI Product Strategy and Hugging Face (13 Nov 2026): AI-added features start with an existing habit and context. AI-native product...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-11-13">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 34: AI Product Strategy and Hugging Face", "item": "https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/#article", "headline": "Class 34: AI Product Strategy and Hugging Face", "description": "Class 34 notes, AI Product Strategy and Hugging Face (13 Nov 2026): AI-added features start with an existing habit and context. AI-native product...", "url": "https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-11-13", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 34</span><span><time datetime="2026-11-13">13 Nov 2026</time></span><span>Module 5</span></div>
+    <h1>AI Product Strategy and Hugging Face</h1><p class="section-intro">AI-added and AI-native strategy, Hugging Face model and dataset evaluation</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2034%20-%20AI%20Product%20Strategy%20and%20Hugging%20Face/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>13 November 2026 · Arun Nandewal · Portal: Workshop: Build-along: Complete &amp; Ship Your AI App</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>
+<p>AI-added features start with an existing habit and context. AI-native product experiences can begin with a user intent and redesign the whole task.</p>
+</li>
+<li>
+<p>The Slack and Microsoft 365 examples have different sources of workflow context. Evaluate an equivalent user task instead of listing features.</p>
+</li>
+<li>
+<p>Use model cards, dataset cards and sample tasks to shortlist candidates. Test licences, intended use, output quality and operational performance.</p>
+</li>
+<li>
+<p>Pair any leaderboard result with representative evaluation, a baseline and a pilot release decision.</p>
+</li>
+<li>
+<p>Use live discovery to build a shortlist, then use an independent pilot set to make a deployment decision.</p>
+</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Choose the product strategy by workflow</h3>
+<p>AI-added products bring assistance into an existing workflow. They start with users, distribution, history and a familiar interface. AI-native products start from the user's intent and can redesign what happens next around generation, review and iteration. They must earn trust and establish repeat usage.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>AI-added approach</th>
+<th>AI-native approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entry point</td>
+<td>A familiar page or action.</td>
+<td>A user goal or prompt.</td>
+</tr>
+<tr>
+<td>Main asset</td>
+<td>Installed base and existing context.</td>
+<td>A workflow designed around model capabilities.</td>
+</tr>
+<tr>
+<td>Main challenge</td>
+<td>Integrating into current habits and systems.</td>
+<td>Reliable outcomes and a new habit.</td>
+</tr>
+<tr>
+<td>Example in the deck</td>
+<td>Slack recap inside a channel.</td>
+<td>A work assistant that starts with an outcome and gathers context.</td>
+</tr>
+</tbody>
+</table>
+<h3>Teardown from each product's starting point</h3>
+<p><strong>Slack AI.</strong> Uses conversation, channel and workspace context. The class shows catching up from recaps and summaries, finding decisions and checking sources where applicable. Judge the time and effort needed to understand what happened.</p>
+<p><strong>Microsoft 365 Copilot.</strong> The class shows assistance across documents, spreadsheets, presentations, meetings, files and mail. For a leadership-meeting prep example, measure whether the brief brings together permissioned sources and supports checking claims.</p>
+<p><strong>AI-native comparison.</strong> The deck imagines a new interface starting with an outcome, such as a custom playlist request or a work question. Compare how much users can steer and revise the result and how easily they can trace it.</p>
+<h3>Consider business model and user control</h3>
+<p>The handout also describes embedded, enabled and native products and discusses per-app pricing, a bundle, inclusion in an existing licence, and usage-based charges. These are strategy exercises. Compare buyer simplicity, rising usage cost and willingness to pay. Give the user control over prompts, revisions and context retention.</p>
+<p><strong>Remember.</strong> Start the teardown with a user's job.</p>
+<h3>Use Hugging Face to prove feasibility</h3>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Explore&lt;br/&gt;Models and datasets&quot;]
+  N1[&quot;Prototype&lt;br/&gt;Space or inference&quot;]
+  N2[&quot;Evaluate&lt;br/&gt;Compare with baseline&quot;]
+  N3[&quot;Pilot&lt;br/&gt;Track quality and cost&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<h3>What to find in the Hub</h3>
+<p><strong>Models.</strong> Shortlist by task and language. Read the model card for intended use, data, metrics, known limits and licence. Record the revision you test.</p>
+<p><strong>Datasets.</strong> Open the dataset card and sample rows. Check provenance, licence, schema, language, label definitions and available splits. Make a separate representative set for your use case.</p>
+<p><strong>Spaces.</strong> Use an interactive demo to test a task and get feedback. Keep sensitive input out of a public demo and keep secrets server-side.</p>
+<p><strong>AutoTrain.</strong> The class describes a no-code fine-tuning exercise. Choose a model, map input and labels, and prepare training, validation and test splits. Compare with a baseline before deciding whether to fine-tune.</p>
+<h3>Hands-on shortlist</h3>
+<p>For a support-ticket routing pilot, search for text classification models and intent-labelled datasets. Choose two candidates and compare on the same set of fictional ticket examples. Include ambiguous tickets and language variants. Have an unsure prediction enter a manual queue. The deck also suggests a food-image classifier as a quick Space exercise.</p>
+<h3>Estimate model cost with representative prompts</h3>
+<p>Input and output sizes vary by tokenizer and task. Estimate typical and long-case token use, then multiply input and output tokens by their separate unit rates. Include retries in pilot cost estimates. Use the tokenizer exercise from the deck as an early sizing step.</p>
+<p><img alt="Model candidate checklist" src="../../notes/Class%2034%20-%20AI%20Product%20Strategy%20and%20Hugging%20Face/images/class-34-revision.png">
+<em>Use the steps as a check while repeating the exercise.</em></p>
+<p><strong>Remember.</strong> Check cards and representative examples before committing to a model.</p>
+<h3>Evaluate and make the release decision</h3>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>Use it to answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MTEB or similar embedding results</td>
+<td>Does the model perform well on retrieval, similarity or classification in a relevant language and domain?</td>
+</tr>
+<tr>
+<td>General LLM benchmarks from the deck</td>
+<td>How strong is the broad snapshot of instruction following, reasoning and knowledge? The deck identifies its Open LLM leaderboard example as archived.</td>
+</tr>
+<tr>
+<td>Your own representative evaluation</td>
+<td>Does it solve your task on real input shapes, language variants and difficult examples?</td>
+</tr>
+<tr>
+<td>Operational pilot metrics</td>
+<td>Can you meet latency, error, cost-per-completed-task and review targets under expected load?</td>
+</tr>
+</tbody>
+</table>
+<h3>Illustrative ticket-routing evaluation</h3>
+<p>Compare against a keyword or manual-routing baseline. Score macro-F1 and per-class recall so common categories do not conceal missed rare categories. Measure incorrect automatic routing, human-review rate and p95 latency. Inspect low-confidence, ambiguous and multilingual examples before choosing a launch policy.</p>
+<h3>Write a decision memo</h3>
+<p><strong>Recommendation.</strong> Name the task, candidate revision, benchmark evidence, your evaluation set and the strongest alternative.</p>
+<p><strong>Release criteria.</strong> Set acceptance bars for quality, latency, cost and safety before the pilot. Log regressions, document limits and identify an owner who can halt rollout.</p>
+<p><strong>Revisit triggers.</strong> Rerun checks after model, prompt, training data or provider changes. Update the model documentation and track whether live guardrails drift.</p>
+<p><strong>Remember.</strong> Set the launch criteria before reviewing results.</p>
+<h3>Live strategy and Hub practice</h3>
+<p>The portal lists a complete-and-ship build-along. The transcript shows a strategy class and a tour of Hugging Face. In the live work, the instructor discussed M365 Copilot pricing alternatives, searched for models and datasets, inspected fashion-related results and explored Spaces. Deck activities such as a scored model pilot and full fine-tuning are useful extensions. A class-wide completed run of those activities is unconfirmed.</p>
+<p>The assigned product exercise was to choose an existing product, redesign it as an AI-native experience and write a PRD covering pain points, prioritised features and the proposed workflow. Treat pricing amounts discussed as illustrations, and define your own pilot evidence.</p>
+<p><strong>Remember.</strong> Capture the class demo and planned pilots as separate evidence.</p>
+<h3>M365 Copilot pricing case</h3>
+<p>Arun used four hypothetical pricing structures to show how an AI feature changes the economics of an existing subscription. The live example says <strong>$5.50 for Outlook Copilot, $3 for Teams Copilot and $10 for the M365 Copilot option</strong>. The strategy handout instead records $5 for Outlook. These are classroom figures.</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Customer upside</th>
+<th>Business trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separate charges for each Copilot</td>
+<td>Buy only the app capability you need.</td>
+<td>Shows willingness to pay by product, but creates multiple choices and charges.</td>
+</tr>
+<tr>
+<td><strong>$25 monthly bundle</strong></td>
+<td>One price and a simpler purchase decision.</td>
+<td>Heavy multi-app users may value it more than occasional single-app users.</td>
+</tr>
+<tr>
+<td>Include Copilot in the annual M365 licence</td>
+<td>Easy to adopt with predictable billing.</td>
+<td>Microsoft absorbs varying inference costs in the licence economics.</td>
+</tr>
+<tr>
+<td>Base M365 licence plus Copilot usage</td>
+<td>Light users can pay for what they use.</td>
+<td>Revenue can scale with demand, but buyers need a way to forecast and control spending.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remember:</strong> compare adoption, customer predictability, inference cost and margin at different usage levels.</p>
+<h3>Spotify as an AI-native experience</h3>
+<p>Instead of choosing an existing playlist, the user starts by saying what they are doing, such as a morning workout. The assistant creates a playlist, adjusts it as the user describes how they feel, and can save the useful context for a later session. The class discussed voice, dynamic generation, revisions and permissioned memory. This was a redesign exercise. A practical test would compare time to useful music, how often the user corrects the playlist and whether later suggestions reflect only preferences the user chose to save.</p>
+<h3>Hugging Face examples from the live walkthrough</h3>
+<ul>
+<li><strong>Models:</strong> filter for text-to-speech. Arun preferred sorting by likes for initial discovery and compared likes with GitHub stars. Likes and downloads help find candidates. Neither establishes performance on your task.</li>
+<li><strong>Model cards and arXiv:</strong> open a model page, inspect its examples, supported libraries, usage instructions and links to research. Use an arXiv paper to understand the reported method and limits, then test the candidate on your own examples.</li>
+<li><strong>Datasets:</strong> the fashion search surfaced a Zalando example and Fashionpedia. Check rows, labels, licence and provenance before picking by record count or popularity.</li>
+<li><strong>Spaces:</strong> the class tried a music demo using MiniMax to turn a prompt into song material. A Space demonstrates the selected workflow and inputs. Capacity and GPU requirements depend on the model and deployment.</li>
+</ul>
+<h2>Worked example</h2>
+<h3>One workflow, two AI strategies</h3>
+<p>Consider a manager who needs to prep for a recurring leadership meeting. Inside an existing collaboration product, start from the meeting or channel and summarize accessible updates. An AI-native approach could start from the desired outcome and collect context across explicitly connected tools. Evaluate both on time to a reviewable brief, unsupported claims, coverage and whether sources can be checked.</p>
+<p>A lightweight model example uses fictional customer support tickets. A keyword baseline might route common intents but miss a rare issue. Compare it with two candidates on the same evaluation set. Examine disagreements and record the effect of routing uncertain messages to staff before comparing cost per completed ticket.</p>
+<p><strong>Applied to car loans.</strong> Compare a document checklist embedded in an existing dealer portal with an intent-first assistant for missing-document follow-up. Give both approaches the same cases, including ambiguous evidence and missing permissions. Compare time to a reviewable decision, correct guidance and the fraction needing help.</p>
+<h2>Frameworks to reuse</h2>
+<h3>6A. Strategy teardown template</h3>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User task</td>
+<td>Where does the user begin, what needs to be accomplished and why now?</td>
+</tr>
+<tr>
+<td>Context advantage</td>
+<td>What useful data and permissions does the product already have?</td>
+</tr>
+<tr>
+<td>Workflow impact</td>
+<td>Which steps change, which stay familiar and what control does the user need?</td>
+</tr>
+<tr>
+<td>Distribution and economics</td>
+<td>Who can adopt it, what must change in the habit, and who bears variable cost?</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Time and effort, quality checks, repeated use and permission or safety failures.</td>
+</tr>
+</tbody>
+</table>
+<h3>6B. Candidate record</h3>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>What to capture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>Model name, revision, licence, card and task.</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Quality from the card, internal representative evaluation, baseline and known gaps.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Relevant languages and coverage, dataset provenance, splits and restrictions.</td>
+</tr>
+<tr>
+<td>Cost and operations</td>
+<td>Typical input and output, p95 latency, errors, throughput and per-task cost.</td>
+</tr>
+<tr>
+<td>Go/no-go</td>
+<td>Acceptance bars, review plan, decision owner and revisit trigger.</td>
+</tr>
+</tbody>
+</table>
+<h3>Replay in brief</h3>
+<p><strong>1. Use the Model Hub.</strong> Search for a well-defined task such as text classification. Compare two model cards, including intended use and limits, and try inference on a fictional input.</p>
+<p><strong>2. Inspect the dataset.</strong> Read the dataset card, schema and sample rows. Check labels and train/validation/test splits. Use class examples such as support intent, multilingual translation or image classification to practise.</p>
+<p><strong>3. Estimate tokens.</strong> Run a representative short and long sample through the tokenizer exercise. Translate each result into cost only with a known model-specific rate.</p>
+<p><strong>4. Prototype in a Space.</strong> Test an interactive food-image classifier or support-intent classifier. Compare with a baseline, and record what the demo cannot assess.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Define&lt;br/&gt;Write the target outcome&quot;]
+  N1[&quot;Try&lt;br/&gt;Run a representative case&quot;]
+  N2[&quot;Check&lt;br/&gt;Compare expected and actual&quot;]
+  N3[&quot;Record&lt;br/&gt;Keep the result and decision&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<h3>Checks to run on your own build</h3>
+<p>Before reading a top-line benchmark, write the task, user language and test cases you need. Then open model cards and record revision, licence, relevant metric and known limits. Try two difficult cases, such as an ambiguous ticket and a phrase mixing two languages. A high score is useful for shortlisting, and the observed failures help define the review queue and acceptance criteria.</p>
+<p><strong>Is AI-native always preferable?</strong> Choose based on distinct workflow value, distribution, user control and reliable execution. Existing context and habits may matter more than a new interface.</p>
+<p><strong>What is the difference between a model and dataset card?</strong> One describes the model's use, metrics and limits. The other describes data provenance, structure and conditions of use.</p>
+<p><strong>When would you use MTEB?</strong> When shortlisting embeddings for retrieval, similarity or another relevant task. Choose the evaluation slice that matches the application.</p>
+<p><strong>Embedding.</strong> A vector representation used for similarity, retrieval and related tasks.</p>
+<p><strong>Model card.</strong> Documentation for an available model, including intended use, performance and limits.</p>
+<p><strong>Dataset split.</strong> Separate slices for fitting, tuning and final evaluation.</p>
+<p>Pick your own bounded AI feature. Decide whether it improves an existing workflow or warrants a new experience. Shortlist two models, write a baseline and a representative test set plan, then set a condition that would stop rollout.</p>
+<p>Write down what the test set excludes, such as a new language or a rare service request. Missing coverage can change a release decision even when supported cases pass.</p>
+<h2>Self-test</h2>
+<ol>
+<li>
+<p>Why might AI-added launch sooner?</p>
+</li>
+<li>
+<p>What should be held out until final scoring?</p>
+</li>
+<li>
+<p>Why pin a revision for an evaluation?</p>
+</li>
+<li>
+<p>Two models pass quality gates. What decides the pilot?</p>
+</li>
+<li>
+<p>What does a model card help you check first?</p>
+</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>
+<p>An existing product can supply distribution, context, workflow and customer trust.</p>
+</li>
+<li>
+<p>A representative test set that was excluded from training and tuning.</p>
+</li>
+<li>
+<p>It makes the candidate reproducible and reveals which changed version needs retesting.</p>
+</li>
+<li>
+<p>Compare cost, latency, reliability, licence and ease of support for the intended workflow.</p>
+</li>
+<li>
+<p>Intended use, model details, evidence, known limits and licence information where documented.</p>
+</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do.</p>
+<p>Redesign an existing product such as Hotstar, Swiggy or Uber as an AI-native experience. Write a PRD covering the pain points, prioritised features and proposed behaviour. Practise the Hugging Face model and dataset searches described in class.</p>
+<p>Sources and extended walkthroughs are listed in Class 34 - Notes.pdf.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-33-ai-app-with-lovable-and-n8n/"><small>← Previous</small><b>AI App with Lovable and n8n</b></a><a href="../class-35-ai-safety-privacy-and-risk/"><small>Next →</small><b>AI Safety, Privacy and Risk</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

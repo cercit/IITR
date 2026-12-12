@@ -1,6 +1,8 @@
 // Shared header, footer, theme toggle, data loading and markdown rendering. Theme key matches samsm.vercel.app.
 const THEME_KEY = 'sameer-portfolio-theme';
 const ME = 'https://samsm.vercel.app/';
+// pages in classes/<page>/ set data-root="../../" so shared links still reach the site root
+const ROOT = document.documentElement.dataset.root || '';
 const PAGES = [['roadmap.html', 'Roadmap'], ['projects.html', 'Projects'], ['learning.html', 'Learning'], ['tasks.html', 'Tasks'], ['exams.html', 'Exams']];
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -8,14 +10,15 @@ const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', {
 const shortDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 const today = () => new Date().toISOString().slice(0, 10);
 const classLabel = c => c.workshop ? 'Workshop' : 'Class ' + String(c.num).padStart(2, '0');
-const classHref = c => 'class.html#' + encodeURIComponent(c.slug).replace(/%20/g, '_');
+// static page per class note (built by tools/classpages.py); classes without notes keep the old address
+const classHref = c => c.page ? ROOT + 'classes/' + c.page + '/' : ROOT + 'class.html#' + encodeURIComponent(c.slug).replace(/%20/g, '_');
 
 function chrome() {
   const here = location.pathname.split('/').pop() || 'index.html';
-  const links = PAGES.map(([h, l]) => `<a href="${h}"${here === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
+  const links = PAGES.map(([h, l]) => `<a href="${ROOT + h}"${here === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   document.body.insertAdjacentHTML('afterbegin', `
 <header class="site-header wrap">
-  <a class="brand" href="index.html" aria-label="Masai Classes home"><span class="monogram" aria-hidden="true"><span>S</span>ameer</span><span class="brand-sub">/ Masai Classes</span></a>
+  <a class="brand" href="${ROOT}index.html" aria-label="Masai Classes home"><span class="monogram" aria-hidden="true"><span>S</span>ameer</span><span class="brand-sub">/ Masai Classes</span></a>
   <nav class="nav" aria-label="Main navigation">${links}<a class="home-link" href="${ME}">Main site <span aria-hidden="true">↗</span></a></nav>
   <button class="icon-button" data-theme-toggle aria-label="Switch theme">
     <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
@@ -44,7 +47,7 @@ function chrome() {
 }
 
 async function getJSON(p) { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return r.json(); }
-const loadData = () => getJSON('data/classes.json');
+const loadData = () => getJSON(ROOT + 'data/classes.json');
 
 function chips(c) {
   const a = { done: ['good', 'Assignment done'], partly: ['part', 'Assignment partly'], open: ['todo', 'Assignment to do'], none: ['muted', 'No assignment'] }[c.assignment] || ['muted', 'No assignment'];

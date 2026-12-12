@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 33: AI App with Lovable and n8n | Masai PM Course Notes</title>
+<meta name="description" content="Class 33 notes, AI App with Lovable and n8n (2 Nov 2026): A Lovable form sends a request to an n8n workflow. The webhook, AI Agent and response node make up...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/">
+<meta property="og:title" content="Class 33: AI App with Lovable and n8n | Masai PM Course Notes">
+<meta property="og:description" content="Class 33 notes, AI App with Lovable and n8n (2 Nov 2026): A Lovable form sends a request to an n8n workflow. The webhook, AI Agent and response node make up...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-11-02">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 33: AI App with Lovable and n8n", "item": "https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/#article", "headline": "Class 33: AI App with Lovable and n8n", "description": "Class 33 notes, AI App with Lovable and n8n (2 Nov 2026): A Lovable form sends a request to an n8n workflow. The webhook, AI Agent and response node make up...", "url": "https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-11-02", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 33</span><span><time datetime="2026-11-02">2 Nov 2026</time></span><span>Module 5</span></div>
+    <h1>AI App with Lovable and n8n</h1><p class="section-intro">UI/backend contracts, webhooks, orchestration and live-run checks</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2033%20-%20AI%20App%20with%20Lovable%20and%20n8n/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>2 November 2026 · Arun Nandewal · Portal: AI App Architecture &amp; Build-along: Setup</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>
+<p>A Lovable form sends a request to an n8n workflow. The webhook, AI Agent and response node make up the visible backend example.</p>
+</li>
+<li>
+<p>Define and test the response shape before connecting the UI. Keep progress, invalid input and provider failure states visible.</p>
+</li>
+<li>
+<p>Serial work has dependencies. Parallel work needs an explicit merge. A coordinator routes work and a reviewer checks it.</p>
+</li>
+<li>
+<p>In high-impact workflows such as hiring, keep a human reviewer in charge of outcomes and use fictional inputs for practice.</p>
+</li>
+<li>
+<p>Pinned node data can hide failures, so verify a fresh live execution before calling the integration ready.</p>
+</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Connect a web app to an AI workflow</h3>
+<p>The class deck shows a travel planner built with a Lovable front end and an n8n backend using Gemini. A traveller supplies their preferences, the workflow generates an itinerary, and the app displays it. The slide shows the project structure and backend/frontend stages. The implementation contract below is an original practice design based on that example.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Lovable UI&lt;br/&gt;Collect preferences&quot;]
+  N1[&quot;n8n webhook&lt;br/&gt;Receive and validate&quot;]
+  N2[&quot;AI Agent&lt;br/&gt;Generate itinerary&quot;]
+  N3[&quot;Lovable UI&lt;br/&gt;Render the result&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<h3>Make the data contract first</h3>
+<p><strong>Request.</strong> Choose explicit fields such as destination, startDate, endDate, interests and optional budget band. Validate required fields, allowed types and date order at the backend.</p>
+<p><strong>Success response.</strong> Return an itinerary object with destination and an ordered days array. Each day has a date and a list of activity suggestions. Return the same field names on every successful run.</p>
+<p><strong>Error response.</strong> Return a predictable error code and a short message the UI can show. An invalid date should highlight the date field. A temporary provider error should preserve the entered form values.</p>
+<h3>Decide where responsibilities sit</h3>
+<p>Lovable collects inputs and displays progress, errors and the itinerary. n8n coordinates requests and keeps model credentials on the server side. The AI step produces a draft plan. Structured output and code checks stop malformed responses before they reach the page.</p>
+<p><strong>Product boundary.</strong> An itinerary is a draft. Keep model-suggested venues separate from verified booking and availability data. Live prices and reservations would require additional trusted integrations and explicit user confirmation.</p>
+<p><strong>Remember.</strong> Test the response contract before the UI consumes it.</p>
+<h3>Build and verify the travel planner</h3>
+<p><strong>1. Start at the backend.</strong> Create the webhook, then add the validation step, AI Agent with model credential, and response step. Check a fictional payload manually in a test workflow.</p>
+<p><strong>2. Verify the response contract.</strong> Confirm the status, JSON content type and field names. Check that each itinerary day falls within the requested dates and that an invalid request never reaches the model.</p>
+<p><strong>3. Connect the form.</strong> Send the input as JSON. Parse the response before rendering. Give the user a visible progress state and prevent repeated submissions while one is pending.</p>
+<p><strong>4. Exercise failure paths.</strong> Use a blank destination, a reversed range and a simulated provider error. Test in the published app as well as the development environment.</p>
+<h3>Trace a failed request</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Where to look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Webhook does not receive an execution</td>
+<td>Check the deployment URL, HTTP method and workflow activation.</td>
+</tr>
+<tr>
+<td>Browser reports a cross-origin error</td>
+<td>Configure approved origins at the server boundary or use a trusted proxy. Authentication still applies.</td>
+</tr>
+<tr>
+<td>The app is stuck loading</td>
+<td>Check that all workflow branches return a response, and that the client handles timeouts.</td>
+</tr>
+<tr>
+<td>Text appears where cards should be</td>
+<td>Compare the response keys and types with the UI contract.</td>
+</tr>
+<tr>
+<td>Two plans arrive after one click</td>
+<td>Check event handlers, loading state and server-side request identity.</td>
+</tr>
+</tbody>
+</table>
+<p>Keep API keys out of the front-end source and browser requests. For a public pilot, use an appropriately secured server endpoint with rate limits, access controls, and execution logs that omit unnecessary personal data.</p>
+<p><img alt="Release the travel planner" src="../../notes/Class%2033%20-%20AI%20App%20with%20Lovable%20and%20n8n/images/class-33-revision.png">
+<em>Use the steps as a check while repeating the exercise.</em></p>
+<p><strong>Remember.</strong> A successful node run is one part of app QA.</p>
+<h3>Multi-agent orchestration</h3>
+<p>The deck's second demonstration is an HR resume analyser. Its visible serial example reads a job description and candidate responses, evaluates candidates against the description, and writes scores to a spreadsheet. The course shows notifications as an integration. For practice, use fictional profiles and make the results and any messages drafts for human review.</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Where it fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serial</td>
+<td>Tasks run in sequence. A rubric or normalized input is needed before scoring, and a score is needed before writing a review row.</td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td>Independent tasks run together, such as extracting several different evidence categories. An explicit merge step combines results by stable candidate ID.</td>
+</tr>
+<tr>
+<td>Coordinator</td>
+<td>A controller routes an item to a specialist based on the task, then collects or validates outputs.</td>
+</tr>
+<tr>
+<td>Reviewer</td>
+<td>A separate check or a human reviews missing evidence, inconsistencies and proposed actions before they affect a candidate.</td>
+</tr>
+</tbody>
+</table>
+<h3>A safe practice design</h3>
+<p>Use a job-related rubric and ask the system to link each rating to evidence in the supplied mock resume. Keep raw evaluation output separate from the human decision. Test missing evidence, conflicting outputs and equivalent profiles. Provide an explicit reviewer action before any status change or outbound message.</p>
+<h3>Revision exercise</h3>
+<p>Explain where the UI ends and workflow orchestration begins. Draw one serial and one parallel path for the same task, then identify the input and output of each node. State which failure would force a manual review.</p>
+<p><strong>Remember.</strong> Choose serial or parallel execution based on dependencies.</p>
+<h3>What the live app build revealed</h3>
+<p>The travel demo exposed a rendering mismatch when the workflow returned output that the generated Lovable interface did not display as intended. The class discussed changing the output format in n8n or adapting the UI when Lovable credits were available. The durable lesson is to agree the response format on both ends and test it with a live request.</p>
+<p>For the Health Hub practice, the instructor asked learners to unpin cached workflow data, set some fictional cases back to Pending and rerun the entire chain. In n8n, pinned data can stand in for a node's normal output during manual iteration. Unpinning and a new Pending row verify that the current trigger, lookup, model and writeback actually work together.</p>
+<p><strong>Remember.</strong> Remove pinned data to prove that real inputs reach the workflow.</p>
+<h2>Worked example</h2>
+<h3>A two-day travel planner request</h3>
+<p>An illustrative request uses Lisbon as the destination, a two-day range and the interests local food and museums. The backend rejects reversed dates before calling the agent. A valid request returns two ordered day objects. The UI renders the day headings and suggestions separately and makes the generated nature of the plan clear.</p>
+<p>Now simulate a provider timeout. The form retains the request. The backend returns a structured error, and the page offers a retry once the request has stopped. Record whether a retry triggers the same backend execution twice, whether both executions incur cost, and how that would be prevented.</p>
+<p><strong>Applied to car loans.</strong> In a vehicle-finance portal, collect the applicant's request and show a progress state while the back end reads the appropriate record. Agree on a response with current status, missing-document labels and next steps. An authorized officer can review an exception before any applicant communication is sent.</p>
+<h2>Frameworks to reuse</h2>
+<h3>6A. Front-end and workflow contract</h3>
+<table>
+<thead>
+<tr>
+<th>Contract item</th>
+<th>Travel example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Request</td>
+<td>Destination, start date, end date, interests and optional budget band.</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Required input, date ordering and a defensible maximum request size.</td>
+</tr>
+<tr>
+<td>Success</td>
+<td>Itinerary with ordered dates and suggestions.</td>
+</tr>
+<tr>
+<td>Failure</td>
+<td>Stable error code, user-readable message and any relevant field.</td>
+</tr>
+<tr>
+<td>Operational behavior</td>
+<td>Loading status, timeout, retry and duplicate prevention.</td>
+</tr>
+</tbody>
+</table>
+<h3>6B. Pick the orchestration pattern by dependency</h3>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Serial&lt;br/&gt;Each step depends on the last&quot;]
+  N1[&quot;Parallel&lt;br/&gt;Independent tasks share an input&quot;]
+  N2[&quot;Coordinator&lt;br/&gt;Routes tasks to specialists&quot;]
+  N3[&quot;Reviewer&lt;br/&gt;Checks evidence and actions&quot;]
+</pre>
+<h3>Replay in brief</h3>
+<h3>7A. Replay the travel planner from the local slide</h3>
+<p><strong>1. Review the project map.</strong> The course slide shows backend steps for a webhook, AI Agent, output, publish and URL test. The front end covers a build prompt, UI run and output formatting.</p>
+<p><strong>2. Run the backend first.</strong> In a test workflow, submit a small sample payload and inspect both success and invalid-input behavior.</p>
+<p><strong>3. Connect from Lovable.</strong> Map inputs to request fields. Render the result after checking types and show progress while the request runs.</p>
+<h3>Checks to run on your own build</h3>
+<p>Take one real sample request from the app, recording the data and returned fields. Then trigger a failure on purpose by supplying an impossible date range or stopping a test dependency. Keep the entered values available and update the interface only after the backend reports the actual outcome. Save the request, response and screenshots together so the next developer can reproduce the issue.</p>
+<p><strong>Why test the webhook before the form?</strong> It separates a workflow configuration or contract error from a front-end wiring problem.</p>
+<p><strong>When would parallel tasks help?</strong> When the checks do not depend on each other and their results can be combined deterministically.</p>
+<p><strong>Who decides hiring outcomes in the practice design?</strong> A human using a job-related rubric. The model supplies a draft with evidence and uncertainty for review.</p>
+<p><strong>Webhook.</strong> An HTTP interface through which a form or service starts a workflow.</p>
+<p><strong>Response contract.</strong> What the caller can expect from success and failure responses.</p>
+<p><strong>Merge by key.</strong> Combine independent outputs using the same stable request or entity ID.</p>
+<p>Write a one-page spec for an internal event planner. Draw the request, progress and error states, define the smallest useful result, and indicate where a human must approve an actual booking or outbound message.</p>
+<p>A browser may load the interface correctly even when the backend version is old. Use an identifiable fictional input and check the execution timestamp, expected workflow and returned payload. On the review side, ask two specialists to use the same stable test ID so their independent results can be combined reliably. If their evidence disagrees, hold the decision and surface the source text or test fixture the reviewer needs.</p>
+<ul>
+<li>
+<p>Putting model API keys or privileged workflow credentials in the generated front-end source.</p>
+</li>
+<li>
+<p>Allowing a success path with no matching UI error and timeout path.</p>
+</li>
+</ul>
+<h2>Self-test</h2>
+<ol>
+<li>
+<p>Who owns validation if a form already validates dates?</p>
+</li>
+<li>
+<p>Why is a reviewer different from a specialist?</p>
+</li>
+<li>
+<p>How do you keep two parallel outputs from crossing candidates?</p>
+</li>
+<li>
+<p>A request hits the webhook but the UI never stops loading. What do you check?</p>
+</li>
+<li>
+<p>What can a pinned result hide?</p>
+</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>
+<p>The backend still validates every request. Client validation can give early feedback.</p>
+</li>
+<li>
+<p>A specialist produces an output. A reviewer decides whether it is suitable to use or escalate.</p>
+</li>
+<li>
+<p>Put a stable candidate ID on each input and merge only matching IDs.</p>
+</li>
+<li>
+<p>All branches return a response, and the client handles failure and timeout.</p>
+</li>
+<li>
+<p>It can bypass live node input during a manual test and hide a broken upstream dependency.</p>
+</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do.</p>
+<p>Practise the Lovable travel planner integration and repair any rendering mismatch. Import the Health Hub workflow, unpin test data, reset fictional cases to Pending and run end to end. Continue the shared easy, medium and bonus workflow exercises.</p>
+<p>Sources and extended walkthroughs are listed in Class 33 - Notes.pdf.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-32-first-ai-agent-in-n8n/"><small>← Previous</small><b>First AI Agent in n8n</b></a><a href="../class-34-ai-product-strategy-and-hugging-face/"><small>Next →</small><b>AI Product Strategy and Hugging Face</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

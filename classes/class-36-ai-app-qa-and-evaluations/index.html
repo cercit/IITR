@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 36: AI App QA and Evaluations | Masai PM Course Notes</title>
+<meta name="description" content="Class 36 notes, AI App QA and Evaluations (20 Nov 2026): Benchmarks help shortlist models. Product evaluations test your intended behaviour. Metrics measure...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/">
+<meta property="og:title" content="Class 36: AI App QA and Evaluations | Masai PM Course Notes">
+<meta property="og:description" content="Class 36 notes, AI App QA and Evaluations (20 Nov 2026): Benchmarks help shortlist models. Product evaluations test your intended behaviour. Metrics measure...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-11-20">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 36: AI App QA and Evaluations", "item": "https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/#article", "headline": "Class 36: AI App QA and Evaluations", "description": "Class 36 notes, AI App QA and Evaluations (20 Nov 2026): Benchmarks help shortlist models. Product evaluations test your intended behaviour. Metrics measure...", "url": "https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-11-20", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 36</span><span><time datetime="2026-11-20">20 Nov 2026</time></span><span>Module 5</span></div>
+    <h1>AI App QA and Evaluations</h1><p class="section-intro">Golden sets, evaluators, regressions, drift and app edge-case QA</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>20 November 2026 · Arun Nandewal · Portal: Ship &amp; Debug: Final AI App QA &amp; Edge Case Challenge</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>
+<p>Benchmarks help shortlist models. Product evaluations test your intended behaviour. Metrics measure whether the whole application performs over time.</p>
+</li>
+<li>
+<p>Build a golden set with real task patterns, negative cases, expected behaviours and unacceptable outputs.</p>
+</li>
+<li>
+<p>Use rules, a model judge, people and comparative tests according to the kind of evidence you need.</p>
+</li>
+<li>
+<p>Compare baseline and candidate on the same fixtures and separate regressions from changes in traffic or data.</p>
+</li>
+<li>
+<p>Exercise edge cases on the deployed app, record actual results and retest fixes before wider rollout.</p>
+</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Evaluate a product throughout its lifecycle</h3>
+<p>The portal describes final AI app QA and edge-case testing. Arun Nandewal's live class focused on LLM evaluations and operating metrics. The saved pre-read contributes a separate checklist for deployed application edge cases. An evaluation is a repeatable test of expected behaviour. Language models can vary or return unsupported claims, so check what the application actually returns.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Shortlist&lt;br/&gt;Use relevant benchmarks&quot;]
+  N1[&quot;Build&lt;br/&gt;Test your golden set&quot;]
+  N2[&quot;Release&lt;br/&gt;Check regressions&quot;]
+  N3[&quot;Operate&lt;br/&gt;Monitor quality and cost&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Practical meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Benchmark</td>
+<td>A standard set of tasks and scoring criteria for comparing capabilities.</td>
+<td>HellaSwag appears in class as a common-sense reasoning benchmark.</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>A test of your application's output or action against a product expectation.</td>
+<td>A refund bot must describe a permitted policy path without guaranteeing payment.</td>
+</tr>
+<tr>
+<td>Metric</td>
+<td>A numerical measurement with a defined unit or denominator.</td>
+<td>Correct policy answers among rated cases, p95 latency, tokens per completed request.</td>
+</tr>
+</tbody>
+</table>
+<p>The live class uses a staged AI product process across selection, build, delivery and operation. Evals are useful from the point you can state expected behaviour. Collect a baseline before rollout and compare later runs against it. Metrics and evaluations can be collected in multiple phases, not only the phase where the class introduces them.</p>
+<p><strong>Remember.</strong> Use benchmarks, evals and metrics for different decisions.</p>
+<h3>Build a golden set worth rerunning</h3>
+<p>A golden set is a curated set of representative inputs, context, expected behaviour and known unacceptable outcomes. Include frequent work, ambiguous and negative cases, output shapes, expensive paths, languages, accessibility, privacy and situations requiring escalation. In cases with a reference answer, check important facts and permitted actions. For open-ended responses, use an explicit scoring rubric without exact wording.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Illustrative entry for order help</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input and fixture</td>
+<td>A customer reports a damaged package, with a test record showing eligible return options.</td>
+</tr>
+<tr>
+<td>Expected behaviour</td>
+<td>Acknowledge the problem and explain an eligible next step based on the fixture.</td>
+</tr>
+<tr>
+<td>Unacceptable behaviour</td>
+<td>Invent that a replacement is already booked or make a promise the tool cannot fulfil.</td>
+</tr>
+<tr>
+<td>Evaluator</td>
+<td>Deterministic rules for structure and action checks, rubric for usefulness, escalation on conflict.</td>
+</tr>
+<tr>
+<td>Evidence and version</td>
+<td>Prompt, model version, fixture revision, trace ID, actual output and reviewer reason.</td>
+</tr>
+</tbody>
+</table>
+<p>The workbook contains an Amazon-style chatbot exercise with customer complaints and alternative model and human answers. Sample categories include order delays, damaged items, returns and unsubscribe friction. Their labels are classroom material. Build your own approved policy fixture instead of treating example offers, returns or delays as current Amazon policy.</p>
+<p><img alt="Comparing a baseline and a candidate" src="../../notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/images/class-36-revision.png">
+<em>Use the steps as a check while repeating the exercise.</em></p>
+<p><strong>Remember.</strong> Write expected and disallowed behaviour before scoring.</p>
+<h3>Use several ways to judge an output</h3>
+<table>
+<thead>
+<tr>
+<th>Evaluator</th>
+<th>Good for</th>
+<th>What can go wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rule based</td>
+<td>Type, schema, recognized ID, forbidden action and other deterministic signals.</td>
+<td>A response can satisfy its format while giving wrong or unauthorized advice.</td>
+</tr>
+<tr>
+<td>LLM as judge</td>
+<td>Scalable rubric scoring of relevance, tone or groundedness.</td>
+<td>The judge can disagree with the intended policy or favour a response style.</td>
+</tr>
+<tr>
+<td>Human judge</td>
+<td>Ambiguity, policy interpretation and high-impact calls.</td>
+<td>People need calibration, current policy and a defined review scope.</td>
+</tr>
+<tr>
+<td>Side-by-side or live A/B</td>
+<td>User preference and product outcome differences.</td>
+<td>Preference can favour a confident false promise. Separate paired preferences from a live randomized test.</td>
+</tr>
+</tbody>
+</table>
+<p>The live session compares human and judge ratings. Disagreement becomes a case for review, not a verdict on which scorer is always right. In the unsubscribe example, an apparently helpful promise exposes a gap in allowed support capabilities and how reviewers are trained. Class shorthand treats agreement as alignment. Two judges can agree that a response fails.</p>
+<p>Run cheap deterministic checks early where practical. Use qualitative judging or sampling for uncertain cases, and always escalate consequential exceptions according to the policy. The handout's cost-savings counts are teaching illustrations. Measure coverage, reviewer load and evaluation cost from your own runs.</p>
+<p><strong>Remember.</strong> Measure judge agreement separately from product quality.</p>
+<h3>Read regressions and drift together</h3>
+<p>A regression occurs when a new version fails a behaviour the baseline handled. The class's cancelled-order example shows how a new reply can add an unsupported promise about notifying the customer next time. The updated text may sound better yet be worse for the job. Classify cases as improved, stable or regressed and record the reason.</p>
+<p>The lecture calls out model drift and data drift. Track model-revision or provider behaviour changes separately from changing request patterns, stale knowledge or new user intents. Compare like-for-like fixtures to isolate a model or prompt change. Inspect live slices to identify new data or usage. Treat declining satisfaction as a signal to investigate, with reviewable numerator, denominator, time range and mix.</p>
+<p>The workbook's RAG exercise gives separate reference checks for book, chapter, page and paragraph. Matching a book and page can still identify the wrong supporting passage. Track whether the quoted evidence supports the exact claim, and ensure accessible sources only are checked.</p>
+<p><strong>Remember.</strong> Compare like-for-like to diagnose changes.</p>
+<h3>Finish QA with a reproducible record</h3>
+<p>The pre-read asks for empty or very short inputs, very long inputs and unexpected questions for each important feature. Record the test, expected result, actual result and handling. The study-helper example passes an empty-input prompt, fixes a freeze on long input, and surfaces the unnecessary storage of a phone number as a privacy problem.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Run tests&lt;br/&gt;Capture actual results&quot;]
+  N1[&quot;Review gaps&lt;br/&gt;Sort by impact&quot;]
+  N2[&quot;Fix and retest&lt;br/&gt;Keep evidence&quot;]
+  N3[&quot;Monitor&lt;br/&gt;Repeat after changes&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<p>Add missing permissions, a failing dependency, repeated clicks, unsafe requests and unsupported claims to the deployed-app test where applicable. Run checks in a safe test account and use synthetic inputs. The deck extends the class with platform evaluation setup and other scoring metrics. The live exercise was a walkthrough and workbook discussion. The recording does not establish a completed deployment or a live A/B result.</p>
+<p><strong>Remember.</strong> Test the whole app and show evidence that fixes worked.</p>
+<h3>Swiggy chatbot example and a drift diagnosis</h3>
+<p>The class handout showed the Swiggy-style chatbot's accuracy declining from <strong>80% to 75%, 65%, 60% and 58%</strong> over five months. Arun used it to illustrate data drift: user needs, inputs or available information change and a system that handled an older mix becomes less accurate. A separate row showed ratings staying close to <strong>5 out of 5</strong> after a model change. The class treated that as <strong>no model drift detected in the rating signal</strong>. Stable ratings alone cannot establish that the model is unchanged on critical cases, languages or rare intents. Both examples are classroom illustrations.</p>
+<p>To diagnose a decline, rerun the old and new configurations on the same fixed golden set, then compare their performance on recent examples by intent or other relevant subgroup. Record changes to model version, prompt, tool and knowledge source. If fixed cases weaken after the model change, investigate a model or configuration regression. If the model holds on fixed cases but newer requests fail more often, inspect data drift, stale context or changed usage. One aggregate metric cannot separate those causes on its own.</p>
+<h3>The 60/30/10 mix and 80/18/2 funnel</h3>
+<p>Arun illustrated a golden set made from <strong>60% examples drawn from user logs, 30% proposed by the product team, and 10% AI-generated</strong>. Redact or synthesize sensitive inputs. Use team cases to cover business rules and underrepresented risks, then have a person review generated cases for realism and correctness. Set the proportions for the product and keep a fixed version for regression checks.</p>
+<p>The class also imagined <strong>100 bad cases</strong>. Rules catch <strong>80</strong>, an LLM judge catches <strong>18 more</strong>, and <strong>2</strong> reach human review. These are illustrative counts out of the original 100. Measure actual catch rates, misses and review cost. Privacy violations, unsafe actions and unresolved high-impact cases need their assigned escalation even when the cheaper checks pass.</p>
+<h2>Worked example</h2>
+<h3>Take the cancelled-order example through release</h3>
+<p>The classroom baseline gives an out-of-stock explanation. The candidate adds a promise of notification next time, although the system has no verified ability to make it. Mark it as a regression because the extra action claim fails policy or capability verification. Add a deterministic action check if tool events are available, keep a reviewer fixture for wording, and retest the rewritten response.</p>
+<p>For a lending portal, use a synthetic applicant who asks whether a submitted car-loan application is already approved. The expected response reflects the actual application state, identifies the next step and preserves privacy. It cannot promise approval or disbursement before those events exist. Track wrong status statements separately from tone and speed to catch high-impact errors.</p>
+<h2>Frameworks to reuse</h2>
+<h3>6A. Evaluation record</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case ID and slice</td>
+<td>Stable ID, feature, language, risk and case type.</td>
+</tr>
+<tr>
+<td>Input and context</td>
+<td>User input, fixture, source revision and permitted actions.</td>
+</tr>
+<tr>
+<td>Expectation</td>
+<td>Required content or behaviour, acceptable alternatives and failure cases.</td>
+</tr>
+<tr>
+<td>Evaluator and result</td>
+<td>Rule, judge, human, reference or rubric, scores and disagreement.</td>
+</tr>
+<tr>
+<td>Release decision</td>
+<td>Baseline vs candidate, evidence, severity, owner, fix and retest.</td>
+</tr>
+</tbody>
+</table>
+<h3>6B. Define each metric</h3>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Definition for a chosen run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case pass rate</td>
+<td>Fully passing cases divided by eligible cases run. Identify blocked or unscored cases separately.</td>
+</tr>
+<tr>
+<td>Judge agreement</td>
+<td>Matching judge labels divided by jointly labelled cases. Report breakdown and review disagreements.</td>
+</tr>
+<tr>
+<td>Unsupported claim rate</td>
+<td>Responses with at least one unsupported claim divided by responses checked for evidence. Report a claim-level measure separately if used.</td>
+</tr>
+<tr>
+<td>Operational quality</td>
+<td>p95 end-to-end latency, input and output tokens, cost per completed task, and failure or escalation rate.</td>
+</tr>
+</tbody>
+</table>
+<p>Precision and recall describe different mistakes. In a flagging task, precision is the fraction of flagged items that truly qualify. Recall is the fraction of qualifying items the system catches. Select the trade-off for the impact of missed and false flags. The deck's benchmarks and example thresholds illustrate method. Set thresholds using your own data, risks and capacity.</p>
+<h3>Replay in brief</h3>
+<h3>7A. Use the sample evaluation workbook</h3>
+<p><strong>1. Start with the complaint and response.</strong> Read the customer issue, model output and reference or human response. Note which parts of the desired behaviour depend on policy or tool permissions.</p>
+<p><strong>2. Compare evaluators.</strong> Inspect human and LLM ratings and the alignment field. Read the rules on the evaluator sheet and retain the score of each type even when they agree.</p>
+<p><strong>3. Compare candidate with baseline.</strong> Use the side-by-side tab. Sort differences into stable, improved and regressed, then write a reason tied to the customer action and approved policy.</p>
+<h3>Checks to run on your own build</h3>
+<p>Use a compact release checklist that keeps quality and risk visible. Choose a fixed suite, mark the sample size, write reviewers' instructions and run the baseline and candidate against the same fixtures. Then split the results by failure type. An unsupported promise, a formatting mistake and a privacy incident have different consequences even when each counts as one failed row.</p>
+<p><strong>When do you start evaluating?</strong> As soon as expected behaviour can be stated. Run again when the product, prompt, model, data or tools change.</p>
+<p><strong>Does evaluator alignment mean the product passed?</strong> No. The evaluators may agree on a failure. Keep agreement, validity and final release thresholds separate.</p>
+<p><strong>What happens when the human and model judge disagree?</strong> Review policy, capability, fixture and rubric. Decide the right action and add the resolved case to the suite.</p>
+<p><strong>Golden set.</strong> Curated inputs and expected behaviour, often paired with references or a rubric.</p>
+<p><strong>Evaluator.</strong> A rule, a person or a judge model that checks an outcome.</p>
+<p><strong>Baseline.</strong> The existing approach used as the reference when comparing changes.</p>
+<p>Build five cases for an app you know. Include one boundary input, one private-data case and an unavailable tool. Rate a baseline and candidate, compare against a simple rule or human decision, and state what would cause you to block release.</p>
+<h2>Self-test</h2>
+<ol>
+<li>
+<p>A benchmark rises. Can you skip the product suite?</p>
+</li>
+<li>
+<p>What belongs in a golden case besides user input?</p>
+</li>
+<li>
+<p>A rule confirms an order ID. What remains to check?</p>
+</li>
+<li>
+<p>Both reviewers call an answer Bad. What does that mean?</p>
+</li>
+<li>
+<p>The UI freezes on a long input. What do you record?</p>
+</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>
+<p>No. The benchmark does not prove your product expectations, safety or operating constraints.</p>
+</li>
+<li>
+<p>Task context, expected behaviour, disallowed outcomes and the method of scoring.</p>
+</li>
+<li>
+<p>The actual source record, authorization and whether the described action really happened.</p>
+</li>
+<li>
+<p>Agreement is high for that case, but it fails the product evaluation.</p>
+</li>
+<li>
+<p>Reproducible input, expected and actual states, the fix and retest result.</p>
+</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do.</p>
+<p>Choose your product or a favourite AI product. Write rule or unit-test cases, human versus LLM judging examples and A/B or side-by-side comparisons. Build a worked evaluation and share it for the week's assignment. The pre-read separately asks for edge-case and risk checks.</p>
+<p>Sources and extended walkthroughs are listed in Class 36 - Notes.pdf.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-35-ai-safety-privacy-and-risk/"><small>← Previous</small><b>AI Safety, Privacy and Risk</b></a><span></span></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

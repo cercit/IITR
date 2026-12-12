@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 30: Building App UIs with Softr | Masai PM Course Notes</title>
+<meta name="description" content="Class 30 notes, Building App UIs with Softr (23 Oct 2026): Softr serves the user-facing workflow. Airtable holds relationships, statuses and the source records.">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-30-building-app-uis-with-softr/">
+<meta property="og:title" content="Class 30: Building App UIs with Softr | Masai PM Course Notes">
+<meta property="og:description" content="Class 30 notes, Building App UIs with Softr (23 Oct 2026): Softr serves the user-facing workflow. Airtable holds relationships, statuses and the source records.">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-30-building-app-uis-with-softr/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-10-23">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 30: Building App UIs with Softr", "item": "https://samsm.vercel.app/IITR/classes/class-30-building-app-uis-with-softr/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-30-building-app-uis-with-softr/#article", "headline": "Class 30: Building App UIs with Softr", "description": "Class 30 notes, Building App UIs with Softr (23 Oct 2026): Softr serves the user-facing workflow. Airtable holds relationships, statuses and the source records.", "url": "https://samsm.vercel.app/IITR/classes/class-30-building-app-uis-with-softr/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-30-building-app-uis-with-softr/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-10-23", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 30</span><span><time datetime="2026-10-23">23 Oct 2026</time></span><span>Module 5</span></div>
+    <h1>Building App UIs with Softr</h1><p class="section-intro">Softr page and role plan, current-record filters and writeback tests</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2030%20-%20Building%20App%20UIs%20with%20Softr/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>23 October 2026 · Arun Nandewal · Portal: Workshop: Building App UIs with Glide</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>
+<p>Softr serves the user-facing workflow. Airtable holds relationships, statuses and the source records.</p>
+</li>
+<li>
+<p>Lists and boards open details. Related blocks filter by the current patient or case.</p>
+</li>
+<li>
+<p>Build controlled create and edit actions. Check each one against the Airtable row that should change.</p>
+</li>
+<li>
+<p>Publish, then verify staff and doctor roles separately from the editor and from a signed-out visitor.</p>
+</li>
+<li>
+<p>The live class used Softr, and the assigned bulk-order practice transfers the same pattern to a new domain.</p>
+</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Design the app around staff tasks</h3>
+<p>The class separates storage from the interface. Airtable keeps the patients, cases, doctors, labs and medications. Softr selects which records and fields staff can see and exposes actions that write back to Airtable.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Staff form&lt;br/&gt;Enter required values&quot;]
+  N1[&quot;Softr action&lt;br/&gt;Create the case&quot;]
+  N2[&quot;Airtable&lt;br/&gt;Save linked record&quot;]
+  N3[&quot;Cases view&lt;br/&gt;Show saved case&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<h3>Map tasks to pages and blocks</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What the block shows or does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home</td>
+<td>Navigation, sign-in and an authorized view of pending critical labs.</td>
+</tr>
+<tr>
+<td>Patients</td>
+<td>Searchable patient list. Selecting a row opens that patient's detail page.</td>
+</tr>
+<tr>
+<td>Patient details</td>
+<td>Profile and lists filtered to that patient's Cases and Medications.</td>
+</tr>
+<tr>
+<td>Cases</td>
+<td>Open Cases as a board grouped by Status or as a table.</td>
+</tr>
+<tr>
+<td>Case details</td>
+<td>Case fields and a Lab Results list filtered to the current case.</td>
+</tr>
+<tr>
+<td>Lab Results</td>
+<td>Most recent labs first, with a staff action to mark a notification.</td>
+</tr>
+</tbody>
+</table>
+<p>The lab builds the interface with Softr. The slides also use a bulk food-order example to show the same split. An order form writes into a back-end orders table, while the customer sees the order and delivery state relevant to them.</p>
+<h3>The record context matters</h3>
+<p>When a list opens a detail page, the selected record supplies the context for each related list. A patient page with no current-patient filter can show unrelated cases. Test with two different sample patients whose related records are easy to distinguish.</p>
+<p><strong>Remember.</strong> Build around a staff task and its record context.</p>
+<h3>Connect, write and publish</h3>
+<h3>Build in this order</h3>
+<p><strong>1. Connect the data source.</strong> Use the lab's Airtable connection flow and scope access to the exercise base. A write action needs write permission. Use fictional data and keep tokens in the connector.</p>
+<p><strong>2. Configure display.</strong> Map item titles, secondary fields and status tags. Use the Patients grid for search, and an Open cases view for the Cases board. Configure item-click navigation and test the linked-list filters.</p>
+<p><strong>3. Create a case.</strong> Enable a New case action. Require Case ID, Patient, Doctor and Chief Complaint. Use linked-record selectors for Patient and Doctor. Set Status to Active in the lab and show a confirmation after the save.</p>
+<p><strong>4. Edit a case.</strong> Allow staff to change Status and Follow-Up Notes where required. Check that the right Airtable row updates and that unrelated fields are protected.</p>
+<p><strong>5. Mark a lab.</strong> The Lab Results list can set Doctor Notified. Hide the action when the checkbox is already marked. A manual checkbox records the staff action. The automated send itself is covered in Class 31.</p>
+<p><strong>6. Publish and test.</strong> Sign in with a test staff identity, open a separate signed-out window and test the live app on a phone. Editor changes are visible on the published site after publishing them.</p>
+<h3>Two layers of access control</h3>
+<p>Authentication identifies the user. Authorization determines which records and actions that user may access. Use a staff-only page for any lab queue with case information. The workshop also shows a My cases filter using the signed-in doctor's email. Validate its matching behavior and access rules with separate identities, including direct links and writes.</p>
+<p><strong>Demo setup.</strong> The workshop describes a public Home with a lab teaser from the classroom dataset. Use a public sign-in page and an authenticated staff dashboard if visible records contain patient or case information.</p>
+<p><img alt="Publish and verify" src="../../notes/Class%2030%20-%20Building%20App%20UIs%20with%20Softr/images/class-30-revision.png">
+<em>Use the steps as a check while repeating the exercise.</em></p>
+<p><strong>Remember.</strong> Display rules and security rules must agree.</p>
+<h3>Test the experience end to end</h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Signed-out visitor opens /patients</td>
+<td>The app requires sign-in, including on a copied detail link.</td>
+</tr>
+<tr>
+<td>Staff selects a different patient</td>
+<td>The profile and linked cases and medications update to match.</td>
+</tr>
+<tr>
+<td>New Case misses a required field</td>
+<td>A validation message appears and no Airtable row is created.</td>
+</tr>
+<tr>
+<td>Staff updates follow-up notes</td>
+<td>The existing Airtable record changes and shows the update after reload.</td>
+</tr>
+<tr>
+<td>Doctor opens My cases</td>
+<td>Only authorized cases are available. Another doctor sees a different result.</td>
+</tr>
+<tr>
+<td>A filter matches no rows</td>
+<td>The app explains that there are no matches and offers a way to reset the filter.</td>
+</tr>
+</tbody>
+</table>
+<h3>Troubleshooting</h3>
+<p><strong>Empty list.</strong> Verify the base, table, attached Airtable view, block filter and account permissions in that order.</p>
+<p><strong>Write fails.</strong> Check the connection's write access, which required fields the form sends, and that the linked values identify existing records.</p>
+<p><strong>Preview works, live site does not.</strong> Publish the latest version and retry as the target role. Check that both views use the same base and filters.</p>
+<h3>Practice and verify</h3>
+<p>Add an App Feedback form that records the page, rating and the point of confusion. Ask three classmates to find a patient's active case, update a follow-up note and locate the critical queue. Record where they hesitate, fix the two most frequent issues and retest the same tasks.</p>
+<p><strong>Remember.</strong> Test the live app as both an allowed and a restricted user.</p>
+<h3>Live demo and bulk-order homework</h3>
+<p>The portal title says Glide. The live class built with Softr and Airtable, moving from a connected database to list and detail pages and a published interface. When a learner changed the build after publishing, the existing app needed another publish. Creating a whole new app was unnecessary.</p>
+<p>The instructor set a Swiggy-style bulk-order exercise. Model what the buyer chooses, what gets ordered and how delivery information is tracked, then build an app that writes into the underlying data rather than duplicating it. Keep this separate from the shared Health Hub workshop's practice and feedback activities.</p>
+<p><strong>Remember.</strong> Publish the latest changes before testing again.</p>
+<h2>Worked example</h2>
+<h3>Practice the nurse workflow</h3>
+<p>A fictional nurse finds a patient, adds a case and checks the newly created item's related labs. The New case form requires the linked Patient and Doctor, and the save returns a confirmation. The list or board should show the created case under Active. The nurse adds follow-up notes through the allowed edit action, then reloads to check persistence.</p>
+<p>Repeat with no Doctor selected. The app should explain which field needs attention and preserve the other entries. Then open a different patient and use the lab list as a cross-record check. A direct link tested from an unauthorized account should enforce the same policy as normal navigation.</p>
+<p><strong>Applied to car loans.</strong> For a dealer portal, start with one job: a dealer checks whether an application still needs a document. The dealer should see only records tied to their dealership. Give the credit officer a separate review action. Test that a saved document appears after reload and that changing the ID in a link never reveals another dealer's application.</p>
+<h2>Frameworks to reuse</h2>
+<h3>6A. Page specification</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Record before building</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User and intent</td>
+<td>Role, real task, entry point and success condition.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Source table or view, detail record, related records and visible fields.</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>Who may create or edit, allowed fields and confirmation behavior.</td>
+</tr>
+<tr>
+<td>States</td>
+<td>Loading, empty, forbidden, missing record, saved and failed.</td>
+</tr>
+<tr>
+<td>Proof</td>
+<td>A test identity and sample records with a verifiable expected result.</td>
+</tr>
+</tbody>
+</table>
+<h3>6B. Design access at each layer</h3>
+<p>Public navigation and hiding an interface control can help usability. Access requirements also need enforcement when the same data is reached through a detail URL, search, connected API or action.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Identity&lt;br/&gt;Who signed in?&quot;]
+  N1[&quot;Rows&lt;br/&gt;Which records are visible?&quot;]
+  N2[&quot;Fields&lt;br/&gt;What can be disclosed?&quot;]
+  N3[&quot;Actions&lt;br/&gt;What may change?&quot;]
+</pre>
+<h3>Replay in brief</h3>
+<p><strong>1. Connect.</strong> Start a blank Softr app and connect the exercise base. Confirm the connection can read and write only what the build needs.</p>
+<p><strong>2. Build Patients.</strong> Add a list, map Patient Name and the class display fields and enable search. Open a patient detail page from the item action.</p>
+<p><strong>3. Filter related blocks.</strong> On the patient detail page, filter Cases and Medications by the current patient. On Case details, filter Lab Results by the current case.</p>
+<p><strong>4. Build staff actions.</strong> Enable New case on Cases, restrict Update case to Status and Follow-Up Notes, and add Mark doctor notified on Lab Results.</p>
+<h3>Checks to run on your own build</h3>
+<p>Make a simple picture of the flow before adding features. Give every page an intended role, start state and result. Test a wrong patient, a missing field, a missing assignment and an allowed save in that order. Write down the first confusing moment for each participant. A failure to find the next step is useful evidence even if the database and published app are technically working.</p>
+<p><strong>Why might a case appear in Airtable but not in Softr?</strong> The selected view may filter it out, the current-record filter may not match, or the user's permissions may exclude it.</p>
+<p><strong>Does publishing create another database?</strong> In the workshop design the published app connects to the existing Airtable base. Publishing updates the deployed interface.</p>
+<p><strong>What does a one-click update do?</strong> It writes a known field value to a chosen record. The lab action marks Doctor Notified.</p>
+<p><strong>Block.</strong> A Softr component such as a list, table, details panel or form.</p>
+<p><strong>Record context.</strong> The selected record that the page uses as the basis for its data and related lists.</p>
+<p><strong>Writeback.</strong> An action in the app that changes the connected data source.</p>
+<p>Sketch a bulk-order portal using the slide example. Identify a buyer and operations role, define who can see delivery information, and choose which fields a buyer can change after submission. Write three acceptance tests covering create, update and a restricted action.</p>
+<p>Keep a short note of the active version, test identity and related records used. This lets another person distinguish a stale published build from an unexpected access rule. Repeat the exact actions that caused a problem.</p>
+<h2>Self-test</h2>
+<ol>
+<li>
+<p>What does a Patient details page use to filter medications?</p>
+</li>
+<li>
+<p>How would you test a staff-only route?</p>
+</li>
+<li>
+<p>The published app lacks a new button. Where do you look?</p>
+</li>
+<li>
+<p>What proves a successful follow-up update?</p>
+</li>
+<li>
+<p>Why check two patients on a detail page?</p>
+</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>
+<p>The current Patient record and the medication's linked Patient field.</p>
+</li>
+<li>
+<p>Open it signed out, then with allowed and disallowed test users. Repeat using direct links.</p>
+</li>
+<li>
+<p>Check the released version, role-specific visibility and permissions on the active connection.</p>
+</li>
+<li>
+<p>The expected existing row changes, and the new value remains visible after reload.</p>
+</li>
+<li>
+<p>The related lists should change with the selected patient, proving the filter follows the record context.</p>
+</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do.</p>
+<p>Build a Swiggy-style bulk-order database and front end. Show that a buyer's app action writes back to the right order record. The Health Hub mobile and feedback checks are workshop practice.</p>
+<p>Sources and extended walkthroughs are listed in Class 30 - Notes.pdf.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-29-no-code-foundations-and-airtable/"><small>← Previous</small><b>No-Code Foundations and Airtable</b></a><a href="../class-31-apis-as-a-product-and-n8n/"><small>Next →</small><b>APIs as a Product and n8n</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

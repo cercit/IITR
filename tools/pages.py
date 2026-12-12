@@ -4,7 +4,7 @@ import os
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = open(os.path.join(SITE, "tools", "head.html"), encoding="utf-8").read()
-V = "2"
+V = "3"
 MARKED = '<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>'
 MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>'
 
@@ -26,7 +26,9 @@ def seo(name, title):
     tags = f'<title>{title}</title>\n'
     if desc:
         tags += f'<meta name="description" content="{desc}">\n<meta property="og:description" content="{desc}">\n'
-    if name != "class.html":  # class.html?id=N holds a different note per id: no single canonical
+    if name == "class.html":  # only forwards old links to classes/<page>/: keep it out of search
+        tags += '<meta name="robots" content="noindex, follow">\n'
+    else:
         tags += f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n'
     tags += f'<meta property="og:title" content="{title}">\n<meta property="og:type" content="website">\n<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">\n'
     if name == "index.html":
@@ -135,83 +137,21 @@ loadData().then(({ modules, classes }) => {
 });
 """)
 
-# ---------- class note ----------
+# ---------- old class address ----------
+# Each class now has its own static page (classes/<page>/, built by tools/build.py). Old links
+# class.html#<class> forward there; the part after # never reaches the server, so this is done in the page.
 page("class.html", "Class note · Masai Classes", """
 <div class="wrap">
-  <header class="case-hero" id="hero"><a class="back-link" href="roadmap.html">← Roadmap</a></header>
-  <section class="made" id="made" hidden aria-labelledby="made-h"></section>
-  <article class="note" id="note">Loading…</article>
-  <nav class="pager" id="pager" aria-label="Other classes"></nav>
+  <header class="case-hero"><a class="back-link" href="roadmap.html">← Roadmap</a></header>
+  <article class="note" id="note"><p>Opening the class note… If nothing happens, pick the class from the <a href="roadmap.html">roadmap</a>.</p></article>
 </div>
 """, """
-// "What I made": the class work in notes/<class>/deliverable/
-const REPO = 'https://github.com/cercit/IITR/blob/main/';
-const enc = p => p.split('/').map(encodeURIComponent).join('/');
-const nice = f => f.replace(/\\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^./, s => s.toUpperCase());
-// each visit gets a number; a slower load for a class you've already left is thrown away
-let visit = 0;
-async function showMade(c, base, me) {
-  const el = document.getElementById('made'), files = c.made || [];
-  if (!files.length) { el.hidden = true; el.innerHTML = ''; return; }
-  const dir = base + '/deliverable/', gh = REPO + 'notes/' + enc(c.slug) + '/deliverable/';
-  const pics = files.filter(f => /\\.(png|jpe?g|webp|gif)$/i.test(f));
-  const rest = files.filter(f => !pics.includes(f) && f.toLowerCase() !== 'readme.md');
-  const link = f => {
-    const folder = f.includes('/') ? nice(f.split('/')[0]) + ': ' : '';
-    if (/\\.html?$/i.test(f)) return `<li><a href="${dir + enc(f)}" target="_blank" rel="noopener">${esc(folder)}open and play ↗</a></li>`;
-    return `<li><a href="${gh + enc(f)}" target="_blank" rel="noopener">${esc(folder + nice(f.split('/').pop()))} ↗</a></li>`;
-  };
-  let story = '';
-  if (files.some(f => f.toLowerCase() === 'readme.md')) {
-    const r = await fetch(dir + 'README.md', { cache: 'no-cache' });
-    if (me !== visit) return;
-    if (r.ok) {
-      // relative links in the write-up: documents open on GitHub, everything else (games, images) from the site
-      const html = renderMarkdown(await r.text(), base + '/deliverable').replace(/(<a[^>]+href=")(?!https?:|#|mailto:|\\/)([^"]+)"/g,
-        (m, pre, h) => pre + (/\\.(md|txt)$/i.test(h) ? gh : dir) + enc(decodeURIComponent(h)) + '"');
-      story = `<details class="made-story"><summary>Read the write-up</summary><div class="note-body">${html}</div></details>`;
-    }
-  }
-  if (me !== visit) return;
-  el.innerHTML = `<h2 id="made-h">What I made</h2>
-    ${pics.length ? `<div class="made-pics">${pics.map(f => `<a href="${dir + enc(f)}" target="_blank" rel="noopener"><img src="${dir + enc(f)}" alt="${esc(nice(f.split('/').pop()))}" loading="lazy"><span>${esc(nice(f.split('/').pop()))}</span></a>`).join('')}</div>` : ''}
-    ${rest.length ? `<ul class="made-files">${rest.map(link).join('')}</ul>` : ''}
-    ${story}`;
-  el.hidden = false;
-}
-
-function show() {
-  const me = ++visit;
-  document.getElementById('note').innerHTML = 'Loading…';
-  document.getElementById('made').hidden = true;
-  loadData().then(async ({ modules, classes }) => {
-    if (me !== visit) return;
-    const list = classes.filter(c => c.notes);
-    const want = decodeURIComponent(location.hash.slice(1).replace(/_/g, ' '));
-    const i = list.findIndex(c => c.slug === want), c = list[i];
-    if (!c) { document.getElementById('note').innerHTML = '<p>That class was not found. Go back to the <a href="roadmap.html">roadmap</a>.</p>'; return; }
-    const m = modules.find(x => x.id === c.module);
-    const base = 'notes/' + encodeURIComponent(c.slug);
-    document.title = `${classLabel(c)} · ${c.topic}`;
-    document.getElementById('hero').innerHTML = `<a class="back-link" href="roadmap.html">← Roadmap</a>
-      <div class="case-meta"><span>${classLabel(c)}</span><span>${fmtDate(c.date)}</span><span>${m ? m.name : ''}</span></div>
-      <h1>${esc(c.topic)}</h1><p class="section-intro">${esc(c.detail)}</p>
-      <div class="case-actions">${c.pdf ? `<a class="button" href="${base}/note.pdf">Download PDF ↓</a>` : ''}<span class="chips">${chips(c)}</span></div>`;
-    await showMade(c, base, me);
-    const r = await fetch(base + '/note.md', { cache: 'no-cache' });
-    const md = r.ok ? await r.text() : '';
-    if (me !== visit) return;
-    document.getElementById('note').innerHTML = r.ok ? renderMarkdown(md, base) : '<p>Could not load this note.</p>';
-    runMermaid();
-    const p = list[i - 1], n = list[i + 1];
-    document.getElementById('pager').innerHTML =
-      (p ? `<a href="${classHref(p)}"><small>← Previous</small><b>${esc(p.topic)}</b></a>` : '<span></span>') +
-      (n ? `<a href="${classHref(n)}"><small>Next →</small><b>${esc(n.topic)}</b></a>` : '<span></span>');
-    scrollTo(0, 0);
-  });
-}
-addEventListener('hashchange', show); show();
-""", MARKED + "\n" + MERMAID)
+loadData().then(({ classes }) => {
+  const want = decodeURIComponent(location.hash.slice(1).replace(/_/g, ' '));
+  const c = classes.find(x => x.slug === want && x.page);
+  location.replace(c ? classHref(c) : 'roadmap.html');
+}).catch(() => location.replace('roadmap.html'));
+""")
 
 # ---------- projects ----------
 page("projects.html", "Projects · Masai Classes", """

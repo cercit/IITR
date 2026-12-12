@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 13: Design Sprint | Masai PM Course Notes</title>
+<meta name="description" content="Class 13 notes, Design Sprint (24 Aug 2026): A big initiative is broken into user needs, scenarios, tasks and deliverables, and every level stays tied to...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-13-design-sprint/">
+<meta property="og:title" content="Class 13: Design Sprint | Masai PM Course Notes">
+<meta property="og:description" content="Class 13 notes, Design Sprint (24 Aug 2026): A big initiative is broken into user needs, scenarios, tasks and deliverables, and every level stays tied to...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-13-design-sprint/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-08-24">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 13: Design Sprint", "item": "https://samsm.vercel.app/IITR/classes/class-13-design-sprint/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-13-design-sprint/#article", "headline": "Class 13: Design Sprint", "description": "Class 13 notes, Design Sprint (24 Aug 2026): A big initiative is broken into user needs, scenarios, tasks and deliverables, and every level stays tied to...", "url": "https://samsm.vercel.app/IITR/classes/class-13-design-sprint/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-13-design-sprint/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-08-24", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 13</span><span><time datetime="2026-08-24">24 Aug 2026</time></span><span>Module 2</span></div>
+    <h1>Design Sprint</h1><p class="section-intro">End-to-end design sprint and roadmaps</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2013%20-%20Design%20Sprint/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>24 August 2026 · Arun Nandewal · portal "Academic Session 13", transcript titled "Workshop: End-to-End Design Sprint". Despite the title, the class is about delivery planning, not the five-day design sprint method.</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>A big initiative is broken into user needs, scenarios, tasks and deliverables, and every level stays tied to the goal above it.</li>
+<li>A scenario describes the situation; acceptance criteria say what must be observed for the work to count as done, including what must not happen.</li>
+<li>The PM states the outcome and constraints and works with specialists on the "how". Do not invent an encryption method just to sound technical.</li>
+<li>Scope, time and cost pull against each other. Show dependencies, buffers and changes openly instead of quietly adding work.</li>
+<li>A roadmap shows direction and sequence; an execution plan holds the near-term tasks, owners and estimates.</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Planning starts as familiar life planning</h3>
+<p>The class opened with a wedding. The goal: a wedding on 24 February 2024, six hours long, 150 guests, planned over six months with a budget of 20 lakh rupees (an example, not advice). It split into three responsibilities: venue and caterer, guest list and travel, shopping and decoration. Under the venue came scenarios (two meals and a snack, date available, guests served) and tasks (check availability, check budget, merge the two families' guest lists, check venue capacity). Unknown room needs and transport created a dependency on the guest and travel work. A dependency is work or a condition another task needs before it can go ahead.</p>
+<p><img alt="Wedding goal linked to responsibility, scenario and checking tasks" src="../../notes/Class%2013%20-%20Design%20Sprint/images/class13-02-wedding.png">
+<em>The venue-capacity task exists because it supports the guest and event requirements.</em></p>
+<pre class="mermaid">flowchart LR
+ A[Wedding goal and constraints] --&gt; B[Venue and caterer]
+ B --&gt; C[Available venue, guests served]
+ C --&gt; D[Availability, budget, capacity checks]
+ D --&gt; E[Rooms and transport risks]
+</pre>
+<p>Sprint planning was introduced as breaking large goals into executable, accountable work under time and budget limits. The purpose is to expose risks early and make clear who does what.</p>
+<p><strong>Remember:</strong> naming the overall goal is only step one; someone still needs a task and an owner.</p>
+<h3>From goal to stories: the offline-music case</h3>
+<p>The main case was offline listening in a music app (Spotify as the example). The business aim was premium retention where connectivity is poor; the user aim was listening without a connection or data. The epic, meaning a substantial body of work that may span several teams or sprints, was "offline downloads and listening". User stories under it covered downloading, playing downloaded music and deleting it, with download quality (bitrate, the amount of audio data per second) as another. All figures in the deck are a teaching specification, not what the real product does.</p>
+<p>The deck's goals were a 30% rise in offline session starts and a 15% fall in premium churn. The live talk instead said success could be 30% of users starting to download. Those are different metrics (a count of sessions versus a share of users), and no baseline or period was given.</p>
+<p><strong>Remember:</strong> write down the metric's definition and its denominator, and do not swap user share for session growth.</p>
+<h3>Scenarios, acceptance and Given/When/Then</h3>
+<p>Scenarios for downloading included Wi-Fi, mobile data, switching networks, flight mode and a manual pause. Engineering tasks were the download API, on-device storage and preventing stored files from being copied out. Design needed mock-ups and marketing a campaign.</p>
+<p><img alt="Subscription and app conditions, network conditions, download behaviour and validation" src="../../notes/Class%2013%20-%20Design%20Sprint/images/class13-03-offline.png">
+<em>A feature needs conditions and failure behaviour, not just a Download button.</em></p>
+<pre class="mermaid">flowchart LR
+ A[Eligible user and app] --&gt; B[Network and setting]
+ B --&gt; C[Start download]
+ C --&gt; D[Progress and interruption]
+ D --&gt; E[Check expected results]
+</pre>
+<p>A learner asked how far a PM must go on encryption. The answer: specify the outcome (stored files cannot be pirated or moved outside the app) and ask engineering for options. Acceptance criteria are the conditions checked before work is accepted. The live ideas were to download five songs, pause and resume several times, and switch to flight mode mid-download.</p>
+<p>Given/When/Then splits a case into a starting condition, an event and an expected result. The first example: an eligible premium user on Wi-Fi or cellular requests a song through the app. The next added high-quality downloads for a top plan, using "Platinum" as a placeholder because the instructor did not know the real tier names. Do not treat those as real plan facts. The class also showed that a generic AI request produces poor stories unless you paste in the detailed PRD first.</p>
+<p><strong>Remember:</strong> specify the behaviour and the evidence that it works; a tidy Given/When/Then can still hide an unsettled product rule.</p>
+<h3>Terms, hierarchy and the PRD</h3>
+<p>The house exercise (five bedrooms on 1,500 square feet, three master bedrooms) confused people because labels changed as the talk went on. The later clarification used three Amazon-style initiatives of different sizes: wishlisting, AI-enabled shopping (a hypothetical 2028 goal) and transaction security. Each can be an epic in its own context. A task such as "get material" means nothing until you know its parent; "improve load time by five seconds" must say whether that is screen, tap, API or database time.</p>
+<p><img alt="Epic, user story, scenario and accountable task or output" src="../../notes/Class%2013%20-%20Design%20Sprint/images/class13-01-hierarchy.png">
+<em>Every low-level task needs a visible link to the larger user outcome.</em></p>
+<p>The class wants a PRD clear enough that a colleague can follow the plan if the PM is absent. A sprint is a time-boxed set of work, two weeks in most examples (one caption said four months, likely a transcription error). A backlog is work waiting to be scheduled. Story points were once described as person-days; no shared estimation method was taught, so do not assume a conversion.</p>
+<p><strong>Remember:</strong> every task needs a parent and an outcome; a precise number on an undefined operation is still unclear.</p>
+<h3>Estimates, change requests and buffer</h3>
+<p>The task owner estimates the work, not the PM alone. The PM agrees tasks with the engineering lead, who assigns people in most organisations. A change request (CR) goes through the company's approval process. The class's advice: keep the sprint timebox, adjust what is inside it, and make the reason and impact visible to affected teams. Repeatedly adding work after a commitment destroys trust.</p>
+<p><img alt="Change request, approval decision, impact and communicated replan" src="../../notes/Class%2013%20-%20Design%20Sprint/images/class13-06-changes.png">
+<em>The changed commitment and its reason should be visible to affected teams.</em></p>
+<pre class="mermaid">flowchart LR
+ A[Change request] --&gt; B[Reason and priority]
+ B --&gt; C[Approval route]
+ C --&gt; D[Scope and dependency impact]
+ D --&gt; E[Replan and communicate]
+</pre>
+<p>A buffer is a reasoned allowance for risk and testing, not padding. One clean example: three weeks of work plus one week of buffer is four weeks. Another example mixed months and weeks and is not usable as a calculation.</p>
+<p><strong>Remember:</strong> a buffer is a justified allowance, not a way to avoid understanding the work.</p>
+<h3>Scope, time and cost, then roadmaps</h3>
+<p>Cost covers people's time, maintenance and the opportunity cost, the value of the work you give up. Build versus buy asks whether to create a capability or obtain one. Scope creep was shown with a washing analogy: you agree to wash clothes, then ironing and putting them in the wardrobe are added without a decision. Overpromising loses trust, and a needlessly long estimate hides poor understanding.</p>
+<p><img alt="Scope, time and cost are connected delivery choices" src="../../notes/Class%2013%20-%20Design%20Sprint/images/class13-04-tradeoffs.png">
+<em>Holding one commitment fixed can force a change in the others.</em></p>
+<p>A roadmap communicates direction, priorities and major milestones across teams. An execution plan records tasks, owners, estimates, dependencies and status.</p>
+<p><img alt="Direction and major milestones compared with specific delivery commitments" src="../../notes/Class%2013%20-%20Design%20Sprint/images/class13-07-roadmap.png">
+<em>Roadmap and execution tracking answer different questions.</em></p>
+<p>The class ended with a sequencing exercise (interviews, competitor research, goals and metrics, concept note, PRD, prototype, samples to users, sprint planning, build, test plan, support documents, sales training, launch, measurement) and said there is no single right order.</p>
+<p><strong>Remember:</strong> a sensible plan respects real dependencies, and a neat roadmap can still contradict itself.</p>
+<h2>Worked example</h2>
+<p>Taking offline downloads from idea to owned work:</p>
+<ol>
+<li>State the user outcome (listen with no signal) and the business hypothesis (better retention).</li>
+<li>Agree the metric, session growth or share of users, before judging results.</li>
+<li>Split the capability into download, playback, deletion and quality choice.</li>
+<li>For download, decide who is eligible and which app, website and network conditions are in scope.</li>
+<li>Write scenarios: Wi-Fi, cellular, interruption, pause, low storage, expired subscription. Partial download and app crash were named in the deck but left without an expected result.</li>
+<li>Link tasks to teams, using the deck's table below.</li>
+<li>Agree estimates with the people doing the work and note dependencies.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Task in deck</th>
+<th>Team</th>
+<th>Output</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Download button and progress design</td>
+<td>Design</td>
+<td>Figma component</td>
+<td>2 days</td>
+</tr>
+<tr>
+<td>Download queue API</td>
+<td>Engineering</td>
+<td>REST endpoint</td>
+<td>4 days</td>
+</tr>
+<tr>
+<td>Local storage manager</td>
+<td>Engineering</td>
+<td>Storage module</td>
+<td>3 days</td>
+</tr>
+<tr>
+<td>Tests for download states</td>
+<td>QA</td>
+<td>Test suite</td>
+<td>2 days</td>
+</tr>
+<tr>
+<td>Onboarding copy</td>
+<td>Product</td>
+<td>Revised copy</td>
+<td>1 day</td>
+</tr>
+<tr>
+<td>Analytics events</td>
+<td>Engineering and data</td>
+<td>Event schema</td>
+<td>1 day</td>
+</tr>
+</tbody>
+</table>
+<p>The six estimates sum to 13 days of effort, but that is not a 13-day schedule because teams work in parallel. The deck's scenario cases include 200 MB free storage as the low-storage trigger and a proposed limit of 10,000 songs per device. These are proposed targets, not real product figures.</p>
+<p>Costing arithmetic from the class, in rupees: team cost of 30 lakh a year times 2/12 for two months is 5 lakh; adding 0.5 lakh of marketing effort gives 5.5 lakh. The build-versus-buy illustration put 72 lakh of salary for six months of building against a service at 2 lakh a month, so 6 × 2 = 12 lakh for six months. That compares only the quoted amounts and leaves out integration, maintenance and fit.</p>
+<p>Applied to car loans: a "digital loan application" epic would break into stories such as "dealer uploads customer documents". A scenario is a file uploaded with a blurred PAN. The acceptance criterion says the credit officer sees a clear rejection reason and the file does not move to bureau check. The task owners are IT for the upload, design for the screen, and operations for the dealer help note.</p>
+<h2>Frameworks to reuse</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Blank template</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic</td>
+<td>Deliver [capability] for [outcome]</td>
+</tr>
+<tr>
+<td>User story</td>
+<td>As a [user], I want [action], so that [benefit]</td>
+</tr>
+<tr>
+<td>Scenario</td>
+<td>Given [condition], when [event], then [expected behaviour]</td>
+</tr>
+<tr>
+<td>Task</td>
+<td>[Team or owner] produces [output]; depends on [predecessor]</td>
+</tr>
+<tr>
+<td>Deliverable</td>
+<td>Checkable output [ ]</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>Observe [ ] under [condition]; pass if [ ]</td>
+</tr>
+</tbody>
+</table>
+<p>Scope, time and cost trade-off (from the deck):</p>
+<table>
+<thead>
+<tr>
+<th>Held fixed</th>
+<th>What gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full scope</td>
+<td>More time or more people</td>
+</tr>
+<tr>
+<td>Launch date</td>
+<td>Less scope or more people</td>
+</tr>
+<tr>
+<td>Fixed team</td>
+<td>Less scope or more time</td>
+</tr>
+</tbody>
+</table>
+<p>Task estimate row: parent scenario [ ], work [ ], team [ ], output [ ], estimate and unit [ ], predecessor [ ], risk or buffer [ ].</p>
+<p>The deck also proposes gates before launch: story approval, design and engineering sign-off, passing unit tests and QA, zero top-priority bugs, approved creative and a metric baseline. Its eight-week team map conflicts with its own rules in places, so use it as a prompt, not a verified schedule.</p>
+<h2>Self-test</h2>
+<ol>
+<li>What is the difference between a scenario and acceptance criteria?</li>
+<li>Why is "improve load time by five seconds" an incomplete task?</li>
+<li>Who should estimate the duration of a task?</li>
+<li>What do you do when a change request arrives mid-sprint?</li>
+<li>Six estimates add to 13 days. Is the delivery date 13 days away?</li>
+</ol>
+<p><strong>Answers</strong></p>
+<ol>
+<li>A scenario describes the situation; acceptance criteria say what must be observed for the work to be accepted, including restrictions.</li>
+<li>It does not say which operation, which user outcome or which parent goal it serves.</li>
+<li>The person or team who will do the work, in discussion with the PM.</li>
+<li>Keep the timebox, adjust what is inside it through the approval process, and tell the affected teams the reason and impact.</li>
+<li>No. Teams work in parallel and dependencies matter, so effort is not elapsed time.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Pick a familiar product or capability and break it into an epic, user needs, scenarios, tasks, deliverables and acceptance criteria. Sharing for review and building portfolio material was encouraged.</li>
+<li>Do the sequencing exercise: order the items listed above (prototyping, competitor research, user interviews, test plan, product measurement, sprint planning, PRD creation, launch, goals and metrics, concept note, support documents, sales pitch training, showing samples to users, building with engineers and designers) and explain the dependencies behind your order. The walkthrough was deferred and different answers are allowed.</li>
+<li>Supporting exercise from the deck: write functional and non-functional requirements for a shopping app's personalised homepage (ShopEase).</li>
+</ul>
+<p>No graded rubric or dated deadline was given. A holiday-related change to the next session's schedule was announced with mixed date wording, so check the LMS.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-12-stakeholder-management/"><small>← Previous</small><b>Stakeholder Management</b></a><a href="../class-14-agile-and-jira/"><small>Next →</small><b>Agile and Jira</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

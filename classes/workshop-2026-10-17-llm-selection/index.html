@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Workshop: LLM Selection | Masai PM Course Notes</title>
+<meta name="description" content="Workshop notes, LLM Selection (17 Oct 2026): Start with the task and what it can tolerate: errors, waiting time, volume, data limits and budget. There is no...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/workshop-2026-10-17-llm-selection/">
+<meta property="og:title" content="Workshop: LLM Selection | Masai PM Course Notes">
+<meta property="og:description" content="Workshop notes, LLM Selection (17 Oct 2026): Start with the task and what it can tolerate: errors, waiting time, volume, data limits and budget. There is no...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/workshop-2026-10-17-llm-selection/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-10-17">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Workshop: LLM Selection", "item": "https://samsm.vercel.app/IITR/classes/workshop-2026-10-17-llm-selection/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/workshop-2026-10-17-llm-selection/#article", "headline": "Workshop: LLM Selection", "description": "Workshop notes, LLM Selection (17 Oct 2026): Start with the task and what it can tolerate: errors, waiting time, volume, data limits and budget. There is no...", "url": "https://samsm.vercel.app/IITR/classes/workshop-2026-10-17-llm-selection/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/workshop-2026-10-17-llm-selection/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-10-17", "dateModified": "2026-10-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Workshop</span><span><time datetime="2026-10-17">17 Oct 2026</time></span><span>Module 4</span></div>
+    <h1>LLM Selection</h1><p class="section-intro">LLM selection, evaluation and routing</p>
+    <div class="case-actions"><a class="button" href="../../notes/Workshop%202026-10-17%20-%20LLM%20Selection/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip part">Assignment partly</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><ul class="made-files"><li><a href="https://github.com/cercit/IITR/blob/main/notes/Workshop%202026-10-17%20-%20LLM%20Selection/deliverable/zestcart-exercise.md" target="_blank" rel="noopener">Zestcart exercise ↗</a></li></ul></section>
+  <article class="note" id="note">
+<p>17 Oct 2026 · Sunday workshop · No transcript exists, so this is built from a facilitator guide, a model-selection deck, a Word scratch file and a workbook; the cases (ZestCart, SheetMitra) are fictional classroom cases</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>Start with the task and what it can tolerate: errors, waiting time, volume, data limits and budget. There is no universal best model.</li>
+<li>Count the whole request: the user's text, system instructions, supplied context, visible output and any separately billed reasoning.</li>
+<li>Time to first response and generation speed are different things. A capable model can still fail the user's waiting-time budget.</li>
+<li>Public benchmarks shortlist candidates. Your own test cases decide. A valid format, a correct answer and a helpful explanation are three separate qualities.</li>
+<li>Choose a route, not just a model: batch simple work, escalate hard cases, validate outputs and retest after every change.</li>
+</ul>
+<h2>Core ideas</h2>
+<p>All prices, speeds, scores and accuracies below are illustrative classroom numbers from the files, not current provider data. The "Session 14" in the deck's filename does not make this the portal's Session 14.</p>
+<h3>Customisation ladder: prompt, examples, RAG, fine-tune</h3>
+<p>The ZestCart guide uses a quick-commerce support assistant that must pick a label (DELAY, MISSING_ITEM, PAYMENT_REFUND, REPLACEMENT_ISSUE, APP_BUG, or MULTIPLE for several issues) and write a short friendly JSON reply under thirty words, without promising refund amounts or timing. Five rungs, from cheapest to heaviest:</p>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>What changes</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plain prompt</td>
+<td>A direct request</td>
+<td>Quick tests</td>
+</tr>
+<tr>
+<td>Instructions</td>
+<td>Role, rules, format</td>
+<td>You need steady tone or structure</td>
+</tr>
+<tr>
+<td>Few-shot examples</td>
+<td>A few input and output pairs in the prompt</td>
+<td>Labels or style are inconsistent</td>
+</tr>
+<tr>
+<td>RAG (retrieval-augmented generation)</td>
+<td>Relevant current documents supplied with the request</td>
+<td>Answers depend on changing facts or policy</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>Further training on consistent examples</td>
+<td>A narrow repeated behaviour at volume justifies it</td>
+</tr>
+</tbody>
+</table>
+<p>The playground exercise runs three versions on six test messages: A is a direct request, B adds the instructions, C adds five examples. Score each reply 0 or 1 for category, valid JSON and tone, giving eighteen points per version. Start a fresh chat for each message so earlier answers do not leak. The five examples do not include MULTIPLE, and the sixth test needs it, which exposes a coverage gap. The guide says no real fine-tuning is done live; adding examples to a prompt is few-shot prompting, not tuning. Its decision aid: keep prompting if the examples version reaches at least 16 of 18 (a classroom threshold, not a production rule), use retrieval for changing facts, and revisit tuning when volume, hundreds of consistent examples and cost savings justify it.</p>
+<p><strong>Remember:</strong> fix the actual cause of failure. More training does not cure missing or changing information.</p>
+<h3>The cost of a request</h3>
+<p>Cost per call = input tokens ÷ 1,000,000 × input rate + billed output tokens ÷ 1,000,000 × output rate. The SheetMitra case (a fictional Bengaluru startup, 5,000 paying users at ₹999 a month, ₹90 per dollar, 20 working days) shows how little of the bill the typed words can be. Feature F2, Ask-the-Sheet, has a 27-token question but 3,027 input tokens once instructions and sheet context are added, so over 99% of the input is not the user's text. The workbook also bills hidden "thinking" at the output rate, which is its own assumption, not a universal rule.</p>
+<p>Worked line, F1 on model card A: 315 input tokens at $0.10 per million plus 10 output tokens at $0.40 per million is $0.0000355, or ₹0.003195 per row. At 200,000 rows a day that is ₹639 a day and ₹12,780 over 20 days, about ₹2.556 per paying user. Use unrounded values until the end. The Word scratch file mixes rounded and unrounded figures (it gets $7.20 a day, which is ₹648, not ₹639), so trust the workbook.</p>
+<pre class="mermaid">flowchart LR
+ A[User text] --&gt; D[Total input]
+ B[Instructions] --&gt; D
+ C[Retrieved data or media] --&gt; D
+ E[Visible output and billed reasoning] --&gt; F[Output]
+ D --&gt; G[Per-call bill]
+ F --&gt; G
+ G --&gt; H[Volume, currency, period]
+</pre>
+<p><img alt="Input includes user text, instructions and context, while output may include billed reasoning" src="../../notes/Workshop%202026-10-17%20-%20LLM%20Selection/images/workshop17-02-cost.png"></p>
+<p><em>Hidden context and the billing of reasoning can dominate a short request.</em></p>
+<p><strong>Remember:</strong> the visible prompt can be a small part of the bill.</p>
+<h3>Latency, batching and limits</h3>
+<p>Speed is output tokens per second. TTFT is time to first token. The warm-up: 2 seconds TTFT plus 800 tokens at 100 per second is 2 + 8 = 10 seconds. If a provider's TTFT already includes hidden reasoning, adding reasoning time again double-counts it. The workbook's F1 budget is one second per row: cards A and B pass, the frontier card C fails because its start delay is 1.5 seconds. Batching changes that: fifty rows at one row per call, with ten parallel calls, takes five waves. At twenty-five rows per call it takes two calls in one wave, and C passes that bulk job. Peak load is checked as calls per day × peak-hour share ÷ 60 against a rate limit (200,000 × 25% ÷ 60 is about 833 requests per minute against 1,000), though the workbook ignores shared limits and token caps. Passing a time budget says nothing about whether the answer is right.</p>
+<p><strong>Remember:</strong> name the interval you are measuring before comparing two latency numbers.</p>
+<h3>Effective cost: cheap tokens can lose</h3>
+<p>Effective cost per task = AI cost + (1 − accuracy) × cost of fixing one error. Fixing a wrong F1 label is half a minute at ₹10 a minute, ₹5. For F1 on card B: ₹0.010755 + 4% × ₹5 = ₹0.210755. Card A, at an assumed 91%, comes to ₹0.453195. Choose the lowest effective cost among candidates that clear the quality bar and the time limit, and the sheet needs a "no eligible model" message rather than returning a false winner when none pass.</p>
+<p><img alt="Filter unsuitable candidates, then compare token cost plus expected correction work" src="../../notes/Workshop%202026-10-17%20-%20LLM%20Selection/images/workshop17-04-effective.png"></p>
+<p><em>Check the quality and time gate first, then pick the lowest effective cost.</em></p>
+<p><strong>Remember:</strong> compare cost per useful completed task, not cost per token.</p>
+<h3>Benchmarks and your own golden set</h3>
+<p>Benchmarks such as MMLU-Pro, GPQA Diamond, AIME, LiveCodeBench, IFBench and MMMU test different skills. The workbook weights them per feature (F1: 40% MMLU-Pro and 60% IFBench) and scores with SUMPRODUCT. Arena-style preference scores convert to an expected win rate of 1 ÷ (1 + 10^((rival − own)/400)); a 70-point lead gives about 59.94%. That is a preference probability, not accuracy. Read sample questions and scoring before trusting a leaderboard label.</p>
+<p>A golden set is a reviewed collection of task inputs with expected results. Score three things separately: rule check (allowed label, valid JSON), reference correctness, and reference-free quality such as helpfulness. In the ten-row expense test, A produced nine valid labels but only seven correct ones. A strict text match marked a correct GST formula wrong because it was written differently, so equivalent answers need normalising. On bill extraction, model B got 13 of 15 fields (86.67%) but only 3 of 5 whole bills (60%), and the whole bill is what the user needs. Ten cases leave about 31.6% rough uncertainty by the workbook's 1/√n heuristic, so expand the set and run a beta.</p>
+<p><strong>Remember:</strong> score rules, correctness and usefulness separately, and show small-sample uncertainty.</p>
+<h3>Routing</h3>
+<p>A gateway handles login, rate limits, masking and cost logging. A router then sends F1 rows in batches of twenty to the cheap model, retrying low-confidence ones (under 0.8) on card B; F2 questions are labelled easy or hard, easy to B and hard to C; F3 bills go to B, with a retry on C if totals do not add up. A validator checks labels, JSON and numbers before anything is written. The gains rest on assumed subset accuracies and retry shares, not measurements, and a totals check cannot catch a wrong date or vendor.</p>
+<p><img alt="A gateway routes classification, reasoning and bill reading to different model paths" src="../../notes/Workshop%202026-10-17%20-%20LLM%20Selection/images/workshop17-06-routing.png"></p>
+<p><em>Every branch needs its own evidence and validator.</em></p>
+<pre class="mermaid">flowchart TD
+ A[Gateway and task router] --&gt; B[F1: batch on A]
+ B --&gt; C[Uncertain rows retry on B]
+ A --&gt; D[F2: easy to B, hard to C]
+ A --&gt; E[F3: B, failed checks retry on C]
+ C --&gt; F[Validate and review]
+ D --&gt; F
+ E --&gt; F
+ F --&gt; G[Write result and monitor]
+</pre>
+<p><strong>Remember:</strong> a route is only as good as the evidence for its branch choices, retries and validation.</p>
+<h2>Worked example</h2>
+<p>F1 expense labelling, step by step. Tokens alone favour card A at ₹0.003195 a row. Add correction cost and B wins at ₹0.210755 against ₹0.453195. Card C is accurate (97% assumed) but fails the one-second limit, so it is not eligible. Then a batched, escalating route (twenty rows per request, 12% escalated to B) is assumed to cost ₹0.0019206 a row with 96.4% blended accuracy, but only if its easy-row 97% and hard-row 92% assumptions hold. Check those on real data before believing the saving. In the workbook's F1–F3 comparison the routed token cost is ₹300,266.28 a month against ₹1,071,198 for frontier-for-everything, about 72% lower; including correction costs the saving shrinks to about 22.85%.</p>
+<p><strong>Applied to car loans:</strong> treat extracting fields from a salary slip or RC copy like the bill job. Measure field accuracy and whole-document accuracy separately, because one wrong income figure ruins the file. Compare AI draft cost plus a credit officer's correction time across models, and only use confidence-based retries after testing them on your own documents. This is a thought experiment, not a class case.</p>
+<h2>Frameworks to reuse</h2>
+<table>
+<thead>
+<tr>
+<th>Model decision field</th>
+<th>Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job and success unit</td>
+<td></td>
+</tr>
+<tr>
+<td>Volume (calls, users, period)</td>
+<td></td>
+</tr>
+<tr>
+<td>Quality bar and acceptance</td>
+<td></td>
+</tr>
+<tr>
+<td>First response and completion limits</td>
+<td></td>
+</tr>
+<tr>
+<td>Cost: rates, context, reasoning, error repair</td>
+<td></td>
+</tr>
+<tr>
+<td>Data and hosting limits</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary model, retry, fallback</td>
+<td></td>
+</tr>
+<tr>
+<td>Golden set and uncertainty</td>
+<td></td>
+</tr>
+<tr>
+<td>Numeric switch trigger</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Memo outline: use case and volume · customisation choice · chosen model and fallback · cost, time and quality evidence · benchmarks used and their limits · own-task test before launch · switch trigger.</p>
+<h2>Self-test</h2>
+<ol>
+<li>List three input-cost ingredients beyond the user's typed words.</li>
+<li>A model has 2 seconds TTFT, produces 800 tokens at 100 tokens per second. How long does it take?</li>
+<li>Does a valid JSON label prove the answer is right?</li>
+<li>Why can an inexpensive model have a higher effective cost than a pricier one?</li>
+<li>What separates few-shot prompting from fine-tuning?</li>
+</ol>
+<p><strong>Answers</strong></p>
+<ol>
+<li>System instructions, supplied documents or sheet context, retrieved context or media (and billed reasoning and retries under some rate models).</li>
+<li>2 + 800 ÷ 100 = 10 seconds under the source's timing convention.</li>
+<li>No. Format validity and correctness are separate checks.</li>
+<li>Its higher error rate multiplies the repair cost per task, which can outweigh the token saving.</li>
+<li>Few-shot examples sit in the request. Fine-tuning updates the model through training, which the workshop does not perform.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<p>The folder "Home work exercise" holds the assignment ("Exercise 7: ZestCart Capstone", a 60-minute guide dated 13 Oct 2026 and signed @Arun Nandewal) and a participant workbook. You pick one AI model for ZestCart's support assistant (500,000 messages a month) in the Ex7 ZestCart tab, in five parts:</p>
+<ul>
+<li>7A (15 min): customisation ladder. Prompt, examples, RAG or fine-tune? Fill the missing rows and decide whether tuning is worth it.</li>
+<li>7B (12 min): context window. Does everything fit, and what does pasting the whole handbook cost compared with RAG?</li>
+<li>7C (15 min): where customer data may go, and whether self-hosting open-source pays off.</li>
+<li>7D (10 min): which model passes all four gates (accuracy, reply time, context fit, privacy), with a fallback.</li>
+<li>7E (8 min): write the one-page decision memo using numbers from 7A–7D, then run the "break it on purpose" what-if changes.</li>
+</ul>
+<p>Check your answers against the Check lines in the guide, and compare your memo with the facilitator's version only after you finish. The workshop guide also lists practice outputs: three playground scores, ten training-style rows (all six labels, two held back for testing), a tune-or-not recommendation, a five-candidate comparison, benchmark reading cards and a one-page memo. No deadline was given.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-28-ai-driven-ux/"><small>← Previous</small><b>AI-Driven UX</b></a><a href="../class-29-no-code-foundations-and-airtable/"><small>Next →</small><b>No-Code Foundations and Airtable</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

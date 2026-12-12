@@ -70,7 +70,8 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-00-inaugural-session"
   },
   {
    "key": "01",
@@ -91,7 +92,8 @@
    "made": [
     "README.md",
     "PM-Ecosystem.png"
-   ]
+   ],
+   "page": "class-01-introduction-to-product-management"
   },
   {
    "key": "02",
@@ -115,7 +117,8 @@
     "README.md",
     "Day-in-Life-Cars24.png",
     "Prompt.txt"
-   ]
+   ],
+   "page": "class-02-day-in-the-life-of-a-pm"
   },
   {
    "key": "03",
@@ -143,7 +146,8 @@
     "Prompt.txt",
     "research-plan.md",
     "Survey-image-prompt.txt"
-   ]
+   ],
+   "page": "class-03-research-methods"
   },
   {
    "key": "04",
@@ -168,7 +172,8 @@
     "bias-teardown.md",
     "Prompt-and-AI-Response.md",
     "Xbox-Game-Pass-Interview-Questions.png"
-   ]
+   ],
+   "page": "class-04-user-interviews"
   },
   {
    "key": "05",
@@ -188,7 +193,8 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-05-research-synthesis-and-personas"
   },
   {
    "key": "06",
@@ -208,7 +214,8 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-06-competitive-teardown"
   },
   {
    "key": "07",
@@ -226,7 +233,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-07-mvp"
   },
   {
    "key": "08",
@@ -246,7 +254,8 @@
    "assignmentCounts": {
     "Not started": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-08-design-thinking"
   },
   {
    "key": "09",
@@ -264,7 +273,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-09-figma-and-prototyping"
   },
   {
    "key": "10",
@@ -287,7 +297,8 @@
    "made": [
     "Usability-test-kit.md",
     "Usability-test-kit.pdf"
-   ]
+   ],
+   "page": "class-10-usability-testing"
   },
   {
    "key": "11",
@@ -307,7 +318,8 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-11-prd-and-user-stories"
   },
   {
    "key": "12",
@@ -329,7 +341,8 @@
    },
    "made": [
     "journeys-and-data-flows.md"
-   ]
+   ],
+   "page": "class-12-stakeholder-management"
   },
   {
    "key": "13",
@@ -349,7 +362,8 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-13-design-sprint"
   },
   {
    "key": "14",
@@ -367,7 +381,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-14-agile-and-jira"
   },
   {
    "key": "15",
@@ -389,7 +404,8 @@
    },
    "made": [
     "spotify-india-sizing-and-groww-positioning.md"
-   ]
+   ],
+   "page": "class-15-market-analysis-and-positioning"
   },
   {
    "key": "16",
@@ -409,7 +425,8 @@
    "assignmentCounts": {
     "Not started": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-16-mixpanel-funnels-and-retention"
   },
   {
    "key": "17",
@@ -431,7 +448,8 @@
    },
    "made": [
     "pricing-teardown-and-career-coach.md"
-   ]
+   ],
+   "page": "class-17-pricing-and-business-models"
   },
   {
    "key": "18",
@@ -453,7 +471,8 @@
    },
    "made": [
     "cercit-30-day-gtm.md"
-   ]
+   ],
+   "page": "class-18-gtm-strategy"
   },
   {
    "key": "19",
@@ -476,7 +495,8 @@
    "made": [
     "phonepe-ab-test-design.md",
     "spotify-funnel-cac-ltv.xlsx"
-   ]
+   ],
+   "page": "class-19-growth-loops-and-lifecycle"
   },
   {
    "key": "20",
@@ -496,7 +516,8 @@
    "assignmentCounts": {
     "Partly": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-20-capstone-and-llm-fundamentals"
   },
   {
    "key": "21",
@@ -519,7 +540,8 @@
    "made": [
     "cercit-strategy-canvas.md",
     "phonepe-strategy-critique.md"
-   ]
+   ],
+   "page": "class-21-product-strategy-and-llm-types"
   },
   {
    "key": "22",
@@ -539,7 +561,8 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": []
+   "made": [],
+   "page": "class-22-capstone-mentoring-and-image-models"
   },
   {
    "key": "W 27 Sep",
@@ -559,7 +582,8 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": []
+   "made": [],
+   "page": "workshop-2026-09-27-prd-writing"
   },
   {
    "key": "23",
@@ -581,7 +605,8 @@
    },
    "made": [
     "ai-pm-jd-skills-and-plan.md"
-   ]
+   ],
+   "page": "class-23-ai-foundations-for-pms"
   },
   {
    "key": "24",
@@ -603,7 +628,8 @@
    },
    "made": [
     "prompt-library-3-work-tasks.md"
-   ]
+   ],
+   "page": "class-24-reimagining-products-with-ai"
   },
   {
    "key": "W 4 Oct",
@@ -623,7 +649,8 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": []
+   "made": [],
+   "page": "workshop-2026-10-04-sprint-planning"
   },
   {
    "key": "25",
@@ -645,7 +672,8 @@
    },
    "made": [
     "cercit-model-choice-cost-redteam.md"
-   ]
+   ],
+   "page": "class-25-ai-strategy-and-responsible-ai"
   },
   {
    "key": "26",
@@ -667,7 +695,8 @@
    },
    "made": [
     "cercit-metrics-and-prioritisation.md"
-   ]
+   ],
+   "page": "class-26-metrics-and-prioritisation"
   },
   {
    "key": "27",
@@ -695,7 +724,8 @@
     "memory-game/memory-game.html",
     "snakes-and-ladders/PRD.md",
     "snakes-and-ladders/snakes-and-ladders.html"
-   ]
+   ],
+   "page": "class-27-github-copilot-and-slack-vs-copilot"
   },
   {
    "key": "28",
@@ -717,7 +747,8 @@
    },
    "made": [
     "gamma-ai-pm-2027-content.md"
-   ]
+   ],
+   "page": "class-28-ai-driven-ux"
   },
   {
    "key": "W 17 Oct",
@@ -739,7 +770,8 @@
    },
    "made": [
     "zestcart-exercise.md"
-   ]
+   ],
+   "page": "workshop-2026-10-17-llm-selection"
   },
   {
    "key": "29",
@@ -757,7 +789,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-29-no-code-foundations-and-airtable"
   },
   {
    "key": "30",
@@ -775,7 +808,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-30-building-app-uis-with-softr"
   },
   {
    "key": "31",
@@ -793,7 +827,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-31-apis-as-a-product-and-n8n"
   },
   {
    "key": "32",
@@ -811,7 +846,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-32-first-ai-agent-in-n8n"
   },
   {
    "key": "33",
@@ -829,7 +865,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-33-ai-app-with-lovable-and-n8n"
   },
   {
    "key": "34",
@@ -847,7 +884,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-34-ai-product-strategy-and-hugging-face"
   },
   {
    "key": "35",
@@ -865,7 +903,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-35-ai-safety-privacy-and-risk"
   },
   {
    "key": "36",
@@ -883,7 +922,8 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": []
+   "made": [],
+   "page": "class-36-ai-app-qa-and-evaluations"
   }
  ]
 }

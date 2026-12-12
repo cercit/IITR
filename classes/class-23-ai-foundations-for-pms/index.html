@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 23: AI Foundations for PMs | Masai PM Course Notes</title>
+<meta name="description" content="Class 23 notes, AI Foundations for PMs (28 Sep 2026): Start with the user problem and compare simpler options before choosing a large model. Quality, cost...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-23-ai-foundations-for-pms/">
+<meta property="og:title" content="Class 23: AI Foundations for PMs | Masai PM Course Notes">
+<meta property="og:description" content="Class 23 notes, AI Foundations for PMs (28 Sep 2026): Start with the user problem and compare simpler options before choosing a large model. Quality, cost...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-23-ai-foundations-for-pms/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-09-28">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 23: AI Foundations for PMs", "item": "https://samsm.vercel.app/IITR/classes/class-23-ai-foundations-for-pms/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-23-ai-foundations-for-pms/#article", "headline": "Class 23: AI Foundations for PMs", "description": "Class 23 notes, AI Foundations for PMs (28 Sep 2026): Start with the user problem and compare simpler options before choosing a large model. Quality, cost...", "url": "https://samsm.vercel.app/IITR/classes/class-23-ai-foundations-for-pms/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-23-ai-foundations-for-pms/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-09-28", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 23</span><span><time datetime="2026-09-28">28 Sep 2026</time></span><span>Module 4</span></div>
+    <h1>AI Foundations for PMs</h1><p class="section-intro">AI foundations for product managers</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2023%20-%20AI%20Foundations%20for%20PMs/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><ul class="made-files"><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2023%20-%20AI%20Foundations%20for%20PMs/deliverable/ai-pm-jd-skills-and-plan.md" target="_blank" rel="noopener">Ai pm jd skills and plan ↗</a></li></ul></section>
+  <article class="note" id="note">
+<p>28 September 2026 · Arun Nandewal · replacement lecture, the supporting slide deck retains its original Drive title, "Class 24 - Re-imagining products with an AI Lens"</p>
+<p>This class is on the Module 4 exam (31 Oct 2026). Material marked "in the slides, not taught live" is still in the exam syllabus.</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>Start with the user problem and compare simpler options before choosing a large model. Quality, cost and effort go together.</li>
+<li>AI is a broad umbrella: rules, machine learning, deep learning and generative AI are different things, and many useful AI features do not generate anything.</li>
+<li>Using AI for PM work, building an AI feature and building a whole AI product are three different levels of experience, and each needs its own evidence.</li>
+<li>AI features need evaluation: expected answers, traces and error analysis, not just a fluent output.</li>
+<li>In the slides, not taught live: structured prompts (including Role, Context, Format), prompt chaining, retrieval and a quality gate before you trust an answer.</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Problem first, then the method (Uber ETA and the milk analogy)</h3>
+<p>The case was Uber's ETA, the estimated time of arrival for a ride or delivery. A small error breaks the promise made to the customer. The class said Uber compared several model architectures and picked a transformer (an architecture built on attention, covered in Class 20). The article was not in the folder, and the transcript wavered between seven and ten options, so treat it as a classroom case with no accuracy figures.</p>
+<p>The lesson: a PM compares options against the problem and does not name the fashionable model. The instructor's analogy: you give someone ₹50 to buy milk. Buying milk solves the agreed problem. Buying snacks or an iPhone goes far past it. In AI terms, ask in order: can plain rules solve this? If not, can a learned model? Is deeper learning needed? Is generation actually required? Building a foundation model from scratch is a very different effort from calling an existing model through an API. The instructor also suggested reading one official company engineering blog a week (Uber, Meta, Netflix, Google and others) to see how teams reason.</p>
+<p><strong>Remember:</strong> a PM needs a reason for extra complexity, not just access to it.</p>
+<h3>AI, machine learning, deep learning and LLMs</h3>
+<p>This is a core exam point, so keep the nesting clear.</p>
+<ul>
+<li><strong>Artificial intelligence (AI):</strong> the broad field of machines doing tasks that normally need human intelligence. It includes simple rule-based systems, such as a phone menu that says "press 1 for balance".</li>
+<li><strong>Machine learning (ML):</strong> a part of AI where a system learns patterns from data instead of following only hand-written rules.</li>
+<li><strong>Neural network:</strong> an ML model made of connected units.</li>
+<li><strong>Deep learning:</strong> neural networks with many layers.</li>
+<li><strong>Generative AI:</strong> models that create new content (text, images, audio, code). Most use deep learning.</li>
+<li><strong>Large language model (LLM):</strong> a deep-learning model trained on huge amounts of text to predict and produce language. ChatGPT, Claude, Gemini and Llama are LLMs. An LLM is generative AI for text; not every image or video model is an LLM.</li>
+</ul>
+<p>The class's rough timeline gave rule-based AI as prominent in the 1970s–90s, ML in the 1990s–2004, deep learning in 2004–2018 and generative AI from 2019. That is about which idea was most prominent, not strict start dates, and old methods did not disappear.</p>
+<p><img alt="The AI umbrella and the difference between architecture and task" src="../../notes/Class%2023%20-%20AI%20Foundations%20for%20PMs/images/class23-02-ai-family.png">
+<em>Method family and task type are related questions, but they are not the same label.</em></p>
+<pre class="mermaid">flowchart TD
+ A[Artificial intelligence] --&gt; B[Rule-based approaches]
+ A --&gt; C[Machine learning]
+ C --&gt; D[Neural networks]
+ D --&gt; E[Deep learning]
+ E --&gt; F[Generative AI and LLMs]
+ A --&gt; G[Tasks: classify, predict, recommend, generate]
+</pre>
+<p>The instructor corrected a common mistake: Uber using a transformer does not make ETA generative AI. ETA is a prediction task. Transformers can also classify, predict and recommend. Other task families in class: spam or not-spam (classification), product recommendations, fraud detection and e-KYC (recognition), reading a number plate with OCR (optical character recognition, which pulls text out of an image), and chat or image generation. One product often mixes rules, learned models and generation.</p>
+<p>Two learning styles came up. <strong>Supervised learning</strong> uses examples with correct labels, such as a picture tagged "bird". <strong>Unsupervised learning</strong> finds patterns without labels. A movie-review exercise labelled reviews negative, positive or neutral, and a question about sarcasm showed why you test hard examples. The live description of sentiment as both "generative" and "unsupervised" was loose: the task, the training method and the architecture are three separate questions.</p>
+<p><strong>Remember:</strong> name the input, the task and the required output before attaching a technology label.</p>
+<h3>Human-like answers versus general intelligence</h3>
+<p>The Turing test idea (Alan Turing, 1950): if an examiner talking in plain language cannot tell the machine from a person, the machine shows human-like performance. The exam-room version in class was only an analogy. <strong>Artificial general intelligence (AGI)</strong> is a hypothetical, broadly human-level capability. The instructor grouped its qualities as <strong>GACC</strong>: generalisation, adaptability, common-sense reasoning and creativity. Being good at physics does not guarantee being good at chemistry, which is the point about generalisation.</p>
+<p>A <strong>benchmark</strong> is a fixed set of tasks plus a scoring method. A high score on translation does not show a model is best at coding or at your business task. The class tried an ARC puzzle (a grid game that tests inferring unfamiliar rules). The group did not solve it, and that proves nothing about intelligence.</p>
+<pre class="mermaid">flowchart LR
+ A[GACC] --&gt; B[Generalise]
+ A --&gt; C[Adapt]
+ A --&gt; D[Common sense]
+ A --&gt; E[Create]
+</pre>
+<p><strong>Remember:</strong> doing well on one narrow task and having broad, adaptable ability are different claims.</p>
+<h3>Three levels of AI product work</h3>
+<p>The instructor read AI PM job descriptions on LinkedIn and pulled out keywords: fine-tuning, LLMs, multi-agent systems, proofs of concept, requirements, prototypes. Many "AI PM" roles still contained ordinary PM duties. His learning ladder:</p>
+<ul>
+<li><strong>Crawl, AI-enabled PM:</strong> uses AI for normal PM work, such as prototypes in Lovable or Replit, meeting summaries, personas, planning.</li>
+<li><strong>Walk, AI PM:</strong> builds AI features, picks a suitable model, understands guardrails and evaluation, and can explain why generative AI was used. A <strong>golden set</strong> is a curated list of typical inputs with acceptable answers. A <strong>trace</strong> records what happened in an AI run so failures can be investigated.</li>
+<li><strong>Run, AI-native PM:</strong> works on foundation models, platforms or full deployed AI products.</li>
+</ul>
+<p>This is an informal learning model, not a hiring standard. Deploying an app does not mean you trained its model. Salary and productivity claims in class were motivational anecdotes. Fintech teams can experiment freely, but a production launch needs additional checks, and an experiment is not permission to deploy.</p>
+<p><img alt="Three role descriptions, three kinds of evidence" src="../../notes/Class%2023%20-%20AI%20Foundations%20for%20PMs/images/class23-03-role-roadmap.png">
+<em>Using a tool, building a feature and building a platform are different work.</em></p>
+<p>On the engineer-versus-PM split: the PM owns what to build and why, engineering owns how, including pipelines, tuning and deployment (MLOps). The PM still needs enough technical understanding to judge trade-offs. Evaluations got a separate promise: golden sets, metrics and evals will have their own class.</p>
+<p><strong>Remember:</strong> explain what you built, why AI helped, who used it and how you checked quality.</p>
+<h3>Writing a prompt (in the slides, not taught live)</h3>
+<p><strong>Prompt writing</strong> asks for one response. <strong>Prompt engineering</strong> designs reusable instructions with inputs, limits and fallbacks, and tests them. The deck's stack TCEPFT lists Task, Context, Exemplar, Persona, Format and Tone, where only Task is mandatory. A simpler shape for exam answers is <strong>Role, Context, Format</strong>: tell the model who it should act as, give the background it needs, and say what the output should look like.</p>
+<p>A fair example: "You are a credit analyst (role). The applicant is salaried, income ₹60,000 a month, existing EMIs ₹12,000 (context). Give three bullet points on repayment risk, then a one-line recommendation (format)." Without the context and format, you get a generic essay.</p>
+<p>The deck also listed another checklist called CLARITY (Context, Language, Action, Rules, Input, Target output, Yield iterations). It attributed that to OpenAI with no source, so do not claim that origin.</p>
+<p>More deck ideas. <strong>Zero-shot</strong> gives the task with no examples and <strong>few-shot</strong> gives two to five examples of the pattern. <strong>Prompt chaining</strong> feeds one output into the next prompt (summarise a paper into five bullets, then write a post from them), so check the middle step. <strong>ReAct</strong> mixes reasoning with a tool call. <strong>RAG</strong> (retrieval-augmented generation) brings in outside documents to ground the answer; pasting text into the prompt is context, but a full RAG system also has to find the right content. <strong>RLHF</strong> is a training method, not a prompting trick. The closing quality gate: check accuracy, relevance and fitness for the audience.</p>
+<pre class="mermaid">flowchart LR
+ A[Role, context, format] --&gt; B[Examples and limits]
+ B --&gt; C[Generate]
+ C --&gt; D[Check accuracy, relevance, fit]
+ D --&gt; A
+</pre>
+<p><img alt="Prompt chaining and retrieval take different information paths" src="../../notes/Class%2023%20-%20AI%20Foundations%20for%20PMs/images/class23-07-chaining-rag.png">
+<em>A chain links outputs. Retrieval finds source text first.</em></p>
+<p><strong>Remember:</strong> pick the technique that fixes a specific failure, and still review the output.</p>
+<h2>Worked example</h2>
+<p>Take the Uber ETA case through the approach-selection card.</p>
+<ol>
+<li>User problem: the rider needs an arrival time that matches reality.</li>
+<li>Current failure: ETAs are sometimes wrong (the class gave no baseline number).</li>
+<li>Simple option: could rules or averages by route and hour do it? Test this first.</li>
+<li>Learned options: several neural architectures; the class said a transformer won, but gave no result table.</li>
+<li>Is generation needed? No. ETA is a prediction, so the transformer does not make it generative AI.</li>
+<li>Trade-offs: accuracy, latency, cost, effort.</li>
+</ol>
+<p><strong>Applied to car loans.</strong> A lender wants to speed up credit approvals. Document check: rules and OCR may be enough. Estimating default risk: a learned scoring model on past loans. Drafting the credit appraisal memo: generative AI with a credit officer reviewing. Each uses a different method, and only the last one generates text. Before any of them goes live, a golden set of past cases with known correct outcomes lets you measure errors instead of trusting a fluent answer.</p>
+<h2>Frameworks to reuse</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Blank form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approach card</td>
+<td>User problem ___ · current failure ___ · simple option ___ · learned options ___ · generation needed? ___ · trade-offs ___ · evidence and decision ___</td>
+</tr>
+<tr>
+<td>AI task map</td>
+<td>Example ___ · input ___ · task (classify, predict, recommend, generate) ___ · method family ___ · what to check ___</td>
+</tr>
+<tr>
+<td>Prompt brief</td>
+<td>Role ___ · Context ___ · Format ___ (+ Task, Example, Tone if needed)</td>
+</tr>
+<tr>
+<td>Golden set</td>
+<td>Typical request ___ · expected answer or rule ___ · unacceptable behaviour ___ · trace ___ · change to test ___</td>
+</tr>
+<tr>
+<td>Crawl/walk/run</td>
+<td>Crawl evidence ___ → Walk evidence ___ → Run evidence ___</td>
+</tr>
+</tbody>
+</table>
+<h2>Self-test</h2>
+<ol>
+<li>Put these in order from widest to narrowest: deep learning, AI, machine learning, LLM.</li>
+<li>Does Uber using a transformer for ETA make ETA generative AI?</li>
+<li>What do the letters in Role, Context, Format ask you to supply?</li>
+<li>What is a golden set used for?</li>
+<li>What is the difference between prompt chaining and RAG?</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>AI, machine learning, deep learning, LLM.</li>
+<li>No. ETA is a prediction task. Transformers can classify, predict or recommend as well as generate.</li>
+<li>Who the model should act as, the background it needs, and the shape of the output.</li>
+<li>To test an AI feature against representative inputs and acceptable answers, so errors can be counted and inspected.</li>
+<li>A chain passes one prompt's output to the next. RAG retrieves outside source text to ground the answer.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Expand the AI-industry table with more fields, such as healthcare or ecommerce. Identify familiar applications and map each to its task family. Build your own mind map, using an assistant to help but checking the categories.</li>
+<li>Collect job descriptions from companies you want to work for. Pull out AI skill keywords, compare them with the course roadmap, and raise missing topics with the instructors.</li>
+<li>Create a personal crawl, walk, run plan and update it as you build skills. Suggested evidence: a small public prompt or skill library, prototypes, GitHub work and a useful end-to-end project.</li>
+<li>Play the ARC task, find the solution and share a screenshot. Tagging the instructor on LinkedIn was a suggestion only.</li>
+<li>Read at least one official company blog each week.</li>
+<li>Slides extension: practise prompts across the eight content types and six methods. No deadline was given.</li>
+</ul>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../workshop-2026-09-27-prd-writing/"><small>← Previous</small><b>PRD Writing</b></a><a href="../class-24-reimagining-products-with-ai/"><small>Next →</small><b>Reimagining Products with AI</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

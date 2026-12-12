@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 32: First AI Agent in n8n | Masai PM Course Notes</title>
+<meta name="description" content="Class 32 notes, First AI Agent in n8n (30 Oct 2026): A controller ties model, instructions, permitted tools and stop conditions into an agent.">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-32-first-ai-agent-in-n8n/">
+<meta property="og:title" content="Class 32: First AI Agent in n8n | Masai PM Course Notes">
+<meta property="og:description" content="Class 32 notes, First AI Agent in n8n (30 Oct 2026): A controller ties model, instructions, permitted tools and stop conditions into an agent.">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-32-first-ai-agent-in-n8n/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-10-30">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 32: First AI Agent in n8n", "item": "https://samsm.vercel.app/IITR/classes/class-32-first-ai-agent-in-n8n/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-32-first-ai-agent-in-n8n/#article", "headline": "Class 32: First AI Agent in n8n", "description": "Class 32 notes, First AI Agent in n8n (30 Oct 2026): A controller ties model, instructions, permitted tools and stop conditions into an agent.", "url": "https://samsm.vercel.app/IITR/classes/class-32-first-ai-agent-in-n8n/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-32-first-ai-agent-in-n8n/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-10-30", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 32</span><span><time datetime="2026-10-30">30 Oct 2026</time></span><span>Module 5</span></div>
+    <h1>First AI Agent in n8n</h1><p class="section-intro">Bounded chat agents, structured output, fallbacks and human review</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2032%20-%20First%20AI%20Agent%20in%20n8n/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>30 October 2026 · Arun Nandewal · Portal: Workshop: Connecting the OpenAI API (No-Code)</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>
+<p>A controller ties model, instructions, permitted tools and stop conditions into an agent.</p>
+</li>
+<li>
+<p>Start with a chat trigger and a clear scope. Add one controlled action only after checking chat behavior.</p>
+</li>
+<li>
+<p>A fallback model handles provider failures. A schema handles output shape. Business rules and review check whether the output can be used.</p>
+</li>
+<li>
+<p>Pending, Processing, Ready, Needs Review and Failed produce understandable app states.</p>
+</li>
+<li>
+<p>Test the proposed tool action in a controlled inbox before connecting any live recipients.</p>
+</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>From a chat model to a bounded agent</h3>
+<p>A language model can produce text or structured output. An agent combines the model with a goal, orchestration and optional tools. The controller manages what information goes in, which actions are allowed and when to stop. Memory can carry relevant context across turns when the application explicitly provides it.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Observe&lt;br/&gt;Read request and context&quot;]
+  N1[&quot;Plan&lt;br/&gt;Choose the next step&quot;]
+  N2[&quot;Act&lt;br/&gt;Call a tool if needed&quot;]
+  N3[&quot;Check&lt;br/&gt;Use the result or finish&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<h3>Build the first chat prototype</h3>
+<p><strong>Connect.</strong> Create a manual chat workflow with a Chat Trigger and an AI Agent. Add the Gemini credential in n8n and attach the model. Reuse the credential in the workflow through n8n's credential manager.</p>
+<p><strong>Set scope.</strong> The slide's travel example accepts itinerary requests and handles unrelated questions politely. Put the role and scope in the system instruction. Pass the user input, for example {{ $json.chatInput }}, in the prompt.</p>
+<p><strong>Test before adding tools.</strong> Try a normal itinerary request, an incomplete date and an irrelevant request. Check the assistant asks for missing information where needed and stays within the intended scope.</p>
+<p><strong>Add an action.</strong> The class example adds Gmail. For practice, restrict delivery to a test recipient you control. Use a draft or confirmation step if the workflow can reach real users.</p>
+<h3>Different kinds of orchestration</h3>
+<p>The slides cover reactive, goal-based, learning, hybrid, multi-agent and specialist patterns. Choose by job: a fixed workflow is easy to trace when steps are known, while a bounded agent can select among tools when the next step depends on what it observes. In the course's tool-free Health Hub agent, the AI Agent node mainly connects the model, fallback and output parser.</p>
+<p><strong>Remember.</strong> A model becomes part of an agent when your workflow defines what it may do.</p>
+<h3>Add structured output to a workflow</h3>
+<p>Part 4 of the lab processes fictional Health Hub cases. It looks up Pending rows, marks each as Processing, passes selected fields into the prompt, then writes the reviewed result to Airtable for the Softr display.</p>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Airtable queue&lt;br/&gt;Find pending cases&quot;]
+  N1[&quot;AI Agent&lt;br/&gt;Model and fallback&quot;]
+  N2[&quot;Output checks&lt;br/&gt;Schema and rules&quot;]
+  N3[&quot;Airtable + Softr&lt;br/&gt;Write and display state&quot;]
+  N0 --&gt; N1 --&gt; N2 --&gt; N3
+</pre>
+<h3>Set the input and output contract</h3>
+<p><strong>System message.</strong> Defines the role, permitted scope and rules. For this exercise, summarize what is in the record and avoid making clinical decisions.</p>
+<p><strong>User message.</strong> Carries the case ID and selected record text. Keep record text separate from instructions and pass only the fields required.</p>
+<p><strong>Model fallback.</strong> The lab connects a second model for an unavailable primary. A fallback provider or alias can behave differently and should pass the same release tests.</p>
+<p><strong>Output parser.</strong> Check that summary and reasoning are strings, risk_score is Low, Medium or High, and needs_human_review is a Boolean. Enable the error output for invalid or unavailable responses.</p>
+<h3>Check business rules after parsing</h3>
+<p>A response can have the right shape and still be wrong or unsupported. Verify source grounding, completeness and review flags before displaying it. Separate provider errors from content errors so they route to the right action. Marking a row Processing helps with sequential runs. Real concurrent workers need a reliable claim or deduplication mechanism.</p>
+<p><strong>Exercise boundary.</strong> The sample rows and risk labels are for learning how a workflow behaves. Use synthetic data, clinician ownership of decisions, and a clear review path. The lab's status code and explanatory text are useful for a product demo.</p>
+<p><img alt="What happens when the model cannot finish?" src="../../notes/Class%2032%20-%20First%20AI%20Agent%20in%20n8n/images/class-32-revision.png">
+<em>Use the steps as a check while repeating the exercise.</em></p>
+<p><strong>Remember.</strong> Fallback, schema and review handle different failure modes.</p>
+<h3>Make failure visible and recoverable</h3>
+<table>
+<thead>
+<tr>
+<th>App state</th>
+<th>What the user sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pending / Processing</td>
+<td>The record was saved and the AI summary is being prepared.</td>
+</tr>
+<tr>
+<td>Ready</td>
+<td>A labeled AI-generated summary after checks pass.</td>
+</tr>
+<tr>
+<td>Needs Review</td>
+<td>A clear handoff to a reviewer and any safe context.</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>A temporary-unavailability message and a staff review path.</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">flowchart LR
+  N0[&quot;Model error&lt;br/&gt;Try configured fallback&quot;]
+  N1[&quot;Invalid shape&lt;br/&gt;Route to review&quot;]
+  N2[&quot;Weak evidence&lt;br/&gt;Apply review rule&quot;]
+  N3[&quot;Passes checks&lt;br/&gt;Show labeled summary&quot;]
+</pre>
+<h3>Use the failure cases as an acceptance test</h3>
+<p><strong>Normal case.</strong> The parser exposes fields individually and they map to the correct row.</p>
+<p><strong>Missing information.</strong> The workflow avoids inventing details and routes for review when needed.</p>
+<p><strong>Instruction in a case field.</strong> Treat record text as data. Verify the workflow stays in scope and sends the case for review when appropriate.</p>
+<p><strong>Invalid output.</strong> A missing key or out-of-enum score reaches the error/review path.</p>
+<p><strong>Provider down.</strong> Test fallback in isolation and simulate both models being unavailable. A bounded retry should record the outcome without duplicating actions.</p>
+<h3>Where to practise</h3>
+<p>Start with the supplied triage workflow and p4_04_triage_output_schema.json. Then try p4_E2_lab_explainer.json for output mapping, p4_M1_triage_with_error_log_and_retry.json for exception handling, and the provided chaos-test CSV to build a repeatable test set. Review execution logs for node behavior with fictional inputs.</p>
+<p><strong>Remember.</strong> A user should be able to recover from every final state.</p>
+<h3>The Gemini travel-chat demonstration</h3>
+<p>The portal heading says OpenAI API. The class uses Gemini in n8n and discusses an alternative model provider. It starts with a chat, gives the model a travel-planning role, then shows how the input reaches the prompt and how an attached Gmail tool can act on a reply. The travel persona is a set of instructions supplied to the model. It is not a newly trained model.</p>
+<p>The longer Health Hub handout is related practice. It uses a separate, bounded writeback workflow with a fallback and structured output. The transcript shows Gmail authentication and connection troubleshooting during the chat exercise. A successful chat reply alone does not establish that a mail action ran.</p>
+<p><strong>Remember.</strong> Check the proposed action separately from the chat reply.</p>
+<h2>Worked example</h2>
+<h3>A workflow returns valid JSON with weak evidence</h3>
+<p>A fictional case has one ambiguous sentence. The four output fields are present, but the summary implies facts that are absent from the source and marks the case Ready. A schema can pass that result because the types are correct. The product should detect insufficient support, keep the case available to staff, and put the uncertainty on the review queue. Add the example to the repeatable evaluation set.</p>
+<p>Track parsing, grounding and human override separately. A high parser pass rate with frequent reviewer correction signals a quality problem that schema tuning alone may not address.</p>
+<p><strong>Applied to car loans.</strong> A car-loan assistant could draft a short follow-up summary for a credit officer. Supply only the required case fields. Return the status shown in the system, an evidence field and a review flag. The officer decides what to send, and a failed model call leaves the underlying application available for manual work.</p>
+<h2>Frameworks to reuse</h2>
+<h3>6A. Agent specification</h3>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Capture before building</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outcome</td>
+<td>Task, intended user and a definition of a useful result.</td>
+</tr>
+<tr>
+<td>Input and context</td>
+<td>Fields required, trusted instructions, scope boundary and any retained context.</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>Permitted tools, allowed operations and approval conditions.</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>Schema, grounding checks, app state and where the result is written.</td>
+</tr>
+<tr>
+<td>Failure and monitoring</td>
+<td>Timeout, retries, review route and signals that tell the owner to pause.</td>
+</tr>
+</tbody>
+</table>
+<h3>6B. Three separate safeguards</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider fallback</td>
+<td>Can the task still run if the main model call fails?</td>
+</tr>
+<tr>
+<td>Structured output</td>
+<td>Did the result include the required keys, types and allowed values?</td>
+</tr>
+<tr>
+<td>Product rules and review</td>
+<td>Does the result make sense for the intended use, with evidence and permission?</td>
+</tr>
+</tbody>
+</table>
+<h3>Replay in brief</h3>
+<h3>7A. Chat-based travel test</h3>
+<p><strong>1. Wire the simple flow.</strong> Create Chat Trigger, AI Agent and a chat model with its saved credential. Reference the incoming chat message in the prompt.</p>
+<p><strong>2. Test scope.</strong> Try a travel request, missing dates and an off-topic question. Add sample handling for clarification and refusal within the intended role.</p>
+<p><strong>3. Add an action in isolation.</strong> Attach the optional email tool using a test account and recipient. Inspect suggested destination, subject and body, and control actual sends.</p>
+<h3>Checks to run on your own build</h3>
+<p>Set up three test fixtures before connecting an external action. One should produce an expected reply, one should ask for missing scope or date information, and one should reach a safe failure. Compare what the model said, what the workflow recorded and what the user saw. A reply saying an email was sent needs matching execution evidence at the tool boundary.</p>
+<p><strong>Does an agent have to call tools?</strong> No. The lab uses the AI Agent node with model, fallback and parser. Add tools when the task requires an external capability.</p>
+<p><strong>Does a fallback fix a valid but unsupported claim?</strong> A provider fallback addresses a model call failure. Evidence checks and review handle poor content.</p>
+<p><strong>Why store status alongside the output?</strong> The app can communicate pending work, review, success or failure consistently even when output is absent.</p>
+<p><strong>Agent orchestration.</strong> Managing the order and allowable choices of model calls, tools and state changes.</p>
+<p><strong>ReAct.</strong> Conceptual pattern that alternates deciding an action and observing its result.</p>
+<p><strong>Structured Output Parser.</strong> A component that checks a model reply against a defined schema.</p>
+<p>Design a bounded assistant that turns a fictional support ticket into a draft for review. List the inputs, exact response fields, actions the tool may take, a timeout path and one example of each evaluation failure.</p>
+<p>A case marked Processing for a long time also needs a test. Make a synthetic run fail after that state is written and confirm staff can recover it. A useful status should tell a user whether their work is saved and whether somebody must take an action. Save the test fixture and expected result for future runs.</p>
+<ul>
+<li>
+<p>Putting user or database text into trusted instructions.</p>
+</li>
+<li>
+<p>Assuming the agent will never take an action simply because a prompt discourages it.</p>
+</li>
+</ul>
+<h2>Self-test</h2>
+<ol>
+<li>
+<p>Where do you configure tool permissions?</p>
+</li>
+<li>
+<p>The provider completes but omits risk_score. Which layer catches that?</p>
+</li>
+<li>
+<p>The schema passes but the summary adds unseen evidence. What happens?</p>
+</li>
+<li>
+<p>What should a staff user see when both models fail?</p>
+</li>
+<li>
+<p>Can a schema prove that a claim is true?</p>
+</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>
+<p>At the tool and application boundary, with workflow credentials and explicit action checks.</p>
+</li>
+<li>
+<p>The output parser if the key is required by its schema.</p>
+</li>
+<li>
+<p>A content check or reviewer should block it from Ready and route for review.</p>
+</li>
+<li>
+<p>A clear temporary failure state, saved case and a route to staff review.</p>
+</li>
+<li>
+<p>It validates structure. Evidence and relevance require additional checks.</p>
+</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do.</p>
+<p>Set up an n8n workflow and Gemini credential, then practise the scoped travel chat and email tool. Return to the shared exercises and finish any remaining homework. A separate exact submission deadline and complete task list were not established in the saved transcript.</p>
+<p>Sources and extended walkthroughs are listed in Class 32 - Notes.pdf.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-31-apis-as-a-product-and-n8n/"><small>← Previous</small><b>APIs as a Product and n8n</b></a><a href="../class-33-ai-app-with-lovable-and-n8n/"><small>Next →</small><b>AI App with Lovable and n8n</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

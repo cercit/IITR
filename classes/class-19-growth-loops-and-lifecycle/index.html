@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 19: Growth Loops and Lifecycle | Masai PM Course Notes</title>
+<meta name="description" content="Class 19 notes, Growth Loops and Lifecycle (12 Sep 2026): A funnel shows where users leave. Choose the problem to fix by looking at downstream value, the...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-19-growth-loops-and-lifecycle/">
+<meta property="og:title" content="Class 19: Growth Loops and Lifecycle | Masai PM Course Notes">
+<meta property="og:description" content="Class 19 notes, Growth Loops and Lifecycle (12 Sep 2026): A funnel shows where users leave. Choose the problem to fix by looking at downstream value, the...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-19-growth-loops-and-lifecycle/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-09-12">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 19: Growth Loops and Lifecycle", "item": "https://samsm.vercel.app/IITR/classes/class-19-growth-loops-and-lifecycle/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-19-growth-loops-and-lifecycle/#article", "headline": "Class 19: Growth Loops and Lifecycle", "description": "Class 19 notes, Growth Loops and Lifecycle (12 Sep 2026): A funnel shows where users leave. Choose the problem to fix by looking at downstream value, the...", "url": "https://samsm.vercel.app/IITR/classes/class-19-growth-loops-and-lifecycle/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-19-growth-loops-and-lifecycle/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-09-12", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 19</span><span><time datetime="2026-09-12">12 Sep 2026</time></span><span>Module 3</span></div>
+    <h1>Growth Loops and Lifecycle</h1><p class="section-intro">Growth loops, lifecycle, A/B testing</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2019%20-%20Growth%20Loops%20and%20Lifecycle/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><ul class="made-files"><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2019%20-%20Growth%20Loops%20and%20Lifecycle/deliverable/phonepe-ab-test-design.md" target="_blank" rel="noopener">Phonepe ab test design ↗</a></li><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2019%20-%20Growth%20Loops%20and%20Lifecycle/deliverable/spotify-funnel-cac-ltv.xlsx" target="_blank" rel="noopener">Spotify funnel cac ltv ↗</a></li></ul></section>
+  <article class="note" id="note">
+<p>12 September 2026 · Arun Nandewal · Portal: Academic Session 19. The live class ended before the A/B testing segment. The supporting Drive deck covers that material.</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>A funnel shows where users leave. Choose the problem to fix by looking at downstream value, the cost of winning people back and the reason they left, not just the biggest raw drop.</li>
+<li>Product-led growth lets people try the product and see its value themselves. Sales-led growth helps buyers evaluate a complex, costly or risky purchase. Many products use both.</li>
+<li>A growth loop feeds its output back in as the next input: users invite users, content attracts creators, or contribution pays for more acquisition.</li>
+<li>Launch, growth, maturity, decline and retirement call for different priorities, and one company has products in several stages at once.</li>
+<li>An A/B test compares a control with a variant using random assignment, one hypothesis and a guardrail. A higher percentage alone does not prove a reliable win. This part was deck-only.</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Reading the funnel, and what retargeting really costs</h3>
+<p>The class reused the illustrative Zomato funnel: 1,000,000 aware, 100,000 acquired (10%), 40,000 activated (40%), 8,000 converted (20%), 5,000 retained (62.5%) and 1,000 referring (20%). Each rate uses the previous stage as its base. The slide calls these figures illustrative, and it defines activation as first order and conversion as becoming a paying customer, which could overlap in a real system. Students first picked awareness because its loss is biggest, or conversion because it is closest to revenue. Neither is enough alone. A drop-off tells you where to investigate, not what to build.</p>
+<p><img alt="Illustrative Zomato funnel with source counts and stage rates" src="../../notes/Class%2019%20-%20Growth%20Loops%20and%20Lifecycle/images/class19-02-funnel.png">
+<em>Every percentage uses the stage immediately before it as the denominator.</em></p>
+<p>Retargeting means contacting people who have already met the product. The class assumed 10 rupees per person contacted. Reaching the 900,000 who never became users costs 9,000,000 rupees (90 lakh), and the 60,000 who were acquired but never activated cost 6 lakh. These are contact costs, not the cost of acquiring each recovered customer. The first discussion used an LTV (customer lifetime value) of 350 rupees. Later homework changed that to 720 and also mentioned about 700 over a year with an average order of 200. Those are sensitivity cases, not one customer profile.</p>
+<p>In the long poll, the instructor asked how many of the 60,000 would move forward and used 60,000 × 10% × 40% = 2,400. That applies the acquisition and activation rates again. An already acquired user may not need to pass through acquisition again, and the source does not settle that, so 2,400 is his stated re-entry assumption, not a general formula. For real work, specify the re-entry stage and measure the conditional rates. Finally, an offer that brings back people who would have returned anyway has little incremental value, so compare with a control group where you can.</p>
+<p><strong>Remember:</strong> compare the extra value you recover with the full cost of the intervention, and keep each assumption beside its result.</p>
+<h3>Product-led, sales-led and hybrid growth</h3>
+<p>Product-led growth (PLG) runs: discover, sign up, try, experience value, upgrade, invite others. It fits products that are easy to understand, give value fast and cost little to serve one more user. Time to value is how long before the user gets a useful result. Removing an onboarding step helps only if users reach value sooner and no needed check disappears.</p>
+<p>Sales-led growth (SLG) runs: lead, qualification (is this a fit?), discovery (what is the need?), demo, business case, negotiation, contract, implementation. It fits complex systems, high contract values, several decision-makers and human set-up. The deck's example was enterprise cybersecurity software with an annual contract of 25 lakh to 1 crore rupees, bought by the CISO, CTO, IT security, procurement and legal. Claims that all large companies are sales-led, or that sales salaries are several times another role's, were generalisations with no data.</p>
+<p>A hybrid combines the two on purpose. For the security case, sales finds the account, a limited pilot proves value to the security team, and product use then spreads to more teams and supports renewal. Track qualified opportunities, closed-won over eligible opportunities, and pilots completed successfully, separately, since a customer can sign without adopting.</p>
+<p><img alt="Product-led and sales-led paths meet in a hybrid enterprise journey" src="../../notes/Class%2019%20-%20Growth%20Loops%20and%20Lifecycle/images/class19-03-growth-models.png">
+<em>Sales can win the account while the product proves value and drives expansion.</em></p>
+<pre class="mermaid">flowchart LR
+ A[Sales identifies account] --&gt; B[Discovery and demo]
+ B --&gt; C[Pilot: product proves value]
+ C --&gt; D[Security and procurement review]
+ D --&gt; E[Contract and implementation]
+ E --&gt; F[Product adoption]
+ F --&gt; G[Expansion and renewal]
+</pre>
+<p><strong>Remember:</strong> choose the amount of human help from the customer's complexity and risk, not from the prestige of a model name.</p>
+<h3>Growth loops</h3>
+<p>A funnel asks how users progress. A growth loop asks how one user's activity helps create the next user or cycle. Three loops were covered.</p>
+<ul>
+<li>Viral: a user gets value, invites someone, and that person gets value and invites more. Examples were WhatsApp, Zoom, Dropbox and Slack.</li>
+<li>Content: content attracts people, some of whom create more content. The Spotify illustration: listen, create a playlist, share it, a friend joins, the friend makes and shares another. Not every reader becomes a creator, so the conversion at each step matters.</li>
+<li>Paid: acquire a user, earn from them, reinvest the available contribution in acquisition. Revenue is not automatically free cash, because service and other costs come out first. If acquisition destroys contribution, spending more cannot make the loop work.</li>
+</ul>
+<p>Marketplaces add a twist: you need both supply and demand, and a low commission does not help if restaurants, customers or reliable delivery are missing.</p>
+<p><img alt="Three growth loops and their reinvested outputs" src="../../notes/Class%2019%20-%20Growth%20Loops%20and%20Lifecycle/images/class19-04-growth-loops.png">
+<em>Every loop needs an output that creates the next input.</em></p>
+<pre class="mermaid">flowchart LR
+ A[User receives value] --&gt; B[Invites or shares]
+ B --&gt; C[Another user discovers]
+ C --&gt; D[New user receives value]
+ D --&gt; B
+</pre>
+<p><strong>Remember:</strong> draw the return arrow and name exactly what travels along it. A one-off campaign is not a loop.</p>
+<h3>Product lifecycle and portfolio matrices</h3>
+<p>The five stages and what a PM does in each:</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Main question</th>
+<th>What to do and watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction</td>
+<td>Do people want it?</td>
+<td>Research, experiments, activation, early feedback</td>
+</tr>
+<tr>
+<td>Growth</td>
+<td>Can adoption scale?</td>
+<td>Distribution, onboarding, user and revenue growth, CAC, LTV</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td>Can each customer be worth more?</td>
+<td>Retention, pricing, efficiency, profit</td>
+</tr>
+<tr>
+<td>Decline</td>
+<td>Can value be extended or users moved?</td>
+<td>Diagnose, refresh, serve a niche or migrate</td>
+</tr>
+<tr>
+<td>Retirement</td>
+<td>How do users exit safely?</td>
+<td>Communicate, support, migrate, track satisfaction</td>
+</tr>
+</tbody>
+</table>
+<p>Product-market fit means the product meets a real need strongly enough to support continued use. Retirement is product work too, because paying users and customers with stored data cannot simply be abandoned.</p>
+<p><img alt="Five lifecycle stages and their different PM priorities" src="../../notes/Class%2019%20-%20Growth%20Loops%20and%20Lifecycle/images/class19-05-lifecycle.png">
+<em>The same growth tactic is not right at every stage.</em></p>
+<p>The deck placed products in stages (for example Google Lens in introduction, YouTube in maturity, Stadia in retirement, and Indian examples such as Zepto, Paytm and Snapdeal). These are illustrations, and some are awkward, so use them for the priority lesson, not as status reports. The BCG matrix compares market growth with relative share: star (high, high), question mark (high growth, low share), cash cow (low growth, high share), dog (low, low). The instructor then drew a separate customer lens on excitement and innovation potential. The placements (AI models as stars, the metaverse as a dog) were opinion with no share data. A quadrant label is a discussion aid, not a measured diagnosis.</p>
+<p><strong>Remember:</strong> name the product, customer, market and evidence first, then choose the stage and the action.</p>
+<h2>Worked example</h2>
+<p>Foodie+, from the deck (PDF-only): a five-year-old food delivery platform with 10 million registered users, 1 million monthly active users, 3% year-on-year growth, rising CAC, falling retention, heavy discount competition and improving contribution margin (what is left after variable costs).</p>
+<p>The solution calls it maturity moving towards early decline. The priority is retention, not more acquisition, a long feature list or retirement. Falling retention shrinks LTV while rising CAC hurts LTV:CAC. So investigate why users leave (price, delivery, restaurant choice, competitor offers or experience) and split cohorts by city, order frequency, segment and acquisition channel. Candidate experiments are better recommendations, easier reordering, loyalty and relevant offers, none proven. The Zomato and Swiggy comparison: ask whether an existing monthly customer can place one more order, rather than chasing another million downloads. The sequence is revitalise, improve retention, improve economics, reassess. Foodie+ is still large, active and contributing, so it is recoverable.</p>
+<p>Applied to car loans: a lender's "dealer finance desk" for new cars might be in maturity: stable volume, rising cost per booked loan, and repeat dealers leaving for a competitor's rates. Per this class, you would not buy more dealer leads first. You would find why existing dealers' share is dropping, by dealer, brand and ticket size, and test one retention offer against a control.</p>
+<h2>Frameworks to reuse</h2>
+<p>Growth-loop canvas (Spotify filled in): starting user (person listening), value action (creates a playlist), output (shareable playlist), distribution path (shares with a friend), new input (friend joins and creates), return-arrow constraint (friend must discover, use and choose to share).</p>
+<p>Lifecycle card: product, market and segment, usage trend, retention, CAC and LTV basis, contribution, strategic importance, likely stage, evidence for and against, action, metric, reassessment condition.</p>
+<p>Choose PLG, SLG or hybrid by asking: easy to understand unaided? how fast is value felt? contract value? how many decision-makers? is a demo important? is human set-up needed? does wider use drive expansion?</p>
+<p>The A/B experiment brief below comes from the deck only.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Blank</th>
+<th>PhonePe exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem and baseline</td>
+<td>[ ]</td>
+<td>72,000 of 100,000 complete payment = 72%</td>
+</tr>
+<tr>
+<td>Hypothesis</td>
+<td>If [change], then [behaviour] improves because [reason]</td>
+<td>Simpler screen information raises completion because friction falls</td>
+</tr>
+<tr>
+<td>Primary metric</td>
+<td>[ ]</td>
+<td>Completed payments over eligible payment-screen entrants</td>
+</tr>
+<tr>
+<td>Control and variant</td>
+<td>[ ]</td>
+<td>Current screen versus simplified screen</td>
+</tr>
+<tr>
+<td>Assignment</td>
+<td>[ ]</td>
+<td>Random, comparable groups</td>
+</tr>
+<tr>
+<td>Guardrails</td>
+<td>[ ]</td>
+<td>Failures, refunds, complaints, transaction value</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Randomized control and variant with primary metric and guardrails" src="../../notes/Class%2019%20-%20Growth%20Loops%20and%20Lifecycle/images/class19-07-ab-test.png">
+<em>A difference in results starts the analysis. Reliability and side effects still matter.</em></p>
+<pre class="mermaid">flowchart TD
+ A[Eligible users] --&gt; B[Random assignment]
+ B --&gt; C[A: current experience]
+ B --&gt; D[B: one hypothesis]
+ C --&gt; E[Compare primary metric]
+ D --&gt; E
+ E --&gt; F[Check reliability and guardrails]
+ F --&gt; G[Ship, revise or stop]
+</pre>
+<p>The deck's sample: group A 10,000 users with 1,000 conversions (10%), group B 10,000 with 1,100 (11%). That is a 1 percentage point gain, or a 10% relative increase. It does not prove statistical significance, so check sample size, normal behaviour over the test period and uncertainty. Change one thing at a time. The deck's brand cases (MakeMyTrip, Amazon, Teams) came with no sample sizes or sources.</p>
+<h2>Self-test</h2>
+<ol>
+<li>Why not simply fix the stage with the biggest drop-off?</li>
+<li>Which growth motion suits a 25 lakh to 1 crore rupee security contract, and why?</li>
+<li>What is the difference between a funnel and a growth loop?</li>
+<li>In an A/B test, 10% convert in A and 11% in B. What are the absolute and relative changes, and is it proven?</li>
+<li>Foodie+ has slowing growth, falling retention and rising CAC. What is the priority?</li>
+</ol>
+<p><strong>Answers</strong></p>
+<ol>
+<li>A big drop tells you where to look; recovery cost, later value and the reason for leaving decide the priority.</li>
+<li>Sales-led with product-assisted adoption (hybrid): many decision-makers, trust and set-up, plus a pilot to prove value.</li>
+<li>A funnel shows progression; a loop shows how output becomes the next input.</li>
+<li>1 percentage point absolute, 10% relative. Not proven without sample size, duration and guardrail checks.</li>
+<li>Retention first. Find out why users leave and split cohorts before spending on acquisition.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Build a funnel for a familiar product such as Spotify or Netflix. Hypothetical numbers are allowed but label them as assumptions. Change the acquisition or contact cost, the LTV and the returning-user journey. Use ChatGPT or Claude to explain how the result changes, then check the arithmetic and reasoning yourself.</li>
+<li>Extra practice from the deck: the productivity-app bottleneck exercise, choose a growth motion and three metrics for the security platform, diagnose Foodie+, and design the PhonePe A/B test.</li>
+</ul>
+<p>The instructor offered an Indigo case for later discussion if students attempt the funnel exercise. An evaluation on the 19th, a TA session on Thursday and capstone work were mentioned, but the format and deadlines were not given, so confirm in the course system.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-18-gtm-strategy/"><small>← Previous</small><b>GTM Strategy</b></a><a href="../class-20-capstone-and-llm-fundamentals/"><small>Next →</small><b>Capstone and LLM Fundamentals</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

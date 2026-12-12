@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Workshop: Sprint Planning | Masai PM Course Notes</title>
+<meta name="description" content="Workshop notes, Sprint Planning (4 Oct 2026): A PRD says what to build and why. A sprint-ready backlog turns it into small, valuable stories with acceptance...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/workshop-2026-10-04-sprint-planning/">
+<meta property="og:title" content="Workshop: Sprint Planning | Masai PM Course Notes">
+<meta property="og:description" content="Workshop notes, Sprint Planning (4 Oct 2026): A PRD says what to build and why. A sprint-ready backlog turns it into small, valuable stories with acceptance...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/workshop-2026-10-04-sprint-planning/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-10-04">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Workshop: Sprint Planning", "item": "https://samsm.vercel.app/IITR/classes/workshop-2026-10-04-sprint-planning/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/workshop-2026-10-04-sprint-planning/#article", "headline": "Workshop: Sprint Planning", "description": "Workshop notes, Sprint Planning (4 Oct 2026): A PRD says what to build and why. A sprint-ready backlog turns it into small, valuable stories with acceptance...", "url": "https://samsm.vercel.app/IITR/classes/workshop-2026-10-04-sprint-planning/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/workshop-2026-10-04-sprint-planning/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-10-04", "dateModified": "2026-10-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Workshop</span><span><time datetime="2026-10-04">4 Oct 2026</time></span><span>Module 3</span></div>
+    <h1>Sprint Planning</h1><p class="section-intro">Sprint planning workshop</p>
+    <div class="case-actions"><a class="button" href="../../notes/Workshop%202026-10-04%20-%20Sprint%20Planning/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>4 Oct 2026 · Sunday workshop · No transcript exists, so this is built from two Word documents, two Excel workbooks and an eight-page session guide</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>A PRD says what to build and why. A sprint-ready backlog turns it into small, valuable stories with acceptance checks, dependencies and owners.</li>
+<li>INVEST is the test for a story that is vague, too big or dependent. Given-When-Then makes expected behaviour visible, and a shared Definition of Done covers every story.</li>
+<li>The three sets of materials use different sizing methods and different story IDs. Never merge them into one baseline.</li>
+<li>Capacity (points you plan) and WIP (cards in flight) are separate limits.</li>
+<li>Use AI to critique and organise, then check its assumptions. Several schedules and scores in the files still need validating.</li>
+</ul>
+<h2>Core ideas</h2>
+<p>The folder holds three planning examples. The working Copilot exercise (Word document and the Copilot sprint-plan workbook) uses data-analysis and Jira stories US1–US8. The Piyush sample workbook has a different Copilot story set, S1–S8, on an eight-week plan. The PDF guide uses a fictional quick-commerce "Smart Substitutions" feature, also S1–S8, and is not an official Zepto document.</p>
+<h3>From PRD to small stories (INVEST)</h3>
+<p>The Copilot PRD states a goal of more completed tasks across Microsoft apps and a higher task-success rate, with three ranked opportunities (P0 say what, not how; P1 connector, then browser, then computer execution; P2 long-running work with state). Its table is "RICE-inspired" and qualitative, so do not turn it into a numeric ranking. Metrics include a counter-metric, a check that progress on the main number is not hiding harm (task drop rate, inactivity at 30 days, user intervention rate).</p>
+<p>INVEST asks six questions of a story: Independent, Negotiable, Valuable, Estimable, Small, Testable. The exercise began with a too-broad story, a data analyst at Deloitte automating weekly tax-filing analysis. It was split into upload, processing and insights, and export. A bounded CSV or XLSX upload is easier to size than a pile of connectors (Excel, Sheets, Snowflake, Power BI). The final working set:</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Story</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US1</td>
+<td>Upload weekly dataset as CSV or XLSX</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>US2</td>
+<td>Identify nulls and unsupported characters</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>US3</td>
+<td>Generate concise key findings</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>US4</td>
+<td>Export analysis as XLSX</td>
+<td>P0</td>
+</tr>
+<tr>
+<td>US5–US8</td>
+<td>Jira overdue issues via connector, website fallback, UI export, email summary</td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<p>A story in "As a [user], I want [action], so that [benefit]" format can still be too large or unclear. The format is not the test.</p>
+<p><img alt="The planning chain makes a PRD executable and reviewable" src="../../notes/Workshop%202026-10-04%20-%20Sprint%20Planning/images/workshop4oct-01-planning-chain.png"></p>
+<p><em>Each stage carries the user need forward while adding detail for delivery and checking.</em></p>
+<pre class="mermaid">flowchart LR
+ A[PRD problem and scope] --&gt; B[Small user stories]
+ B --&gt; C[INVEST review]
+ C --&gt; D[Acceptance and Done]
+ D --&gt; E[Size, dependencies, risks]
+ E --&gt; F[Capacity-based sprint]
+ F --&gt; G[Board]
+ G --&gt; H[AI audit, human decisions]
+ H --&gt; C
+</pre>
+<p><strong>Remember:</strong> keep story IDs tied to the file and version they came from.</p>
+<h3>Acceptance criteria and Definition of Done</h3>
+<p>Acceptance criteria say what must be true for a story to be accepted. Gherkin is the Given/When/Then style: a starting situation, one event, an expected result. The guide also uses a short yes/no "done when" checklist. The working document first filed criteria under PQRSTU (Performance, Quality, Reliability, Security, Transparency, Usability), then corrected the mislabels. A "performance" row that only reported nulls by row number was really about detection, and a "quality" row rejecting data above one million rows was really a boundary rule. Even the corrected versions still say "agreed target" or "predefined sensitive patterns", so they are not yet ready for a pass or fail release decision.</p>
+<p>The Definition of Done (DoD) is the shared checklist every story must pass: story criteria met, Android and iOS checked, analytics firing, no high-severity open bug, PM acceptance. These are the guide's examples for a team to agree, not a fixed list.</p>
+<p><img alt="A story-specific criterion and a shared Done checklist work together" src="../../notes/Workshop%202026-10-04%20-%20Sprint%20Planning/images/workshop4oct-03-acceptance.png"></p>
+<p><em>Given-When-Then checks one behaviour. The Definition of Done checks the team's common conditions.</em></p>
+<p><strong>Remember:</strong> a category label such as "performance" does not make a vague statement testable.</p>
+<h3>Sizing: three schemes that must stay apart</h3>
+<p>The working Copilot exercise used the user's own estimates: S = one week, M = two, L = one month, XL = a quarter, with risk and impact each scored 1–5. The first workbook reads month as four weeks and quarter as twelve, and scores Impact ÷ (weeks × risk). For US2 (M, risk 3, impact 4) that is 4 ÷ (2 × 3) = 0.6667. The prompt explicitly told the assistant to keep these values and not replace them.</p>
+<p>The PDF guide uses a different, relative scheme: Effort, Risk and Impact each scored 1–3 and added. A total of 3–4 is S (1 point), 5–6 is M (2), 7–8 is L (3), 9 is XL (5) and must be split before it enters a sprint. The guide's refund story scores 3+3+3 = 9, so it splits into starting the refund (2+3+3 = 8, L, 3 points) and showing refund status (1+1+2 = 4, S, 1 point). Guide points are not hours and not the Copilot week sizes. The Piyush sample has its own schedule with an assumed 12 October start and 39 work items across four two-week sprints, all "Not started"; its bracketed targets (90%, 95%, two seconds, fifteen minutes) are proposals awaiting sign-off.</p>
+<p><strong>Remember:</strong> an estimate, a derived score and a delivery commitment answer three different questions.</p>
+<h3>Capacity, WIP and the board</h3>
+<p>The guide's board has five columns: Backlog, Sprint Backlog (capacity 12 points), In Progress (WIP 3), In Review (WIP 2) and Done. Capacity caps the points you select; WIP caps cards in flight. The sample Sprint 1 is S1 preference 2 + allergen rule 3 + eligibility 3 + fair charging 3 + same-brand 1 = 12 points, putting shopper safety and fair charging before comfort features (notification and rating wait). If three cards are in progress and an engineer is free, they do not pull a fourth. They help finish or unblock work already open.</p>
+<p><img alt="Sprint capacity and WIP answer different questions" src="../../notes/Workshop%202026-10-04%20-%20Sprint%20Planning/images/workshop4oct-04-capacity-wip.png"></p>
+<p><em>Twelve points caps the sprint. Three active cards and two review cards limit work in flight.</em></p>
+<pre class="mermaid">flowchart LR
+ A[Backlog] --&gt; B[&quot;Sprint backlog: up to 12 points&quot;]
+ B --&gt; C[&quot;In progress: up to 3 cards&quot;]
+ C --&gt; D[&quot;In review: up to 2 cards&quot;]
+ D --&gt; E[Done criteria pass]
+</pre>
+<p><strong>Remember:</strong> a free person is not a reason to start more work.</p>
+<h3>AI audit, and checking what the files say</h3>
+<p>The guide's audit prompt asks an assistant to act as a senior engineer reviewing one story, its checklist and its Gherkin. It must find unhandled edge cases, ambiguities, missing validation and hidden dependencies, quote the relevant story line for every finding, give a severity (High, Medium, Low), keep each to one sentence, and not rewrite the story or invent features. You then triage: is it real, and do you change the criteria, add a card, ask the team or ignore it? Useful gaps in the guide's case include several eligible replacements, price changing between checkout and packing, a closed payment method during refund, missing allergen tags, and what "same category" means. Generic security advice that does not point to the story gets rejected. A card from this process is labelled "From AI audit", which records where it came from, not that it is true.</p>
+<p>Source problems to know about, because they are real:</p>
+<ul>
+<li>In the first workbook, US1's Total is 3 on the scoring sheet (3 ÷ (1 × 1)) but 1 in the copied backlog.</li>
+<li>Its six-week plan puts US7 (sized XL, twelve weeks) in week 4. The sizes and schedule are not reconciled.</li>
+<li>Its backlog leaves owners and sprints blank, and "Not Started" does not mean ready to release.</li>
+<li>The Piyush dashboard's story-status formulas match exact IDs, so shared prerequisites can be missed.</li>
+</ul>
+<p><img alt="An AI finding needs a source line and a human action" src="../../notes/Workshop%202026-10-04%20-%20Sprint%20Planning/images/workshop4oct-05-ai-audit.png"></p>
+<p><em>A confident sentence becomes backlog work only after its relevance and impact are checked.</em></p>
+<p><strong>Remember:</strong> the AI reviewer finds candidates for attention; the team decides the backlog.</p>
+<h2>Worked example</h2>
+<p>The guide's price rule, step by step. FR3 says a replacement must be in the same category and priced within 10% of the original. FR4 says never charge more than the original. On an illustrative ₹120 item, 10% is ₹12, so a band read as plus or minus 10% is ₹108 to ₹132. The guide does not state the symmetric reading, so confirm it. Even if a ₹132 candidate qualifies, the shopper pays no more than ₹120, and a cheaper candidate is charged the lower price. If the only candidate has a different allergen tag (FR5), there is no replacement and the original is refunded.</p>
+<p>Then plan: the 12-point Sprint 1 above covers preference, allergen safety, eligibility, fair charging and brand choice. Audit the selected stories with a quoted-line finding, decide whether to clarify the category rule or the refund-failure case, and update the plan if you accept it.</p>
+<p><strong>Applied to car loans:</strong> a "document upload" outcome from a new-car-loan PRD would split into upload, field check, credit officer review and decision letter. Each gets Given-When-Then criteria with a happy path and a problem path, such as an unreadable salary slip. Sprint selection puts the rule-checking safety stories first. Do not copy these into a plan without your team's own sizes.</p>
+<h2>Frameworks to reuse</h2>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Story repair</td>
+<td>As a [specific user], I want [one action], so that [observable benefit]. Then I, N, V, E, S, T each yes or no, issue, split</td>
+</tr>
+<tr>
+<td>Acceptance</td>
+<td>Given [state], When [one event], Then [testable result], plus a problem path and the shared DoD</td>
+</tr>
+<tr>
+<td>Sizing (guide)</td>
+<td>Effort + Risk + Impact, each 1–3; 3–4 S/1, 5–6 M/2, 7–8 L/3, 9 XL/5 split</td>
+</tr>
+<tr>
+<td>Audit</td>
+<td>Story and criteria · finding with quoted line · category · severity · real Y/N · action · size change</td>
+</tr>
+</tbody>
+</table>
+<p>Guide sizing formulas (row 2): <code>I2 = F2+G2+H2</code>, <code>J2 = IF(I2&lt;=4,"S",IF(I2&lt;=6,"M",IF(I2&lt;=8,"L","XL")))</code>, <code>K2 = IF(J2="S",1,IF(J2="M",2,IF(J2="L",3,5)))</code>.</p>
+<h2>Self-test</h2>
+<ol>
+<li>Expand INVEST and explain why the story format alone is not enough.</li>
+<li>What is a Definition of Done, and how does it differ from a story's acceptance criteria?</li>
+<li>Under the guide's sizing, what happens to a story that totals 9?</li>
+<li>Name two conflicts to resolve in the first Copilot workbook.</li>
+<li>Three cards are In Progress under a WIP limit of 3 and an engineer is free. What should they do?</li>
+</ol>
+<p><strong>Answers</strong></p>
+<ol>
+<li>Independent, Negotiable, Valuable, Estimable, Small, Testable. A well-formatted sentence can still bundle several outcomes or lack a pass or fail test.</li>
+<li>The DoD is the shared completion checklist for every story. Acceptance criteria are specific to one story.</li>
+<li>It is XL (5 points) and must be split before sprint selection.</li>
+<li>US1's Total is 3 in Story Scoring but 1 in the backlog; the six-week plan is not reconciled with sizes such as XL at twelve weeks. Blank owners and undefined targets also need decisions.</li>
+<li>Do not start a fourth card. Help finish or unblock existing work.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Write about eight INVEST-reviewed stories covering the feature.</li>
+<li>Write criteria and Gherkin for at least five stories, including at least two problem paths, and a shared Definition of Done.</li>
+<li>Score Effort, Risk and Impact, calculate size and points, and leave no XL story unsplit.</li>
+<li>Build a five-column board within twelve points and the WIP limits.</li>
+<li>Run an AI audit: triage at least three findings, update two stories and add one accepted gap card labelled "From AI audit".</li>
+</ul>
+<p>These outputs come from the PDF guide. No official deadline, rubric or learner submission is in the files, and the Piyush workbook's dates are assumptions, not deadlines.</p>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-24-reimagining-products-with-ai/"><small>← Previous</small><b>Reimagining Products with AI</b></a><a href="../class-25-ai-strategy-and-responsible-ai/"><small>Next →</small><b>AI Strategy and Responsible AI</b></a></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=3"></script>
+<script>runMermaid();</script>
+</body>
+</html>

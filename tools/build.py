@@ -3,7 +3,7 @@ Copies each Readable.md (and the images it links) into notes/<folder>/, copies A
 learning tracker, and writes data/classes.json. Re-run any time notes change:
     python -I tools/build.py
 """
-import json, os, re, shutil, urllib.parse
+import importlib.util, json, os, re, shutil, urllib.parse
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLASSES = os.path.join(os.path.dirname(SITE), "Classes")
@@ -33,6 +33,12 @@ def read(p):
 
 def words(t):
     return len(re.sub(r"```mermaid.*?```", "", t, flags=re.S).split())
+
+# static class pages (tools/classpages.py); loaded by path because python -I skips the script folder
+_spec = importlib.util.spec_from_file_location("classpages", os.path.join(SITE, "tools", "classpages.py"))
+classpages = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(classpages)
+PAGE_SLUG = classpages.page_slug
 
 # class map rows
 rows = []
@@ -98,7 +104,7 @@ for r in rows:
         "topic": folder.split(" - ", 1)[1], "detail": r["topic"], "portal": r["portal"],
         "module": module_for(num, r["date"]), "workshop": is_ws,
         "notes": has, "words": wc, "pdf": has and os.path.exists(readable[:-3] + ".pdf"), "assignment": a, "assignmentCounts": {s: st.count(s) for s in set(st)},
-        "made": made,
+        "made": made, "page": PAGE_SLUG(folder) if has else None,
     })
 
 out.sort(key=lambda x: (x["date"], x["num"] if x["num"] is not None else 99))
@@ -127,4 +133,11 @@ with open(os.path.join(SITE, "data", "deliverables.json"), "w", encoding="utf-8"
 
 if os.path.exists(VAULT_LEARN):
     shutil.copy2(VAULT_LEARN, os.path.join(SITE, "data", "ai-tools-track.md"))
-print(f"{len(out)} classes, {sum(c['notes'] for c in out)} with notes")
+
+# one static HTML page per class note: classes/<page>/index.html
+head = read(os.path.join(SITE, "tools", "head.html"))
+v = re.search(r'^V = "([^"]+)"', read(os.path.join(SITE, "tools", "pages.py")), re.M).group(1)
+urls = classpages.write(SITE, MODULES, out, head, v)
+with open(os.path.join(SITE, "data", "class-urls.txt"), "w", encoding="utf-8") as f:
+    f.write("\n".join(urls) + "\n")
+print(f"{len(out)} classes, {sum(c['notes'] for c in out)} with notes, {len(urls)} static class pages")
