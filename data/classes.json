@@ -955,6 +955,25 @@
    "page": "class-37-ai-metrics-and-ai-assisted-analytics"
   },
   {
+   "key": "38",
+   "num": 38,
+   "folder": "Class 38 - Mixpanel 301 KPI Dashboards",
+   "slug": "Class 38 - Mixpanel 301 KPI Dashboards",
+   "date": "2026-12-04",
+   "topic": "Mixpanel 301 KPI Dashboards",
+   "detail": "KPI dashboards in Mixpanel and Google Analytics: top/bottom line, SDK and telemetry, funnels, drill-through, GA reports and Explore",
+   "portal": "38",
+   "module": 6,
+   "workshop": false,
+   "notes": true,
+   "words": 1340,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": [],
+   "page": "class-38-mixpanel-301-kpi-dashboards"
+  },
+  {
    "key": "39",
    "num": 39,
    "folder": "Class 39 - Experimentation Design and AB Testing",
