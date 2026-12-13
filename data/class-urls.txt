@@ -38,3 +38,4 @@ https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/
 https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/
 https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/
 https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/
+https://samsm.vercel.app/IITR/classes/class-37-ai-metrics-and-ai-assisted-analytics/

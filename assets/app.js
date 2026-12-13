@@ -6,8 +6,9 @@ const ROOT = document.documentElement.dataset.root || '';
 const PAGES = [['roadmap.html', 'Roadmap'], ['projects.html', 'Projects'], ['learning.html', 'Learning'], ['tasks.html', 'Tasks'], ['exams.html', 'Exams']];
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-const shortDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+const isISO = s => /^\d{4}-\d{2}-\d{2}$/.test(s);
+const fmtDate = iso => !isISO(iso) ? 'Date TBC' : new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+const shortDate = iso => !isISO(iso) ? 'TBC' : new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 const today = () => new Date().toISOString().slice(0, 10);
 const classLabel = c => c.workshop ? 'Workshop' : 'Class ' + String(c.num).padStart(2, '0');
 // static page per class note (built by tools/classpages.py); classes without notes keep the old address

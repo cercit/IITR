@@ -49,6 +49,16 @@
    ],
    "exam": "2026-12-12",
    "label": "Academic Sessions 29–36"
+  },
+  {
+   "id": 6,
+   "name": "Module 6",
+   "range": [
+    37,
+    99
+   ],
+   "exam": "TBC",
+   "label": "Academic Sessions 37 onward"
   }
  ],
  "classes": [
@@ -924,6 +934,25 @@
    "assignmentCounts": {},
    "made": [],
    "page": "class-36-ai-app-qa-and-evaluations"
+  },
+  {
+   "key": "37",
+   "num": 37,
+   "folder": "Class 37 - AI Metrics and AI-Assisted Analytics",
+   "slug": "Class 37 - AI Metrics and AI-Assisted Analytics",
+   "date": "2026-11-23",
+   "topic": "AI Metrics and AI-Assisted Analytics",
+   "detail": "Three-lens AI metrics, precision and recall, BLEU/ROUGE, RAG retrieval metrics, drift, AI revenue and ROI",
+   "portal": "37",
+   "module": 6,
+   "workshop": false,
+   "notes": true,
+   "words": 1920,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": [],
+   "page": "class-37-ai-metrics-and-ai-assisted-analytics"
   }
  ]
 }

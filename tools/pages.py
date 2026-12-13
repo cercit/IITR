@@ -4,7 +4,7 @@ import os
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = open(os.path.join(SITE, "tools", "head.html"), encoding="utf-8").read()
-V = "3"
+V = "4"
 MARKED = '<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>'
 MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>'
 
@@ -114,7 +114,7 @@ page("roadmap.html", "Roadmap · Masai Classes", """
   <p class="lede">Grouped by the module each exam covers. Class numbers are the portal's Academic Session numbers. Open any class for a 4–5 page note with diagrams and a PDF.</p></section>
 <div class="wrap"><div class="controls"><div class="filter-buttons" id="f">
   <button data-f="all" aria-pressed="true">All</button><button data-f="1" aria-pressed="false">Module 1</button><button data-f="2" aria-pressed="false">Module 2</button>
-  <button data-f="3" aria-pressed="false">Module 3</button><button data-f="4" aria-pressed="false">Module 4</button><button data-f="5" aria-pressed="false">Module 5</button><button data-f="w" aria-pressed="false">Workshops</button></div>
+  <button data-f="3" aria-pressed="false">Module 3</button><button data-f="4" aria-pressed="false">Module 4</button><button data-f="5" aria-pressed="false">Module 5</button><button data-f="6" aria-pressed="false">Module 6</button><button data-f="w" aria-pressed="false">Workshops</button></div>
   <span class="count" id="count"></span></div>
 <div id="roadmap"></div></div>
 """, """
