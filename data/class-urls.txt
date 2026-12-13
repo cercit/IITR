@@ -41,3 +41,4 @@ https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/
 https://samsm.vercel.app/IITR/classes/class-37-ai-metrics-and-ai-assisted-analytics/
 https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/
 https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/
+https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/

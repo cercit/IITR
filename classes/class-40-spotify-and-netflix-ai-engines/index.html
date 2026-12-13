@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 40: Spotify and Netflix AI Engines | Masai PM Course Notes</title>
+<meta name="description" content="Class 40 notes, Spotify and Netflix AI Engines (11 Dec 2026): Netflix&#x27;s home page is many recommendation models, one per row, plus personalised thumbnails...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/">
+<meta property="og:title" content="Class 40: Spotify and Netflix AI Engines | Masai PM Course Notes">
+<meta property="og:description" content="Class 40 notes, Spotify and Netflix AI Engines (11 Dec 2026): Netflix&#x27;s home page is many recommendation models, one per row, plus personalised thumbnails...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 40: Spotify and Netflix AI Engines", "item": "https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/#article", "headline": "Class 40: Spotify and Netflix AI Engines", "description": "Class 40 notes, Spotify and Netflix AI Engines (11 Dec 2026): Netflix's home page is many recommendation models, one per row, plus personalised thumbnails...", "url": "https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-12-11", "dateModified": "2026-12-13", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 40</span><span><time datetime="2026-12-11">11 Dec 2026</time></span><span>Module 6</span></div>
+    <h1>Spotify and Netflix AI Engines</h1><p class="section-intro">Netflix and Spotify recommendation case studies; RAG: why, pipeline, playground, chunking strategies, limits; Pinecone no-code build</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2040%20-%20Spotify%20and%20Netflix%20AI%20Engines/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>11 December 2026 · Arun Nandewal · Academic Session 40</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>Netflix's home page is many recommendation models, one per row, plus personalised thumbnails and descriptions, all tuned for a viewer who decides within 60–90 seconds.</li>
+<li>Spotify's weekly playlist of 30 new songs is how it finds the listeners with real taste; Arun framed it as exploit, explore, explain.</li>
+<li>LLMs only know what they were trained on. Patching that through uploads, prompts, retraining or fixing answers afterwards doesn't scale.</li>
+<li>RAG (retrieval-augmented generation) finds the few relevant pieces of your own data, adds them to the prompt and then answers, with sources.</li>
+<li>Building it means collecting, converting to text, chunking, embedding, storing, retrieving and generating; chunk size and overlap are the key tuning choices.</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>Netflix: a page of many models</h3>
+<p>The setup Arun gave, which he said came from a Google L6 interview: viewers spend 60–90 seconds on the home page before giving up, about 80% of viewing comes from recommendations, and better personalisation was worth around $1 billion a year. What would you do?</p>
+<p>Classmates suggested short trailer-style reels by genre, top-three picks, regional ratings and vernacular content. Arun shared a stronger candidate's ideas: let viewers create their own ending, cut 30-second clips from the parts of a show that are trending as memes, and generate descriptions and banners for each viewer instead of static posters. He asked why almost nobody in class reached for generative AI.</p>
+<p>What Netflix does, as he described it: every row on the home page is a separate model with its own team and PM, a foundation model launched in 2025 sits on top, and thumbnails and descriptions change by viewer and context and are A/B tested. The open problem he left: of 100 recommended items, 96 are seen as useful but only 88 get watched. Closing that gap, with a revenue case, is the kind of question to expect in interviews.</p>
+<p><strong>Remember:</strong> question why each part of a product behaves as it does; usually there is a separate model and team behind it.</p>
+<h3>Spotify: exploit, explore, explain</h3>
+<p>Every Monday Spotify serves 30 songs you haven't heard. Arun said 70% of listeners saved at least one and 40 million came back the next week in the first year. Behind it are collaborative filtering (people who play the same tracks), language models that read how music is described online, and audio models that analyse the sound itself and tell lyric-listeners from music-lovers.</p>
+<p>His framework: exploit the masses, who pay for premium; explore by showing unfamiliar music to find the few with real taste; explain by asking that group what comes next, so Spotify can find and sign artists early. He compared it to fashion, where fashion weeks set trends, fast followers copy them within a year and the mass market follows after that.</p>
+<p><strong>Remember:</strong> the users who shape the next product are rarely the ones who generate most of today's revenue.</p>
+<h3>Why plain LLMs fall short</h3>
+<p>Arun had the class ask an LLM which school a classmate went to. It named the wrong college and offered an unrelated doctor. Models have fixed knowledge, limited context and fill gaps by guessing.</p>
+<p>You could feed the data in at three points. At the input, by uploading files or pasting facts into every prompt: repetitive and risky. In the model, by retraining (costly, and knowledge changes) or growing fine-tuning instructions (they bloat, go stale and raise token cost). At the output, with code or scrapers that patch the answer: you can't code for everything and the answer reads broken.</p>
+<p><strong>Remember:</strong> adding knowledge by retraining or giant instructions breaks as soon as the facts change.</p>
+<h3>What RAG does</h3>
+<p>RAG retrieves the relevant facts from your own store, augments the prompt with them, then generates. A good RAG system keeps data current, stays accurate, uses few tokens because only relevant chunks are sent, and earns trust by citing sources.</p>
+<p>In the demo, Arun pasted live cricket commentary; it was split into six chunks, and for "who got Candler out?" only the one relevant chunk was used to answer "dismissed by Rana".</p>
+<pre class="mermaid">flowchart LR
+  S[&quot;Sources&quot;] --&gt; P[&quot;Parse to text&quot;] --&gt; C[&quot;Chunk&quot;] --&gt; E[&quot;Embed&quot;] --&gt; V[&quot;Vector DB&quot;]
+  Q[&quot;Question&quot;] --&gt; R[&quot;Retrieve top-k&quot;]
+  V --&gt; R --&gt; A[&quot;Prompt + sources&quot;] --&gt; G[&quot;Answer with citations&quot;]
+</pre>
+<p>On the RAG playground, retrieving the top two of 10,000 documents used about 753 tokens. Sending everything every time would blow the cost up. Without a "cite your sources in brackets" line in the retrieval prompt, the answer carries no citations.</p>
+<p><strong>Remember:</strong> retrieve, augment, generate, and always ask for citations.</p>
+<h3>Chunking choices and limits</h3>
+<p>Large chunks are quicker but less precise; small chunks are precise but slower and need more storage. Overlap, the text shared between neighbouring chunks, keeps meaning from being cut mid-thought; Arun's rule of thumb is about 10% (500-character chunks, 50 overlapping).</p>
+<p>Three strategies: fixed character (every N characters), recursive character (split at natural breaks like full stops) and parent-child (a hierarchy, such as match, team, bowler, overs, so a question about one bowler pulls only her overs).</p>
+<p>Limits: retrieval adds delay; bad data gives bad answers; duplicates pile up unless removed; images and video aren't parsed; and RAG can't spot personal data, so whoever uploads must remove it. RAG reduces hallucination rather than causing it.</p>
+<pre class="mermaid">flowchart TD
+  M[&quot;Match&quot;] --&gt; I[&quot;India&quot;]
+  I --&gt; B1[&quot;Sneh Rana&quot;]
+  I --&gt; B2[&quot;Kranti&quot;]
+  B1 --&gt; O1[&quot;Over 1&quot;]
+  B1 --&gt; O2[&quot;Over 3&quot;]
+  B2 --&gt; O3[&quot;Over 2&quot;]
+</pre>
+<p><strong>Remember:</strong> small chunks with about 10% overlap, and clean the data before it goes in.</p>
+<h2>Worked example</h2>
+<p>Yeshvi built a no-code RAG assistant live on Pinecone. She created an account, saved the API key, created an assistant, uploaded a document as text only (multimodal parsing would create extra chunks and cost), and asked questions about it. One file became five chunks; answers pointed to the exact page and line. Pinecone handles chunking, embedding and storage and charges for all of it. Dify, a low-code tool, lets you control chunking and storage; n8n makes you build each step yourself. Those two builds moved to the Sunday workshop.</p>
+<p>Applied to car loans: a credit team could index its lending policy, product notes and RBI circulars. A credit officer asks for the maximum loan-to-value for a self-employed buyer of a new car and gets the answer with the policy clause cited. Parent-child chunking (policy, product, segment, rule) fits, the index must refresh when policy changes, and applicant files with personal data stay out.</p>
+<h2>Frameworks to reuse</h2>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sources</td>
+<td>Files, web, APIs, live feeds</td>
+</tr>
+<tr>
+<td>Chunking</td>
+<td>Fixed, recursive, parent-child; about 10% overlap</td>
+</tr>
+<tr>
+<td>Store</td>
+<td>Pinecone, Supabase or another vector database</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Top-k and a retrieval prompt asking for citations</td>
+</tr>
+<tr>
+<td>Hygiene</td>
+<td>Remove duplicates and personal data; refresh on change</td>
+</tr>
+</tbody>
+</table>
+<h2>Self-test</h2>
+<ol>
+<li>Why is each row on Netflix's home page handled separately?</li>
+<li>What are exploit, explore and explain in Arun's Spotify framework?</li>
+<li>Why is fine-tuning a poor way to add facts that change?</li>
+<li>List the RAG preparation steps.</li>
+<li>What does chunk overlap protect against?</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>Each row is its own model with its own team, inputs and outputs.</li>
+<li>Earn from the mass of users; find the few with real taste; ask them what comes next.</li>
+<li>The instructions keep growing, go out of date and raise token cost.</li>
+<li>Collect, parse to text, chunk, embed, store in a vector database.</li>
+<li>Meaning being cut off at chunk boundaries.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Make a table of fixed, recursive and parent-child chunking with pros, cons and best use cases, and turn it into this week's LinkedIn post.</li>
+<li>Write how you would close Netflix's gap between 96 items seen and 88 watched, with a revenue estimate.</li>
+<li>Build a Pinecone assistant on your own text documents.</li>
+<li>Get n8n and a vector database account ready, and join the Sunday 12–3 PM workshop.</li>
+<li>Fill in the feedback poll.</li>
+</ul>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-39-experimentation-design-and-ab-testing/"><small>← Previous</small><b>Experimentation Design and AB Testing</b></a><span></span></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=4"></script>
+<script>runMermaid();</script>
+</body>
+</html>

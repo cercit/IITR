@@ -991,6 +991,25 @@
    "assignmentCounts": {},
    "made": [],
    "page": "class-39-experimentation-design-and-ab-testing"
+  },
+  {
+   "key": "40",
+   "num": 40,
+   "folder": "Class 40 - Spotify and Netflix AI Engines",
+   "slug": "Class 40 - Spotify and Netflix AI Engines",
+   "date": "2026-12-11",
+   "topic": "Spotify and Netflix AI Engines",
+   "detail": "Netflix and Spotify recommendation case studies; RAG: why, pipeline, playground, chunking strategies, limits; Pinecone no-code build",
+   "portal": "40",
+   "module": 6,
+   "workshop": false,
+   "notes": true,
+   "words": 1321,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": [],
+   "page": "class-40-spotify-and-netflix-ai-engines"
   }
  ]
 }
