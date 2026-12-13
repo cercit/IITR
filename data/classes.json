@@ -955,6 +955,25 @@
    "page": "class-37-ai-metrics-and-ai-assisted-analytics"
   },
   {
+   "key": "W 2026-11-29",
+   "num": null,
+   "folder": "Workshop 2026-11-29 - AI Evaluations and Golden Sets",
+   "slug": "Workshop 2026-11-29 - AI Evaluations and Golden Sets",
+   "date": "2026-11-29",
+   "topic": "AI Evaluations and Golden Sets",
+   "detail": "Guardrails, golden sets, rule-based and LLM-judge evals, A/B of prompts and models in n8n",
+   "portal": "-",
+   "module": 5,
+   "workshop": true,
+   "notes": true,
+   "words": 1335,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": [],
+   "page": "workshop-2026-11-29-ai-evaluations-and-golden-sets"
+  },
+  {
    "key": "38",
    "num": 38,
    "folder": "Class 38 - Mixpanel 301 KPI Dashboards",
