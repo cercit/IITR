@@ -1029,6 +1029,25 @@
    "assignmentCounts": {},
    "made": [],
    "page": "class-40-spotify-and-netflix-ai-engines"
+  },
+  {
+   "key": "W 2026-12-13",
+   "num": null,
+   "folder": "Workshop 2026-12-13 - Agentic AI RAG Dify and MCP",
+   "slug": "Workshop 2026-12-13 - Agentic AI RAG Dify and MCP",
+   "date": "2026-12-13",
+   "topic": "Agentic AI RAG Dify and MCP",
+   "detail": "RAG agents on n8n and Dify, MCP (notes pending)",
+   "portal": "-",
+   "module": 6,
+   "workshop": true,
+   "notes": false,
+   "words": 0,
+   "pdf": false,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": [],
+   "page": null
   }
  ]
 }
