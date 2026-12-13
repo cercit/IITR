@@ -1037,17 +1037,17 @@
    "slug": "Workshop 2026-12-13 - Agentic AI RAG Dify and MCP",
    "date": "2026-12-13",
    "topic": "Agentic AI RAG Dify and MCP",
-   "detail": "RAG agents on n8n and Dify, MCP (notes pending)",
+   "detail": "RAG ingest and retrieval agents in n8n with Supabase, HR policy chatflow in Dify (MCP not covered)",
    "portal": "-",
    "module": 6,
    "workshop": true,
-   "notes": false,
-   "words": 0,
-   "pdf": false,
+   "notes": true,
+   "words": 1296,
+   "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
    "made": [],
-   "page": null
+   "page": "workshop-2026-12-13-agentic-ai-rag-dify-and-mcp"
   }
  ]
 }
