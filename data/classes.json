@@ -953,6 +953,25 @@
    "assignmentCounts": {},
    "made": [],
    "page": "class-37-ai-metrics-and-ai-assisted-analytics"
+  },
+  {
+   "key": "39",
+   "num": 39,
+   "folder": "Class 39 - Experimentation Design and AB Testing",
+   "slug": "Class 39 - Experimentation Design and AB Testing",
+   "date": "2026-12-07",
+   "topic": "Experimentation Design and AB Testing",
+   "detail": "A/B variant design with Google Stitch, test metrics, segments and duration, pivot-table analysis, Julius AI",
+   "portal": "39",
+   "module": 6,
+   "workshop": false,
+   "notes": true,
+   "words": 1439,
+   "pdf": true,
+   "assignment": "none",
+   "assignmentCounts": {},
+   "made": [],
+   "page": "class-39-experimentation-design-and-ab-testing"
   }
  ]
 }

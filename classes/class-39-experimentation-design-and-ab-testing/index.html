@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/style.css?v=4">
+<title>Class 39: Experimentation Design and AB Testing | Masai PM Course Notes</title>
+<meta name="description" content="Class 39 notes, Experimentation Design and AB Testing (7 Dec 2026): An A/B test shows the current version (control) and a changed version (variant) to...">
+<link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/">
+<meta property="og:title" content="Class 39: Experimentation Design and AB Testing | Masai PM Course Notes">
+<meta property="og:description" content="Class 39 notes, Experimentation Design and AB Testing (7 Dec 2026): An A/B test shows the current version (control) and a changed version (variant) to...">
+<meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
+<meta property="og:site_name" content="Masai Classes">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="author" content="Sameer Shreenivas Mittimani">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 39: Experimentation Design and AB Testing", "item": "https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/#article", "headline": "Class 39: Experimentation Design and AB Testing", "description": "Class 39 notes, Experimentation Design and AB Testing (7 Dec 2026): An A/B test shows the current version (control) and a changed version (variant) to...", "url": "https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-12-07", "dateModified": "2026-12-13", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+    <div class="case-meta"><span>Class 39</span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Module 6</span></div>
+    <h1>Experimentation Design and AB Testing</h1><p class="section-intro">A/B variant design with Google Stitch, test metrics, segments and duration, pivot-table analysis, Julius AI</p>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2039%20-%20Experimentation%20Design%20and%20AB%20Testing/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
+  </header>
+  
+  <article class="note" id="note">
+<p>7 December 2026 · Arun Nandewal · Academic Session 39</p>
+<h2>The class in one minute</h2>
+<ul>
+<li>An A/B test shows the current version (control) and a changed version (variant) to similar user groups at the same time, then compares metrics chosen in advance.</li>
+<li>Each test needs a few defined metrics: clicks on the variant, time spent, repeat use, and guardrails like conversion and order value that must not drop.</li>
+<li>Most tests fail; Arun said only 7 or 8 of his roughly 150 tests in a year worked, and that is normal.</li>
+<li>A result counts only if it holds across user segments and over enough time to rule out seasonal effects; Amazon waits at least 90 days.</li>
+<li>In the class dataset the variant converted more users, but uneven groups and a lower order value meant it could not simply be declared the winner.</li>
+</ul>
+<h2>Core ideas</h2>
+<h3>What an A/B test is and why consumer apps never stop</h3>
+<p>The current experience is the control, usually called A. Any changed version is a variant or treatment: B, C, D and so on. You show each version to comparable groups for the same period and see which performs better on the metrics you picked beforehand.</p>
+<p>Arun opened with two cases. MakeMyTrip tested a benefit-led red button ("find best flight deals") against "search flights" and saw over 12% more flight conversions. Amazon made add-to-cart orange and Buy Now yellow, highlighted free delivery and seven-day replacement, and saw more add-to-cart after four weeks.</p>
+<p>Consumer companies test constantly. Arun said Amazon runs about 18 million tests at any moment, because nobody can predict what users will respond to. Small, visible examples: Microsoft Teams collapsed a menu into one "New meeting" button; WhatsApp now jumps straight to the payment screen when someone shares a UPI ID; Google Pay moved the scan button to the front. Business software tests far less, because people depend on a stable work tool, and some products let users switch back to the old design.</p>
+<p><strong>Remember:</strong> A is what users have today; every test compares it against one deliberate change.</p>
+<h3>Designing variants</h3>
+<p>The class practised with Google Stitch, an AI design tool. Arun took a cricket live-scores page and wrote three hypotheses: highlight the match most relevant to the user in light blue; tag matches at an exciting point; star a card when a player nears a milestone. He then used a fixed prompt: create A/B variants of this screenshot, change only the part in each hypothesis, one screen per hypothesis, and give a ready-to-use Stitch prompt.</p>
+<p>Students tried their own products. Sameer's ElevenLabs voice-library idea, with category chips above the carousel, a "play sample" label and a "most popular" badge, got Arun's praise as simple and effective. He was blunt with students who only reworded his example: the exercise was about thinking like different PMs. In interviews you may get ten minutes with a product and then be asked what you would test.</p>
+<pre class="mermaid">flowchart LR
+  P[&quot;Problem metric&quot;] --&gt; H[&quot;Hypothesis&quot;]
+  H --&gt; V[&quot;Control vs variant&lt;br/&gt;one change only&quot;]
+  V --&gt; M[&quot;Primary and&lt;br/&gt;guardrail metrics&quot;]
+  M --&gt; S[&quot;Check segments&lt;br/&gt;and duration&quot;]
+  S --&gt; D[&quot;Ship or reject&quot;]
+</pre>
+<p><strong>Remember:</strong> change one thing per variant, or you won't know what caused the result.</p>
+<h3>Metrics to define before launch</h3>
+<p>Arun's standard set for any variant: click-through rate (users choosing the variant as a share of all users), engagement time of those users, and their repeat rate after first use. On Google's AI overview test the same logic applies: clicks on the overview, reading time, whether people rewrite their search afterwards (a sign the summary missed), and satisfaction scores after a few uses.</p>
+<p>Guardrail metrics protect the business. His example: a customer who usually orders ₹2,000 starts opening the app ten times a day after a colour change but now orders only ₹1,000. Engagement rose; the variant still failed.</p>
+<p><strong>Remember:</strong> a test without pre-agreed metrics is just a new design you can't evaluate.</p>
+<h3>Friction, scarcity and ethics</h3>
+<p>Not every test is about colour. Removing friction often wins: Amazon's quick buy skips address, payment and confirmation screens, and once you use it, Amazon keeps offering it because you've shown high intent. Biometric UPI approval instead of a PIN is another friction test.</p>
+<p>Scarcity tests use countdowns and "only one left" messages. Arun said he built this at Myntra so that a buyer who took the last unit immediately saw zero stock, as did people ordering nearby. A growth tactic must never make the business look dishonest. To check whether scarcity drives real demand rather than one-off impulse buys, watch repeat rate afterwards.</p>
+<p><strong>Remember:</strong> faster conversion is good only if users keep coming back.</p>
+<h3>Running a test you can trust</h3>
+<p>Arun's failure rate is 85–88%, yet he runs two or three tests a day. Before trusting a winner, check the result across segments:</p>
+<table>
+<thead>
+<tr>
+<th>Cut</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who</td>
+<td>Gender, age bracket</td>
+</tr>
+<tr>
+<td>Tenure</td>
+<td>New vs long-time; 30-day vs 90-day active</td>
+</tr>
+<tr>
+<td>Behaviour</td>
+<td>Browsers vs buyers</td>
+</tr>
+<tr>
+<td>Device</td>
+<td>Android vs iOS, browser</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>Direct, referral, email</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>Lifetime value, user rating tier</td>
+</tr>
+</tbody>
+</table>
+<p>Run long enough, at least 90 days and ideally on 70–80% of users, so seasonal swings don't fool you; a red theme that sells more at Christmas proves nothing. A variant that wins with new users but not existing ones can still be used for acquisition.</p>
+<pre class="mermaid">quadrantChart
+  title Reading a test result
+  x-axis &quot;Primary metric down&quot; --&gt; &quot;Primary metric up&quot;
+  y-axis &quot;Guardrails worse&quot; --&gt; &quot;Guardrails hold&quot;
+  quadrant-1 &quot;Ship after segment checks&quot;
+  quadrant-2 &quot;Reject&quot;
+  quadrant-3 &quot;Reject&quot;
+  quadrant-4 &quot;Investigate trade-off&quot;
+</pre>
+<p><strong>Remember:</strong> one good number from one slice of users is not a result.</p>
+<h2>Worked example</h2>
+<p>The class analysed a "Quick Mart" dataset: 500 users saw the control checkout, 500 saw the treatment. Columns covered session ID, version, city, age, device, whether they reached checkout, time taken, whether they converted, order value and the step where they dropped off.</p>
+<p>First, check balance. Pivoting device against version showed Android and iOS users weren't split evenly, and age groups weren't either. Comparing by device would be "apples to oranges", and you should say so in an interview.</p>
+<p>Second, overall conversion: treatment 345 of 500 (69%), control 308 (about 62%). Most candidates stop here.</p>
+<p>Third, average order value, counting only users who actually bought. Arun said almost every candidate forgets this filter. He concluded the control group had the higher average order value.</p>
+<p>Fourth, the funnel. Drop-offs fell in the treatment at every step: address page 29 to 18, payment 41 to 24, review 34 to 16. The new checkout keeps more people moving but they spend less, so it isn't a clear win.</p>
+<p>He then had students upload the same data to Julius AI, an AI data-analysis tool, and write their own prompts, advising them to describe what the dataset is before asking for insights.</p>
+<p>Applied to car loans: test a two-upload loan application against today's five-upload form. Completed applications is the primary metric; approval rate and later repayment are guardrails. Check salaried vs self-employed and dealer vs direct applicants separately, and run through both festive and normal months.</p>
+<h2>Frameworks to reuse</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Your test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem metric</td>
+<td></td>
+</tr>
+<tr>
+<td>Hypothesis</td>
+<td></td>
+</tr>
+<tr>
+<td>Control (A)</td>
+<td></td>
+</tr>
+<tr>
+<td>Variant (B)</td>
+<td></td>
+</tr>
+<tr>
+<td>One change</td>
+<td></td>
+</tr>
+<tr>
+<td>Primary metric</td>
+<td></td>
+</tr>
+<tr>
+<td>Guardrails</td>
+<td></td>
+</tr>
+<tr>
+<td>Segments</td>
+<td></td>
+</tr>
+<tr>
+<td>Duration, share of users</td>
+<td></td>
+</tr>
+<tr>
+<td>Decision rule</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Analysis order: split balance → conversion → order value among buyers → funnel by step → segments.</p>
+<h2>Self-test</h2>
+<ol>
+<li>What is the difference between a control and a variant?</li>
+<li>Name Arun's three standard metrics for a variant.</li>
+<li>Why couldn't device type be used to compare the two groups in the dataset?</li>
+<li>What filter must be applied before averaging order value?</li>
+<li>Why run a test for at least 90 days?</li>
+</ol>
+<h3>Answers</h3>
+<ol>
+<li>The control is today's experience; a variant is a changed version tested against it.</li>
+<li>Click-through on the variant, engagement time, repeat rate after first use.</li>
+<li>Android and iOS users weren't split evenly between the groups.</li>
+<li>Include only users who converted.</li>
+<li>To rule out seasonal effects and see whether behaviour lasts.</li>
+</ol>
+<h2>Homework from this class</h2>
+<p>Sameer's to do. These are not done for you.</p>
+<ul>
+<li>Make your own variant doc: product screenshot, hypotheses, the Stitch prompt and generated screens; share the link.</li>
+<li>Rebuild the conversion, order-value and funnel pivots on the Quick Mart data yourself.</li>
+<li>Write your own Julius AI prompt for the dataset and compare its insights with the manual ones.</li>
+<li>Set up n8n locally (or a second account) before the Friday RAG class.</li>
+<li>Fill in the feedback form. The mock interview on 18 December is for the volunteers.</li>
+</ul>
+  </article>
+  <nav class="pager" aria-label="Other classes"><a href="../class-37-ai-metrics-and-ai-assisted-analytics/"><small>← Previous</small><b>AI Metrics and AI-Assisted Analytics</b></a><span></span></nav>
+</div>
+</main>
+<script src="../../assets/app.js?v=4"></script>
+<script>runMermaid();</script>
+</body>
+</html>
