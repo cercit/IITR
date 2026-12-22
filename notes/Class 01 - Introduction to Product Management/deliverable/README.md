@@ -30,7 +30,7 @@ Session by Arun Nandewal | Masai x IIT Roorkee PM Certification
 ## Materials
 
 - [PM Ecosystem infographic](PM-Ecosystem.png)
-- [Session 01 revision notes (PDF)](Session-01-Notes.pdf)
+- [Class 01 notes (PDF)](../note.pdf)
 
 ## Assignments
 

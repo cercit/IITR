@@ -86,9 +86,12 @@ for r in rows:
     made = []
     dsrc = os.path.join(src, "deliverable")
     if has and os.path.isdir(dsrc):
-        shutil.copytree(dsrc, os.path.join(notes_dir, slug, "deliverable"), dirs_exist_ok=True)
+        # a file with DRAFT in its name is still waiting for review: never copied, never listed
+        draft = lambda n: "DRAFT" in n.upper()
+        shutil.copytree(dsrc, os.path.join(notes_dir, slug, "deliverable"), dirs_exist_ok=True,
+                        ignore=lambda _dir, names: [n for n in names if draft(n)])
         for root, _, files in os.walk(dsrc):
-            for fn in sorted(files):
+            for fn in sorted(f for f in files if not draft(f)):
                 made.append(os.path.relpath(os.path.join(root, fn), dsrc).replace(os.sep, "/"))
         made.sort(key=lambda p: (p.count("/"), p.lower() != "readme.md", p.lower()))
     st = assign.get(key, [])

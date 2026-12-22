@@ -17,4 +17,4 @@ Session by Arun Nandewal | Masai x IIT Roorkee PM Certification
 ## Materials
 
 - [Day in the Life — Cars24 infographic](Day-in-Life-Cars24.png)
-- [Session 02 revision notes (PDF)](Session-02-Notes.pdf)
+- [Class 02 notes (PDF)](../note.pdf)

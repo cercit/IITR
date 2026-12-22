@@ -4,7 +4,7 @@ import os
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = open(os.path.join(SITE, "tools", "head.html"), encoding="utf-8").read()
-V = "4"
+V = "5"
 MARKED = '<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>'
 MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>'
 

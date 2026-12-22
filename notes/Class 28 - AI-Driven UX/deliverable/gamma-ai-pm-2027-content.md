@@ -1,108 +1,97 @@
-# Gamma deck content: "AI PM in 2027" (Class 28, task 28.3)
-
-**How to use this:** in Gamma, choose *Create → Paste in text*, paste everything between the two lines marked START and END, pick *Presentation*, and keep "Card-by-card" so each `---` becomes one slide. Audience setting: *interviewers / hiring managers*. Tone: *professional, plain*. Every number on the slides has its source on the last slide; don't let Gamma add new statistics, and delete any it invents.
-
----- START ----
-
 # AI PM in 2027
-## What the role will ask for, and how I'm preparing
-Sameer Shreenivas Mittimani · Vehicle finance → product management
+What the role will ask for, and how I'm preparing
+
+Sameer Shreenivas Mittimani · 12 years in vehicle finance, moving into product management · December 2026
 
 ---
 
 # The job is changing in three ways
 
-- **AI is inside the product, not beside it.** PMs decide where a model belongs, and where a rule or a human must stay.
-- **Model choice is a product decision.** Quality, speed and cost trade off feature by feature.
-- **Trust is a feature.** Users and regulators want the reason behind every AI answer.
+- **AI is inside the product.** The PM decides where a model belongs, and where a rule or a person must stay.
+- **Model choice is a product decision.** Quality, speed and cost trade off differently for each feature.
+- **Trust is a feature.** Users and regulators want the reason behind an AI answer.
 
 ---
 
-# Models are getting cheap fast
+# Small models got cheap, and quality decides
 
-- OpenAI cut GPT-5.6 Luna's API price by 80% on 30 July 2026, to $0.20 per million input tokens.
-- Anthropic's Claude Haiku 5.5 (October 2026) costs $0.10 per million input tokens for normal-length prompts.
-- **So what:** in most features, cost stops being the deciding factor. Quality on your own test cases and data handling decide.
+Input price in US$ per million tokens:
 
-Example from my own work: an AI summary for each car-loan file costs well under ₹1 per file at 250 files a day.
+- GPT-5.6 Luna, before: $1.00
+- GPT-5.6 Luna, from 30 July 2026: $0.20
+- Claude Haiku 5.5, October 2026: $0.10
+
+In my own project, an AI summary for a car-loan file works out to between ₹0.05 and ₹0.34 a file at 250 files a day. Quality on my own test cases and data handling decide the model.
 
 ---
 
 # What fintech AI PM job posts ask for
 
-From 9 postings I reviewed in November 2026 (Razorpay, Vivriti Capital, L&T Finance, FatakPay, Moneyview and others):
+From 9 postings I read on 16 November 2026. A small sample.
 
-- Lending domain: bureau data, loan origination, underwriting
-- RBI rules: digital lending guidelines, DPDP Act, data localisation
-- AI and ML concepts without coding: where the model sits in the system
-- GenAI use cases in risk, fraud, collections and service
-- Experience bar: usually 4 to 8 years
+- **Lending knowledge:** bureau data, loan origination, underwriting
+- **RBI and data rules:** digital lending guidelines, DPDP Act, data localisation
+- **AI concepts, no coding needed:** where the model sits and what it can get wrong
+- **GenAI use cases:** risk, fraud, collections, customer service
+
+Experience asked for: usually 4 to 8 years.
 
 ---
 
-# The 2027 AI PM skill stack
+# The skills I think matter most in 2027
 
-1. **Problem first:** is this a rule, a model or a human job?
-2. **Evals:** a golden set of real cases before launch, not a demo
+1. **Problem first:** is this a job for a rule, a model or a person?
+2. **Evals:** a golden set of real cases before launch
 3. **Model selection:** quality, time to first token, cost per task
-4. **Safety:** red-team tests for injection, false premise and data leakage
-5. **AI UX:** show the reason, show the source, give an easy way to correct it
-6. **Metrics:** a north star plus guardrails, such as override rate and harm signals
+4. **Safety:** tests for injection, false premises and leaks
+5. **AI UX:** show the source and make correction easy
+6. **Metrics:** a north star with guardrails, such as override rate
 
 ---
 
 # How I apply it: cercit
 
-An AI credit appraisal tool for new car loans, built as a portfolio product.
-
-- **AI assists, policy decides, the officer owns the decision.**
-- A deterministic policy engine plus an explainable risk model
-- North star: correct same-day decisions per week
-- Guardrails: early delinquency on approved files, officer override rate
-- 5 red-team tests written for the AI summary before it ships
+- **What it is:** AI credit appraisal for salaried new-car loans. A working prototype on synthetic data, built as the PM with Claude Code.
+- **Who decides:** AI assists. Policy rules decide. The credit officer signs off.
+- **A call I made:** I shipped the risk model with the lower AUC (0.741 against 0.754) because it was better calibrated (Brier 0.0146 against 0.0155).
+- **How I'd measure it:** correct same-day decisions a week, with early delinquency and officer override rate as guardrails.
 
 ---
 
-# What interviews will test in 2027
+# Questions I expect in interviews
 
-- "Should this feature use AI at all?" Defend a no as well as a yes.
-- "How would you know it works?" Golden set, metrics, guardrails.
-- "Which model, and why?" Quality, latency and cost, with the numbers.
-- "What could go wrong?" Bias, injection, privacy, regulation.
-- "Show me something you built." A live link beats a slide.
+| Question | What a good answer shows |
+|---|---|
+| Should this feature use AI at all? | You can defend a no as well as a yes |
+| How would you know it works? | Golden set, one main metric, guardrails |
+| Which model, and why? | Quality, latency and cost, with numbers |
+| What could go wrong? | Bias, injection, privacy, regulation |
+| What have you built? | A live link and one decision you'd now change |
 
 ---
 
-# My gaps, honestly
+# Where I stand today
 
 | Have | Learning | Gap |
 |---|---|---|
-| Lending domain, RBI rules | Evals and red-teaming | A PM title and years |
-| AI-first ways of working | GenAI in risk and collections | Live A/B tests with real users |
-| Built AI products end to end | Co-lending structures | Voice and agent products |
+| Lending from both sides: processing and recovery | Evals and red-team testing | A PM job title |
+| Building with AI coding agents | GenAI in risk and collections | A/B tests with live users |
+| Prototypes built from PRD to working site | Co-lending structures | Voice and agent products |
 
 ---
 
 # My plan: crawl, walk, run
 
-- **Next 4 weeks:** an eval harness for cercit; one funnel with real event data
-- **1–3 months:** red-team the live AI summary; one A/B test with real users; a small voice or agent demo for a lending task
-- **3–6 months:** one internal change delivered with engineers; 2 AI PRDs with eval plans; targeted applications with referrals
+- **January 2027:** finish the Instamart AI assistant capstone with a 60-query golden set. Build an eval harness for cercit.
+- **February to March:** red-team the live AI summary. Run one test with real users. Build a small voice or agent demo for a lending task.
+- **April to June:** deliver one internal change with engineers. Write two AI PRDs with eval plans. Apply with referrals.
 
 ---
 
 # Sources
 
-- GPT-5.6 Luna price cut, 30 July 2026: eWeek, "OpenAI Responds to AI Cost Pressure With Deep GPT-5.6 Price Cuts"
-- Claude Haiku 5.5 pricing: Anthropic pricing page (platform.claude.com), via Apidog's pricing summary
-- Job post themes and the 4–8 year bar: 9 postings on Accel jobs, Weekday, Hirist, Greenhouse and Peerlist, reviewed 16 November 2026
-- cercit cost per file: my own calculation (Class 25 practice), using the prices above
-- cercit design and metrics: my portfolio project, cercit.github.io
-
----- END ----
-
-## Before you present it
-
-- Open the deck and remove any number or logo Gamma added that isn't on these slides.
-- Put a cercit screenshot on the "How I apply it" slide.
-- Read the gaps slide out loud once. If a line doesn't feel true for you, change it. Interviewers will ask about it.
+- GPT-5.6 Luna price: OpenAI, "Advancing the price-performance frontier with GPT-5.6", 30 July 2026. Earlier price: InfoWorld.
+- Claude Haiku 5.5 price: Anthropic model page, platform.claude.com, checked 23 December 2026. For prompts up to 100,000 tokens.
+- Job post themes: 9 postings on Accel jobs, Weekday, Hirist, Greenhouse and Peerlist, read 16 November 2026.
+- Cost per file: my Class 25 worksheet, at ₹88 to the dollar.
+- cercit results: my portfolio project, about 17,000 synthetic records.

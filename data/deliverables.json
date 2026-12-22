@@ -12,22 +12,22 @@
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "28.2",
-    "text": "Napkin AI career-journey image, exported as PNG",
-    "effort": "S"
+    "text": "Napkin AI career-journey image, exported as PNG (S) · 23 Dec: done",
+    "effort": ""
    },
    {
-    "done": false,
+    "done": true,
     "id": "28.3",
-    "text": "Gamma deck \"AI PM in 2027\" for interviews, ≤10 slides, every number sourced",
-    "effort": "M"
+    "text": "Gamma deck \"AI PM in 2027\" for interviews, ≤10 slides, every number sourced (M) · 23 Dec: done",
+    "effort": ""
    },
    {
-    "done": false,
+    "done": true,
     "id": "28.4",
-    "text": "8-principle UX review of Gamma, ChatGPT or NotebookLM (problem, fix, metric), then a LinkedIn post",
-    "effort": "M"
+    "text": "8-principle UX review of Gamma, ChatGPT or NotebookLM (problem, fix, metric), then a LinkedIn post (M) · 23 Dec: post text ready, not posted",
+    "effort": ""
    },
    {
     "group": "Class 26 · Metrics and Prioritisation"
@@ -87,10 +87,10 @@
     "effort": "M"
    },
    {
-    "done": false,
+    "done": true,
     "id": "24.2",
-    "text": "LinkedIn post: \"my top 5 prompting lessons\"",
-    "effort": "S"
+    "text": "LinkedIn post: \"my top 5 prompting lessons\" (S) · 23 Dec: post text ready, not posted",
+    "effort": ""
    },
    {
     "group": "Class 23 · AI Foundations for PMs"
@@ -131,9 +131,9 @@
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "20.1",
-    "text": "Finalise HireMate: remove \"DRAFT\" and check the 6–8 metrics (S) · 16 Nov: metrics check passes (8); DRAFT stays until your survey responses and 5 interviews are in",
+    "text": "Finalise HireMate: remove \"DRAFT\" and check the 6–8 metrics (S) · 16 Nov: metrics check passes (8); DRAFT stays until your survey responses and 5 interviews are in · 23 Dec: final PDF is in `Mini Project - HireMate/final/`; the DRAFT file is only the older version",
     "effort": ""
    },
    {
@@ -167,10 +167,10 @@
     "effort": "S"
    },
    {
-    "done": false,
+    "done": true,
     "id": "16.1",
-    "text": "Events dataset: pivot, funnel, half-page diagnosis. Get the dataset from the LMS first",
-    "effort": "M"
+    "text": "Events dataset: pivot, funnel, half-page diagnosis. Get the dataset from the LMS first (M) · 23 Dec: done on Quick Mart data",
+    "effort": ""
    },
    {
     "done": true,
@@ -213,10 +213,10 @@
   "title": "Last: Module 1 leftovers",
   "items": [
    {
-    "done": false,
+    "done": true,
     "id": "08.1",
-    "text": "Design-thinking pass on one real process, for example car-loan document collection",
-    "effort": "M"
+    "text": "Design-thinking pass on one real process, for example car-loan document collection (M) · 23 Dec: done",
+    "effort": ""
    },
    {
     "done": true,
@@ -230,9 +230,9 @@
   "title": "Workshop",
   "items": [
    {
-    "done": false,
+    "done": true,
     "id": "W17.1",
-    "text": "Exercise 7, ZestCart capstone, parts 7A–7E: golden set, latency, cost, model choice (M) · 16 Nov: set up in `Workshop 2026-10-17 - LLM Selection/deliverable/zestcart-exercise.md`; you run Part A in a playground and fill the scores",
+    "text": "Exercise 7, ZestCart capstone, parts 7A–7E: golden set, latency, cost, model choice (M) · 16 Nov: set up in `Workshop 2026-10-17 - LLM Selection/deliverable/zestcart-exercise.md`; you run Part A in a playground and fill the scores · 23 Dec: prompt test run on two Gemini models",
     "effort": ""
    }
   ]

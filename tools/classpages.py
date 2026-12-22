@@ -74,10 +74,15 @@ def describe(c, md):
     return d
 
 
+# names and short forms that a file name can't spell properly
+NAMES = {w.lower().replace("/", ""): w for w in ("LinkedIn", "NotebookLM", "PhonePe", "ZestCart", "Spotify", "Groww", "India", "Mart", "Napkin", "cercit",
+                                                 "AI", "PM", "UX", "JD", "PRD", "GTM", "CAC", "LTV", "A/B")}
+
+
 def nice(f):
     f = re.sub(r"\.[^.]+$", "", f)
-    f = re.sub(r"[-_]+", " ", f)
-    return f[:1].upper() + f[1:]
+    f = " ".join(NAMES.get(w.lower(), w) for w in re.split(r"[-_]+", f))
+    return f if f.split(" ")[0] in NAMES.values() else f[:1].upper() + f[1:]
 
 
 def made_html(c, site):

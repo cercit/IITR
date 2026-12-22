@@ -261,11 +261,13 @@
    "notes": true,
    "words": 2031,
    "pdf": true,
-   "assignment": "open",
+   "assignment": "done",
    "assignmentCounts": {
-    "Not started": 1
+    "Done": 1
    },
-   "made": [],
+   "made": [
+    "car-loan-document-collection.md"
+   ],
    "page": "class-08-design-thinking"
   },
   {
@@ -301,9 +303,9 @@
    "notes": true,
    "words": 2177,
    "pdf": true,
-   "assignment": "open",
+   "assignment": "partly",
    "assignmentCounts": {
-    "Not started": 1
+    "Partly": 1
    },
    "made": [
     "Usability-test-kit.md",
@@ -432,11 +434,13 @@
    "notes": true,
    "words": 2005,
    "pdf": true,
-   "assignment": "open",
+   "assignment": "done",
    "assignmentCounts": {
-    "Not started": 1
+    "Done": 1
    },
-   "made": [],
+   "made": [
+    "quick-mart-funnel-diagnosis.md"
+   ],
    "page": "class-16-mixpanel-funnels-and-retention"
   },
   {
@@ -523,9 +527,9 @@
    "notes": true,
    "words": 1834,
    "pdf": true,
-   "assignment": "partly",
+   "assignment": "done",
    "assignmentCounts": {
-    "Partly": 1
+    "Done": 1
    },
    "made": [],
    "page": "class-20-capstone-and-llm-fundamentals"
@@ -638,6 +642,7 @@
     "Done": 1
    },
    "made": [
+    "linkedin-post-5-prompting-lessons.md",
     "prompt-library-3-work-tasks.md"
    ],
    "page": "class-24-reimagining-products-with-ai"
@@ -752,12 +757,17 @@
    "notes": true,
    "words": 1878,
    "pdf": true,
-   "assignment": "open",
+   "assignment": "done",
    "assignmentCounts": {
-    "Not started": 4
+    "Done": 4
    },
    "made": [
-    "gamma-ai-pm-2027-content.md"
+    "AI-PM-in-2027-deck.pdf",
+    "career-journey-napkin.png",
+    "gamma-ai-pm-2027-content.md",
+    "linkedin-post-ux-review.md",
+    "notebooklm-8-principle-ux-review.md",
+    "notebooklm-resume-notes.md"
    ],
    "page": "class-28-ai-driven-ux"
   },
@@ -775,9 +785,9 @@
    "notes": true,
    "words": 2006,
    "pdf": true,
-   "assignment": "partly",
+   "assignment": "done",
    "assignmentCounts": {
-    "Partly": 1
+    "Done": 1
    },
    "made": [
     "zestcart-exercise.md"

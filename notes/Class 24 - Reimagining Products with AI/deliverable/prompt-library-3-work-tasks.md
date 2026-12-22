@@ -33,7 +33,7 @@ FORMAT
 Before writing, ask me one question if any region's reason is unclear.
 ```
 
-**Test it once (class asks for one test):** run it on dummy labels and note here whether it kept [__] everywhere and asked when a reason was unclear. *Not yet tested.*
+**Tested 23 Dec 2026** on made-up regions with Gemini 3.5 Flash-Lite. I left out the reason for one region, and it stopped and asked about that one before writing. Once answered, it wrote five lines with [__] in place of every figure. One miss: the format asked for a region or segment in bold at the start, and line 5 ("one thing to watch") only said that offices would reopen. I'd add an example of a good line 5.
 
 ---
 
@@ -53,7 +53,8 @@ can agree to, what we cannot, and the reason for each.
 TASK
 Draft a reply that:
 - thanks them and restates their point in one line, so they know we read it,
-- says clearly what we will do and by when,
+- says clearly what we will do and by when (use only the dates I give you;
+  if a date is needed and I gave none, write [date]),
 - says what we cannot do and the reason, without blaming anyone,
 - proposes one next step (a call, a data share, a review date).
 
@@ -66,7 +67,7 @@ FORMAT
 If what we can agree to is not clear from my notes, ask me before drafting.
 ```
 
-**Test it once:** run it on a dummy complaint email and note whether it promised anything you had not given it. *Not yet tested.*
+**Tested 23 Dec 2026** on a made-up complaint. 90 words, "Dear Sir", and it clearly said no to same-day approval with the reason. One miss: it offered a call "tomorrow", which I had not given it. Fix now added to the prompt above: "Use only the dates I give you. If a date is needed, write [date]."
 
 ---
 
@@ -97,7 +98,7 @@ FORMAT
 - Plain language. No summary paragraph at the top or bottom.
 ```
 
-**Test it once:** run it on a dummy transcript and note whether it left owners as "not stated" instead of guessing. *Not yet tested.*
+**Tested 23 Dec 2026** on made-up notes. It wrote "Due: not stated" where no date was given, left out a figure that wasn't part of any decision, and listed the unanswered question. Nothing was invented.
 
 ---
 

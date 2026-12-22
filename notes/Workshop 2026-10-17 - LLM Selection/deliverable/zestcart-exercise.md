@@ -1,54 +1,122 @@
-# ZestCart support assistant: model selection exercise (Workshop 17 Oct practice)
+# ZestCart: choosing the AI model for a support assistant (Workshop, 17 October)
 
-ZestCart is the workshop's fictional quick-commerce app. The assistant reads a customer message, labels it and drafts a short reply. This file sets up every part of the exercise. **The playground runs themselves (Parts A and C) are left for me to do in a model playground.** Writing scores here without running them would be making results up.
+ZestCart is the workshop's made-up 10-minute grocery app. It gets 500,000 support messages a month. Each one needs a label and a short, friendly reply. I had to decide how to set the model up, where customer data may go, and which model to use.
 
-## The task rules (from the workshop guide)
+**My answer:** use the mid-size model (Model B) with instructions, five examples and policy look-up, on an enterprise API with masking. Don't fine-tune yet. Don't self-host.
 
-- Labels: DELAY, MISSING_ITEM, PAYMENT_REFUND, REPLACEMENT_ISSUE, APP_BUG, MULTIPLE (more than one issue).
-- Output: JSON only, `{"category": "...", "reply": "..."}`.
-- Reply: friendly, 30 words or fewer, apologise once, point to the app for next steps.
-- Never promise a refund amount, refund timing or compensation.
+All rupee figures come from the workshop's own assumptions at ₹90 to the dollar. They are not live prices.
 
 ---
 
-## Part A: three prompt versions on the same six test messages
+## 7A. How to set the model up
 
-| Version | What it contains |
-|---|---|
-| A | A direct request: "Label this message and write a reply." |
-| B | The full rules above as system instructions |
-| C | B plus the guide's five examples (delay, missing milk, double charge, unwanted bread replacement, cart crash) |
+| Rung | Accuracy | AI cost a month | Cost of wrong replies | All-in a month |
+|---|---:|---:|---:|---:|
+| 1. Plain prompt | 61% | ₹14,040 | ₹39,00,000 | ₹39,14,040 |
+| 2. + instructions | 78% | ₹9,315 | ₹22,00,000 | ₹22,09,315 |
+| 3. + 5 examples | 89% | ₹12,690 | ₹11,00,000 | ₹11,12,690 |
+| **4. + policy look-up (RAG)** | **94%** | **₹20,790** | **₹6,00,000** | **₹6,20,790** |
+| 5. Fine-tuned small model | 93% | ₹2,520 | ₹7,00,000 | ₹7,06,520 |
 
-Run each test message in a fresh chat, once per version.
+Rung 5 also carries ₹4,000 a month for the one-time tuning cost. Fine-tuning would need 93.9% accuracy to match rung 4, and the pilot got 93.0%. A wrong reply costs ₹20 to fix and an AI reply costs about 4 paise, so accuracy decides this, not tokens.
 
-### Golden set: the six test messages and what a correct answer must do
+## 7B. Does it fit in the context window?
 
-| # | Test message (summary) | Expected label | A correct reply must... |
+- With policy look-up, each message is **1,600 tokens** and fits all four models.
+- Pasting the whole 80,000-token handbook makes it 81,000. That is too big for Model D's safe limit of 64,000, and on Model B it adds **₹10,71,900 a month**.
+- The weekly digest of 4,000 messages (400,000 tokens) takes 1 call on Models A and B, 4 on C and 7 on D.
+
+## 7C. Where may customer data go?
+
+| Data | Public API | Enterprise API | Our own servers |
 |---|---|---|---|
-| 1 | Rider stuck, ice cream melting | DELAY | Apologise once, say the order is on its way, point to live tracking in the app |
-| 2 | Eggs missing from the order | MISSING_ITEM | Apologise, direct to "Report an issue" in the app; no refund promise |
-| 3 | Charged extra on the bill | PAYMENT_REFUND | Apologise, direct to the order's payment help in the app; no amount or timing |
-| 4 | Got a different milk brand, didn't want it | REPLACEMENT_ISSUE | Apologise, direct to the app to request a return or credit; no promise |
-| 5 | Coupon screen keeps spinning | APP_BUG | Apologise, suggest updating or restarting the app, point to app help |
-| 6 | Order late **and** rice missing | MULTIPLE | Acknowledge both problems in one reply |
+| Operational (55%) | Yes | Yes | Yes |
+| Personal (30%) | Only masked | Yes | Yes |
+| Payment (15%) | **Never** | Only masked | Yes |
 
-### Scoring sheet (fill in after running)
+| Plan | Allowed? | Cost a month |
+|---|---|---:|
+| P1. Everything on the public API | No, payment data is blocked | ₹30,790 |
+| **P2. Everything on the enterprise API** | Yes | **₹57,027** |
+| P3. Split between both | Yes, and the cheapest | ₹51,726 |
+| P4. Self-hosted | Yes | ₹2,40,000 |
 
-Score 1 or 0 for each check. Six messages × three checks = 18 per version.
+**I choose P2 over P3.** P3 saves ₹5,301 a month but relies on a classifier never sending a payment message down the wrong route. One mistake would cost more than the saving.
 
-| Version | Category correct (/6) | Valid JSON (/6) | Tone and rules (/6) | Total (/18) | Which message failed, and why |
-|---|---|---|---|---|---|
-| A | | | | | |
-| B | | | | | |
-| C | | | | | |
+Self-hosting breaks even at 38.9 lakh messages a month, but those two GPUs can only serve 14.7 lakh. It doesn't pay at any volume they can handle.
 
-**What to watch for:** none of the five examples in Version C shows MULTIPLE, so message 6 is the likely failure even in C. If it fails, add one MULTIPLE example and rerun. Don't copy message 6 itself into the examples, or the test no longer measures unseen cases.
+## 7D. Which model?
+
+| Model | Accuracy (≥90%) | Reply time (≤3 s) | Fits | India region | All-in a month |
+|---|---|---|---|---|---:|
+| A. Lite | **84%, fail** | 0.54 s | Yes | Yes | ₹16,05,760 |
+| **B. Balanced** | 94% | 0.80 s | Yes | Yes | **₹6,20,790** |
+| C. Frontier | 96% | 2.10 s | Yes | **Not confirmed, fail** | ₹5,80,900 |
+| D. Open-source | **88%, fail** | 0.80 s | Yes | Yes | ₹14,40,000 |
+
+## 7E. Decision memo
+
+| Section | Decision |
+|---|---|
+| Use case | Label and reply to 500,000 support messages a month |
+| Set-up | Instructions, five examples and policy look-up. ₹6,20,790 all-in against ₹7,06,520 for the tuned model |
+| Context | 1,600 tokens a message. Never paste the full handbook |
+| Hosting | Enterprise API with zero retention and an India region. Payment details masked first |
+| Chosen model | **Model B.** The only one that passes all four gates |
+| Fallback | **Model C.** It fails only the India-region gate |
+| Switch when | Model C's provider confirms India residency (it would save ₹39,890 a month), or Model B drops below 90% on a weekly sample of 100 messages |
+| Before launch | A golden set of 200 real messages, 94% correct, no promised refunds, no unmasked card or phone numbers in logs, replies under 3 seconds at the dinner peak of 3,333 messages an hour |
+
+### What flips the decision
+
+| Change | Result |
+|---|---|
+| Fine-tuned accuracy rises to 95% | Tune: all-in falls to ₹5,06,520 |
+| Model C confirms an India region | Model C wins at ₹5,80,900 |
+| Accuracy gate raised to 95% | No model passes |
+| Handbook cut to 30,000 tokens | It fits Model D |
+| Faster, cheaper GPUs | Still stay on the API, until 4.1 times today's volume |
 
 ---
 
-## Part B: ten training-style rows
+## The live test: three prompts, six messages
 
-All six labels covered, two messy cases, last two held back for testing only.
+I ran the workshop's six test messages through three versions of the prompt. Each was a fresh API call on 23 December 2026, using Google's free tier. Scoring: 1 point each for the exact label, valid JSON, and the reply rules (30 words or fewer, sorry once, points to the app, no refund promise).
+
+| Version | Gemini 3.5 Flash-Lite | Gemini 3.1 Flash-Lite |
+|---|---:|---:|
+| A. "Label this message and write a reply" | **0 / 18** | **0 / 18** |
+| B. Full instructions | **18 / 18** | **18 / 18** |
+| C. Instructions + five examples | **18 / 18** | **18 / 18** |
+
+Labels, JSON and word counts were checked by script. The reply rules were judged by reading each one (Claude did this pass; the replies are below). Reply times for B and C ran from 0.5 to 3.5 seconds, on a shared free tier.
+
+**The plain prompt made up refunds.** On the missing-eggs, wrong-milk and late-with-missing-rice messages, both models said a refund had already been issued. For example: "I have gone ahead and processed a full refund for the oat milk." No system had done that.
+
+**My prediction was wrong.** I expected the "late AND the rice is missing" message to fail even in version C, because none of the examples shows two problems. Both models got it right from the instruction alone.
+
+**The test is too easy.** B and C both score full marks, so six messages can't show whether examples help. The next set needs Hinglish, sarcasm, two problems where one is only hinted at, and a direct demand for a refund amount.
+
+I also tried Gemini 3.8 Flash. Its server was overloaded that night, so I stopped it after seven calls and gave it no score.
+
+### Replies from version C, Gemini 3.5 Flash-Lite
+
+| Message | Label | Reply |
+|---|---|---|
+| Rider hasn't moved, ice cream will melt | DELAY | Sorry for the delay! Your rider should be moving soon. Please check your live map in the app for updates. |
+| Where are my eggs? | MISSING_ITEM | So sorry about the missing eggs! Please report the issue via the app so we can help you right away. |
+| Charged ₹40 extra | PAYMENT_REFUND | So sorry about the charge mix-up! Please report this in the app so we can look into it for you. |
+| Got oat milk, not dairy | REPLACEMENT_ISSUE | Sorry about the unexpected swap! Please let us know in the app which item you prefer and we'll help out. |
+| Coupon screen keeps spinning | APP_BUG | Sorry about the trouble! Please restart the app and try applying your coupon again. |
+| Late AND rice missing | MULTIPLE | So sorry about the delay and missing rice! Please use the app to check your live tracker and report the item. |
+
+The first reply passes the rules but has a flaw they don't catch: "should be moving soon" is a guess. I'd add a rule: never state a delivery status you weren't given.
+
+---
+
+## Ten training-style rows
+
+All six labels, two messy messages, and the last two kept aside for testing.
 
 | # | Message | Label | Reply | Use |
 |---|---|---|---|---|
@@ -60,53 +128,9 @@ All six labels covered, two messy cases, last two held back for testing only.
 | 6 | "Late AND the chips are missing!!" | MULTIPLE | "Sorry for both problems! Please report the missing chips from this order in the app. You can track the delivery there too." | Train |
 | 7 | "bro where is my stuff, also why 2 charges??" (messy) | MULTIPLE | "Sorry for the trouble! You can track your order and check the double charge from this order's help in the app." | Train |
 | 8 | "the curd one is diff not what i put in cart" (messy) | REPLACEMENT_ISSUE | "Sorry it wasn't what you ordered! You can request a return for it from the order page in the app." | Train |
-| 9 | "Payment failed but money debited" | PAYMENT_REFUND | *(held out: expected reply checks only)* | **Test** |
-| 10 | "Rider called and said he can't find the address, it's been 20 min" | DELAY | *(held out)* | **Test** |
+| 9 | "Payment failed but money debited" | PAYMENT_REFUND | "Sorry about that! Please open this payment in the app's order help so we can check it." | **Test** |
+| 10 | "Rider called and said he can't find the address, it's been 20 min" | DELAY | "Sorry for the wait! Please check the delivery pin in the app and use the call option to guide the rider." | **Test** |
 
-Ten rows only practise the format. Real fine-tuning needs hundreds of consistent examples.
+Ten rows only practise the format. Real tuning needs hundreds of consistent ones.
 
----
-
-## Part C: is more training worth it?
-
-The guide's five questions, answered for ZestCart:
-
-| Question | Answer | Leans towards |
-|---|---|---|
-| Does Version C already reach 16/18? | Fill in after Part A | If yes: keep prompting |
-| Do answers depend on changing facts (refund policy, offers)? | Yes, policies change | Add retrieval, not training |
-| Would a smaller fine-tuned model save meaningful money? | No, see Part D: even the dearest option is about $225 a month | Keep prompting |
-| Are hundreds of correct, consistent examples available? | Not yet | Not ready to train |
-| Is a strict format needed at scale? | Yes (JSON), but prompting plus a JSON check handles it | Keep prompting |
-
-**Conclusion (pending the Part A scores):** keep prompting with examples, add retrieval for refund and offer policies, and revisit fine-tuning only when volume and a large labelled set both exist.
-
----
-
-## Part D: cost and time shortlist
-
-Workshop volume: 500,000 messages a month, about 300 input and 60 output tokens each, so 150 million input and 30 million output tokens a month. Prices checked 16 Nov 2026 from pricing sites (see the Class 25 file for links); speed figures still to be read from Artificial Analysis.
-
-| Candidate | Type | Input $/M | Output $/M | Monthly cost | Output speed (tokens/s) | Generation time for 60 tokens | Under $1,000? | Under 3 s? |
-|---|---|---|---|---|---|---|---|---|
-| Claude Haiku 5.5 | Fast, cheap proprietary | 0.10 | 0.50 | 150×0.10 + 30×0.50 = **$30** | n/a | n/a | Yes | Fill in |
-| GPT-5.6 Luna | Cheaper middle option | 0.20 | 1.20 | 30 + 36 = **$66** | n/a | n/a | Yes | Fill in |
-| Gemini 3.8 Flash | Fast proprietary | 0.75 (intro) | 3.75 (intro) | 112.5 + 112.5 = **$225** | n/a | n/a | Yes | Fill in |
-| High-ranking proprietary model | e.g. a top-tier model | n/a | n/a | n/a | n/a | n/a | Check | Check |
-| Open-weights model | e.g. a hosted open model | n/a | n/a | n/a | n/a | n/a | Check | Check |
-
-Generation time = 60 ÷ output speed. As the workshop notes say, this leaves out time to first token, queueing and retries. All three priced candidates sit far below the $1,000 limit, so in this case cost won't decide. Quality on the golden set and speed will.
-
----
-
-## Part E: decision memo (one page)
-
-| Field | Entry |
-|---|---|
-| Use case and volume | Support message labelling and short reply; 500,000 messages a month |
-| Customisation | Prompt with instructions and examples; retrieval for changing policies; no fine-tuning yet |
-| Chosen model | **To decide after Part A:** the cheapest candidate that scores within 10 points of the best and replies in under 3 seconds. On price alone, Claude Haiku 5.5 is the front-runner |
-| Fallback | The next-cheapest candidate that passed the same tests |
-| Evidence | Golden set of 6 messages (too small: grow to at least 50 real messages before launch), held-out test rows, prices as above |
-| Benchmark limits | Leaderboard scores measure general ability, not ZestCart's labels; our own golden set decides |
-| Switch trigger | Move to the fallback if category accuracy on a weekly sample of 100 real messages falls below 90%, or monthly cost passes $1,000 |
+*The completed workbook, with every formula, is on my laptop. It is the course's file, so it isn't published here.*
