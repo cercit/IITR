@@ -19,8 +19,8 @@
 <body>
 <main>
 
-<section class="page-intro wrap"><span class="eyebrow">Evaluations</span><h1>Four module exams.</h1>
-  <p class="lede">Each module ends with a 90-minute online evaluation worth 10%: objective questions (+4 right, −1 wrong) and subjective questions marked against a rubric.</p></section>
+<section class="page-intro wrap"><span class="eyebrow">Evaluations</span><h1>Five module exams and a final.</h1>
+  <p class="lede">Modules 1 to 5 each ended with a 90-minute evaluation worth 10%: objective questions (+4 right, −1 wrong) and subjective questions marked against a rubric. The final exam is on 24 January 2027.</p></section>
 <div class="wrap">
 <div class="table-wrap"><table class="plain" id="exams"></table></div>
 <section class="section"><div class="section-heading"><div><span class="eyebrow">Preparation</span><h2>What helps</h2></div></div>
@@ -37,7 +37,7 @@
 loadData().then(({ modules, classes }) => {
   const t = today();
   document.getElementById('exams').innerHTML = '<thead><tr><th>Module</th><th>Sessions</th><th>Exam date</th><th>Status</th><th>Notes ready</th></tr></thead><tbody>' +
-    modules.map(m => { const cs = classes.filter(c => c.module === m.id); return `<tr><td><b>${m.name}</b></td><td>${m.label}</td><td>${fmtDate(m.exam)}</td><td><span class="chip ${m.exam < t ? 'good' : 'part'}">${m.exam < t ? 'Taken' : 'Upcoming'}</span></td><td>${cs.filter(c => c.notes).length}/${cs.length}</td></tr>`; }).join('') + '</tbody>';
+    modules.map(m => { const cs = classes.filter(c => c.module === m.id); return `<tr><td><b>${m.name}</b></td><td>${m.label}</td><td>${fmtDate(m.exam)}${m.final ? ' (final exam)' : ''}</td><td><span class="chip ${m.exam < t ? 'good' : 'part'}">${m.exam < t ? 'Taken' : 'Upcoming'}</span></td><td>${cs.filter(c => c.notes).length}/${cs.length}</td></tr>`; }).join('') + '</tbody>';
 });
 
 </script>

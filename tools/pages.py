@@ -62,7 +62,7 @@ page("index.html", "Masai Classes", """
     <span class="eyebrow"><span class="live-dot"></span>IIT Roorkee × Masai · Future-Ready PM with Applied AI</span>
     <h1>Learning product management, <em class="serif">in public</em>.</h1>
     <p class="hero-subtitle">Every class, what I took from it, and what I built with it.</p>
-    <p class="hero-intro">I work in vehicle finance and I'm moving into product. This is my course roadmap: 28 academic sessions and the workshops, a short readable note for each, the assignments I've finished and the projects they turned into.</p>
+    <p class="hero-intro">I work in vehicle finance and I'm moving into product. This is my course roadmap: 43 class sessions and 6 workshops, a short readable note for each, the assignments I've finished and the projects they turned into.</p>
     <div class="hero-actions"><a class="button" href="roadmap.html">See the roadmap <span aria-hidden="true">→</span></a><a class="button secondary" href="projects.html">What I built</a></div>
   </div>
   <aside class="hero-journey" aria-label="Course modules">
@@ -95,7 +95,7 @@ loadData().then(({ modules, classes }) => {
     [classes.length, 'classes and workshops', 1],
     [notes, 'readable notes with PDFs', notes / classes.length],
     [`${cnt.Done}/${total}`, 'assignments done', cnt.Done / total],
-    [next ? shortDate(next.exam) : 'Done', next ? `next exam · ${next.name}` : 'all exams taken', 0]
+    [next ? shortDate(next.exam) : 'Done', next ? next.final ? 'final exam' : `next exam · ${next.name}` : 'all exams taken', 0]
   ].map(([b, s, p]) => `<div class="stat"><b>${b}</b><span>${s}</span>${p ? `<div class="bar"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}</div>`).join('');
   document.getElementById('latest').innerHTML = classes.filter(c => c.notes).slice(-4).reverse().map(c =>
     `<li><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
@@ -127,7 +127,7 @@ loadData().then(({ modules, classes }) => {
       shown += list.length;
       if (!list.length) return '';
       const rows = list.map(c => `<li><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
-      const exam = f === 'w' ? '' : `<li class="exam"><div class="row"><time>${fmtDate(m.exam)}</time><div><div class="k">Exam</div><div class="t">${m.name} evaluation</div><div class="d">90 minutes · objective + subjective · 10% weightage</div></div><div class="chips"><span class="chip ${m.exam < today() ? 'good' : 'part'}">${m.exam < today() ? 'Taken' : 'Upcoming'}</span></div></div></li>`;
+      const exam = f === 'w' ? '' : `<li class="exam"><div class="row"><time>${fmtDate(m.exam)}</time><div><div class="k">Exam</div><div class="t">${m.final ? 'Final exam' : `${m.name} evaluation`}</div><div class="d">${m.final ? 'After Module 6' : '90 minutes · objective + subjective · 10% weightage'}</div></div><div class="chips"><span class="chip ${m.exam < today() ? 'good' : 'part'}">${m.exam < today() ? 'Taken' : 'Upcoming'}</span></div></div></li>`;
       return `<section class="module"><div class="module-head"><h2>${m.name}</h2><span class="meta">${m.label}</span></div><ol class="rail">${rows}${exam}</ol></section>`;
     }).join('');
     document.getElementById('count').textContent = `${shown} ${shown === 1 ? 'class' : 'classes'}`;
@@ -230,8 +230,8 @@ fetch('data/assignments.md').then(r => r.text()).then(t => {
 
 # ---------- exams ----------
 page("exams.html", "Exams · Masai Classes", """
-<section class="page-intro wrap"><span class="eyebrow">Evaluations</span><h1>Four module exams.</h1>
-  <p class="lede">Each module ends with a 90-minute online evaluation worth 10%: objective questions (+4 right, −1 wrong) and subjective questions marked against a rubric.</p></section>
+<section class="page-intro wrap"><span class="eyebrow">Evaluations</span><h1>Five module exams and a final.</h1>
+  <p class="lede">Modules 1 to 5 each ended with a 90-minute evaluation worth 10%: objective questions (+4 right, −1 wrong) and subjective questions marked against a rubric. The final exam is on 24 January 2027.</p></section>
 <div class="wrap">
 <div class="table-wrap"><table class="plain" id="exams"></table></div>
 <section class="section"><div class="section-heading"><div><span class="eyebrow">Preparation</span><h2>What helps</h2></div></div>
@@ -244,7 +244,7 @@ page("exams.html", "Exams · Masai Classes", """
 loadData().then(({ modules, classes }) => {
   const t = today();
   document.getElementById('exams').innerHTML = '<thead><tr><th>Module</th><th>Sessions</th><th>Exam date</th><th>Status</th><th>Notes ready</th></tr></thead><tbody>' +
-    modules.map(m => { const cs = classes.filter(c => c.module === m.id); return `<tr><td><b>${m.name}</b></td><td>${m.label}</td><td>${fmtDate(m.exam)}</td><td><span class="chip ${m.exam < t ? 'good' : 'part'}">${m.exam < t ? 'Taken' : 'Upcoming'}</span></td><td>${cs.filter(c => c.notes).length}/${cs.length}</td></tr>`; }).join('') + '</tbody>';
+    modules.map(m => { const cs = classes.filter(c => c.module === m.id); return `<tr><td><b>${m.name}</b></td><td>${m.label}</td><td>${fmtDate(m.exam)}${m.final ? ' (final exam)' : ''}</td><td><span class="chip ${m.exam < t ? 'good' : 'part'}">${m.exam < t ? 'Taken' : 'Upcoming'}</span></td><td>${cs.filter(c => c.notes).length}/${cs.length}</td></tr>`; }).join('') + '</tbody>';
 });
 """)
 print("pages written")
