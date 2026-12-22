@@ -12,7 +12,7 @@ MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid
 ORIGIN = "https://samsm.vercel.app/IITR/"
 META = {
     "index.html": ("Masai Classes: Product Management Notes and Projects | Sameer Mittimani",
-                   "Class-by-class notes, assignments and projects from the IIT Roorkee x Masai Future-Ready PM with Applied AI course, written in public by Sameer Mittimani."),
+                   "Class-by-class notes, assignments and projects from the IIT Roorkee x Masai Future-Ready PM with Applied AI course, by Sameer Mittimani."),
     "projects.html": ("Projects Built While Learning PM | Masai Classes",
                       "Projects from the Masai x IIT Roorkee PM course: cercit credit appraisal, UPI Recover PRD, exam prep site, Copilot-built games and more."),
     "roadmap.html": ("Course Roadmap: Every Class and Workshop | Masai Classes",
@@ -60,7 +60,7 @@ page("index.html", "Masai Classes", """
 <section class="hero wrap">
   <div>
     <span class="eyebrow"><span class="live-dot"></span>IIT Roorkee × Masai · Future-Ready PM with Applied AI</span>
-    <h1>Learning product management, <em class="serif">in public</em>.</h1>
+    <h1>Product management, <em class="serif">class by class</em>.</h1>
     <p class="hero-subtitle">Every class, what I took from it, and what I built with it.</p>
     <p class="hero-intro">I work in vehicle finance and I'm moving into product. This is my course roadmap: 43 class sessions and 6 workshops, a short readable note for each, the assignments I've finished and the projects they turned into.</p>
     <div class="hero-actions"><a class="button" href="roadmap.html">See the roadmap <span aria-hidden="true">→</span></a><a class="button secondary" href="projects.html">What I built</a></div>

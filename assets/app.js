@@ -19,7 +19,7 @@ function chrome() {
   const links = PAGES.map(([h, l]) => `<a href="${ROOT + h}"${here === h ? ' aria-current="page"' : ''}>${l}</a>`).join('');
   document.body.insertAdjacentHTML('afterbegin', `
 <header class="site-header wrap">
-  <a class="brand" href="${ROOT}index.html" aria-label="Masai Classes home"><span class="monogram" aria-hidden="true"><span>S</span>ameer</span><span class="brand-sub">/ Masai Classes</span></a>
+  <div class="brand"><a href="${ME}" aria-label="Sameer Mittimani, main site"><span class="monogram" aria-hidden="true"><span>S</span>ameer</span></a><a class="brand-sub" href="${ROOT}index.html" aria-label="Masai Classes, course home">/ Masai Classes</a></div>
   <nav class="nav" aria-label="Main navigation">${links}<a class="home-link" href="${ME}">Main site <span aria-hidden="true">↗</span></a></nav>
   <button class="icon-button" data-theme-toggle aria-label="Switch theme">
     <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
@@ -29,11 +29,11 @@ function chrome() {
   document.body.insertAdjacentHTML('beforeend', `
 <footer class="contact-footer"><div class="wrap">
   <div class="contact-top"><div><span class="eyebrow">Get in touch</span><h2>Let's talk product.</h2>
-    <p>I'm learning product management in public while working in vehicle finance. Happy to walk through a class, a project or compare notes.</p></div>
+    <p>I'm studying product management while working in vehicle finance. Happy to walk through a class, a project or compare notes.</p></div>
     <a class="contact-orbit" href="${ME}" aria-label="Main site">↗</a></div>
   <div class="contact-bottom"><a class="text-link" href="${ME}">samsm.vercel.app ↗</a>
     <nav aria-label="Social links"><a href="https://www.linkedin.com/in/sameersm">LinkedIn ↗</a><a href="https://github.com/cercit">GitHub ↗</a><a href="https://www.kaggle.com/cercit">Kaggle ↗</a></nav></div>
-  <div class="footer-fine"><span>Sameer Shreenivas Mittimani</span><span>Future-Ready PM with Applied AI · IIT Roorkee × Masai</span><span>Chennai, India · 2026</span></div>
+  <div class="footer-fine"><a href="${ME}">Sameer Shreenivas Mittimani</a><span>Future-Ready PM with Applied AI · IIT Roorkee × Masai</span><span>Chennai, India · 2026</span></div>
 </div></footer>`);
   const btn = document.querySelector('[data-theme-toggle]');
   const label = () => btn.setAttribute('aria-label', `Switch to ${document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'} theme`);
