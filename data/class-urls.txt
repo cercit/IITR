@@ -44,3 +44,6 @@ https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/
 https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/
 https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/
 https://samsm.vercel.app/IITR/classes/workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/
+https://samsm.vercel.app/IITR/classes/class-41-gtm-strategy-for-ai-products/
+https://samsm.vercel.app/IITR/classes/class-42-pm-career-portfolio-and-pitch/
+https://samsm.vercel.app/IITR/classes/workshop-2026-12-21-capstone-introduction/
