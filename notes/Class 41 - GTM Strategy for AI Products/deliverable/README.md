@@ -13,7 +13,7 @@
 | A share of success | Upstart: banks pay a fee on each loan made | Riskified: shops pay for each approved order | You must share your numbers |
 | Free, then pay | ChatGPT | Canva | Too much for free |
 
-*Sources: [GitHub](https://docs.github.com/en/enterprise-cloud@latest/copilot/get-started/plans), [Intercom](https://intercom.com/help/en/articles/8205718-fin-ai-agent-resolutions), [Zendesk](https://support.zendesk.com/hc/en-us/articles/5352026794010), [Upstart, SEC filing](https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/upst-20211231.htm), [Riskified](https://www.riskified.com/?p=325). The others are from general knowledge of how they charge, so check their price pages.*
+*Sources: [GitHub](https://docs.github.com/en/enterprise-cloud@latest/copilot/get-started/plans), [Intercom](https://intercom.com/help/en/articles/8205718-fin-ai-agent-resolutions), [Zendesk](https://support.zendesk.com/hc/en-us/articles/5352026794010), [Upstart, SEC filing](https://www.sec.gov/Archives/edgar/data/1647639/000164763922000009/upst-20211231.htm), [Riskified](https://www.riskified.com/blog/what-is-chargeback-guarantee/). The others are from general knowledge of how they charge, so check their price pages.*
 
 ## 2. cercit in five answers
 
