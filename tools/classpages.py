@@ -76,7 +76,7 @@ def describe(c, md):
 
 
 # names and short forms that a file name can't spell properly
-NAMES = {w.lower().replace("/", ""): w for w in ("LinkedIn", "NotebookLM", "PhonePe", "ZestCart", "Spotify", "Groww", "India", "Mart", "Napkin", "cercit",
+NAMES = {w.lower().replace("/", ""): w for w in ("mParivahan", "LinkedIn", "NotebookLM", "PhonePe", "ZestCart", "Spotify", "Groww", "India", "Mart", "Napkin", "cercit",
                                                  "AI", "PM", "UX", "JD", "PRD", "GTM", "CAC", "LTV", "A/B")}
 
 
@@ -118,7 +118,7 @@ def made_html(c, site):
         body = re.sub(r'(<a[^>]+href=")(?!https?:|#|mailto:|/)([^"]+)"',
                       lambda m: m.group(1) + (gh if re.search(r"\.(md|txt)$", m.group(2), re.I) else d)
                       + enc(urllib.parse.unquote(m.group(2))) + '"', body)
-        story = f'<details class="made-story"{" open" if not rest and len(body) < 4500 else ""}><summary>Read the write-up</summary><div class="note-body">{body}</div></details>'
+        story = f'<details class="made-story"{" open" if not any(f.lower().endswith(".md") for f in rest) and len(body) < 7000 else ""}><summary>Read the write-up</summary><div class="note-body">{body}</div></details>'
     out = '<section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2>'
     if pics:
         out += '<div class="made-pics">' + "".join(

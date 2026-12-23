@@ -6,7 +6,7 @@
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=8">
+<link rel="stylesheet" href="../../assets/style.css?v=9">
 <title>Class 40: Spotify and Netflix AI Engines | Masai PM Course Notes</title>
 <meta name="description" content="Class 40 notes, Spotify and Netflix AI Engines (11 Dec 2026): A Netflix page isn&#x27;t one algorithm. Each row has its own.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/">
@@ -28,10 +28,92 @@
   <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
     <div class="case-meta"><span>Class 40</span><span><time datetime="2026-12-11">11 Dec 2026</time></span><span>Module 6</span></div>
     <h1>Spotify and Netflix AI Engines</h1><p class="section-intro">Netflix and Spotify recommendation case studies; RAG: why, pipeline, playground, chunking strategies, limits; Pinecone no-code build</p>
-    <div class="case-actions"><a class="button" href="../../notes/Class%2040%20-%20Spotify%20and%20Netflix%20AI%20Engines/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2040%20-%20Spotify%20and%20Netflix%20AI%20Engines/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
-  
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><details class="made-story" open><summary>Read the write-up</summary><div class="note-body"><h1>Cutting text for RAG, and what 1% is worth to Netflix</h1>
+<h2>1. Three ways to cut text</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Fixed size</th>
+<th>By natural breaks (recursive)</th>
+<th>Parent and child</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>How</strong></td>
+<td>Every 500 letters, repeat the last 50</td>
+<td>Paragraphs first, then sentences, then words</td>
+<td>Search in small pieces, hand over the big one they belong to</td>
+</tr>
+<tr>
+<td><strong>Good</strong></td>
+<td>Simple, quick, same size</td>
+<td>Thoughts stay whole</td>
+<td>Exact search, and the story around it</td>
+</tr>
+<tr>
+<td><strong>Bad</strong></td>
+<td>Cuts words, tables and rules in half</td>
+<td>Pieces differ in size. Messy scans have no clear breaks</td>
+<td>More to store and set up. Longer prompts</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>Logs, chats, a first try</td>
+<td>Articles, notes, most text</td>
+<td>Policies, contracts, manuals</td>
+</tr>
+<tr>
+<td><strong>Not for</strong></td>
+<td>Contracts</td>
+<td>A table: keep each row with its heading</td>
+<td>Short FAQs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Messy scans:</strong> clean them first. No way of cutting saves a badly read page.</p>
+<p>I also built this as <a href="https://github.com/cercit/AI-Skills/tree/main/automations">a small tool</a>: it cuts a text in all three ways and shows which piece a question finds.</p>
+<h2>2. Netflix: what is 1% worth?</h2>
+<p><strong>What we know:</strong> 2025 revenue about $45.2 billion (<a href="https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf">shareholder letter</a>), over 325 million paid members. That's about $139 for each member in a year.</p>
+<p><strong>What the research says:</strong> going back to an older method would lose 4% of viewing. So today's system is already good. The next win is small, and hard.</p>
+<p><strong>My guess for "Tonight, for two":</strong></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Number</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Members</td>
+<td>325 million</td>
+<td>Known</td>
+</tr>
+<tr>
+<td>Kept because of the button</td>
+<td>0.1%, so 325,000</td>
+<td><strong>My guess</strong></td>
+</tr>
+<tr>
+<td>How much longer they stay</td>
+<td>Half a year</td>
+<td><strong>My guess</strong></td>
+</tr>
+<tr>
+<td>Money</td>
+<td>325,000 × $139 ÷ 2 = <strong>about $23 million</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>If the guess is 0.05%, it's half of that. So first test the 0.1%, before building it for the world.</p>
+<p><em>Made with Claude's help, December 2026.</em></p></div></details></section>
   <article class="note" id="note">
 <p>11 December 2026 · Arun Nandewal · Portal title: "Case Study: Spotify &amp; Netflix AI Engines"</p>
 <h2>The class in one minute</h2>
@@ -167,7 +249,7 @@
   <nav class="pager" aria-label="Other classes"><a href="../class-39-experimentation-design-and-ab-testing/"><small>← Previous</small><b>Experimentation Design and AB Testing</b></a><a href="../workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/"><small>Next →</small><b>Agentic AI RAG Dify and MCP</b></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=8"></script>
+<script src="../../assets/app.js?v=9"></script>
 <script>runMermaid();</script>
 </body>
 </html>

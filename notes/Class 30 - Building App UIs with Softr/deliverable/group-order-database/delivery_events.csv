@@ -1,0 +1,4 @@
+event_id,group_id,event,time
+E1,G2,Placed,2026-12-23 13:02
+E2,G2,Picked up,2026-12-23 13:25
+E3,G2,Delivered,2026-12-23 13:48

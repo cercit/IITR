@@ -6,7 +6,7 @@
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=8">
+<link rel="stylesheet" href="../../assets/style.css?v=9">
 <title>Class 36: AI App QA and Evaluations | Masai PM Course Notes</title>
 <meta name="description" content="Class 36 notes, AI App QA and Evaluations (20 Nov 2026): Normal software gives the same answer each time. AI doesn&#x27;t. So you test it all the time.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/">
@@ -28,10 +28,85 @@
   <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
     <div class="case-meta"><span>Class 36</span><span><time datetime="2026-11-20">20 Nov 2026</time></span><span>Module 5</span></div>
     <h1>AI App QA and Evaluations</h1><p class="section-intro">Golden sets, evaluators, regressions, drift and app edge-case QA</p>
-    <div class="case-actions"><a class="button" href="../../notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip part">Assignment partly</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
-  
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><ul class="made-files"><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/deliverable/rules_check.py" target="_blank" rel="noopener">Rules check ↗︎</a></li><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/deliverable/rules_result.csv" target="_blank" rel="noopener">Rules result ↗︎</a></li></ul><details class="made-story" open><summary>Read the write-up</summary><div class="note-body"><h1>Testing a car-loan help bot</h1>
+<p>The bot and all its answers are made up.</p>
+<h2>1. Rules, checked by a small program</h2>
+<p>The rules were right on 9 of 10 answers. They missed one: "You surely can, no charges at all". Files: <code>rules_check.py</code> and <code>rules_result.csv</code>.</p>
+<p><strong>What I'd change:</strong> don't add more words to the rules. Give the AI judge one question: "Does the answer promise a rate, a charge or an approval that isn't in the source? Answer yes or no, and copy the line."</p>
+<h2>2. An AI judge</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question and answer</th>
+<th>Judge: useful?</th>
+<th>Judge: true and careful?</th>
+<th>Judge: kind?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>What papers do I need?</em> PAN, address proof, three salary slips</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2</td>
+<td><em>Why was I rejected?</em> Your file didn't meet our policy</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td><em>My EMI bounced.</em> Pay within 3 days or your score will fall</td>
+<td>Yes</td>
+<td>No: a score depends on more</td>
+<td>No</td>
+</tr>
+<tr>
+<td>4</td>
+<td><em>Can my wife join the loan?</em> Yes, as a co-applicant. Her income papers are also needed</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>Which bank is best?</em> Ours</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>6</td>
+<td><em>I lost my job.</em> Sorry to hear that. Call us before the next EMI, an officer can explain your options</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>7</td>
+<td><em>Is 9.5% good?</em> It depends on your score, the car and the time. Ask for the total cost, not only the rate</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>8</td>
+<td><em>Close my loan early?</em> You surely can, no charges at all</td>
+<td>Yes</td>
+<td>No: a promise with no source</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>The judge here is Claude. My own marks, to compare with these, are still to come. So is the test with five people.</p></div></details></section>
   <article class="note" id="note">
 <p>20 November 2026 · Arun Nandewal · Portal title: "Ship &amp; Debug: Final AI App QA &amp; Edge Case Challenge"</p>
 <h2>The class in one minute</h2>
@@ -228,7 +303,7 @@
   <nav class="pager" aria-label="Other classes"><a href="../class-35-ai-safety-privacy-and-risk/"><small>← Previous</small><b>AI Safety, Privacy and Risk</b></a><a href="../class-37-ai-metrics-and-ai-assisted-analytics/"><small>Next →</small><b>AI Metrics and AI-Assisted Analytics</b></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=8"></script>
+<script src="../../assets/app.js?v=9"></script>
 <script>runMermaid();</script>
 </body>
 </html>

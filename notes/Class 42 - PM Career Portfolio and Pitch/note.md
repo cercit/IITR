@@ -104,4 +104,4 @@ Three steps: say what you assume (3 or 4 things at most), write the formula in w
 - 8 to 10 questions of each kind, and one mock interview.
 - Fill in the exam choice form.
 
- The mock and the form are mine to do.
+The four guesses are worked out with my class work. The mock and the form are mine to do.

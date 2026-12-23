@@ -97,4 +97,4 @@ The class file: 1,000 visitors at checkout, 500 on each version. Claude checked 
 - Make a variant document: today's screen, your guess, the new screen.
 - Do the Quick Mart analysis yourself, then compare it with an AI tool.
 
-
+Both are with my class work.

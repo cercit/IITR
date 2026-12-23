@@ -196,3 +196,6 @@ main{padding-bottom:70px}
 .skill li a:hover b{text-decoration-color:var(--green)}
 .skill li span{font-size:16px;color:var(--muted);text-align:right}
 @media(max-width:760px){.skill{grid-template-columns:minmax(0,1fr);padding-block:24px}.skill h2{padding:0}.skill li a{flex-direction:column}.skill li span{text-align:left}}
+/* write-ups on a phone: wide tables scroll inside themselves, pictures and long words fit */
+.made-story .note-body{overflow-wrap:anywhere}.made-story .note-body img{max-width:100%;height:auto}.made-story .note-body pre{overflow-x:auto}
+@media(max-width:760px){.made-story .note-body table{display:block;overflow-x:auto;overflow-wrap:normal}}

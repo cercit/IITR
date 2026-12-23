@@ -1,0 +1,3 @@
+group_id,restaurant,started_by,address,closes_at,status
+G1,Anna Kitchen,U1,"Block B, 4th floor",2026-12-24 12:30,Open
+G2,Anna Kitchen,U3,"Main office, reception",2026-12-23 13:00,Delivered

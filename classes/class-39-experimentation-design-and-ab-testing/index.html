@@ -6,7 +6,7 @@
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=8">
+<link rel="stylesheet" href="../../assets/style.css?v=9">
 <title>Class 39: Experimentation Design and AB Testing | Masai PM Course Notes</title>
 <meta name="description" content="Class 39 notes, Experimentation Design and AB Testing (7 Dec 2026): An A/B test shows two versions to similar people at the same time, and compares.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/">
@@ -28,10 +28,153 @@
   <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
     <div class="case-meta"><span>Class 39</span><span><time datetime="2026-12-07">7 Dec 2026</time></span><span>Module 6</span></div>
     <h1>Experimentation Design and AB Testing</h1><p class="section-intro">A/B variant design with Google Stitch, test metrics, segments and duration, pivot-table analysis, Julius AI</p>
-    <div class="case-actions"><a class="button" href="../../notes/Class%2039%20-%20Experimentation%20Design%20and%20AB%20Testing/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <div class="case-actions"><a class="button" href="../../notes/Class%2039%20-%20Experimentation%20Design%20and%20AB%20Testing/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
-  
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><div class="made-pics"><a href="../../notes/Class%2039%20-%20Experimentation%20Design%20and%20AB%20Testing/deliverable/join-page-A-and-B.png" target="_blank" rel="noopener"><img src="../../notes/Class%2039%20-%20Experimentation%20Design%20and%20AB%20Testing/deliverable/join-page-A-and-B.png" alt="Join page A and B" loading="lazy"><span>Join page A and B</span></a></div><ul class="made-files"><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2039%20-%20Experimentation%20Design%20and%20AB%20Testing/deliverable/analyse.py" target="_blank" rel="noopener">Analyse ↗︎</a></li></ul><details class="made-story" open><summary>Read the write-up</summary><div class="note-body"><h1>Two A/B tests: one designed, one read</h1>
+<h2>1. Variant document: Ownly Together, the "join" page</h2>
+<p><img alt="A and B" src="../../notes/Class%2039%20-%20Experimentation%20Design%20and%20AB%20Testing/deliverable/join-page-A-and-B.png"></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Problem</strong></td>
+<td>A friend opens the link, sees one name, and waits. Nobody wants to be first. <em>(My guess, not measured)</em></td>
+</tr>
+<tr>
+<td><strong>Guess</strong></td>
+<td>If we show who has joined and when it closes, more friends join, because they see it's real and there isn't much time</td>
+</tr>
+<tr>
+<td><strong>One change</strong></td>
+<td>One box. Everything else is the same</td>
+</tr>
+<tr>
+<td><strong>Main number</strong></td>
+<td>Of 100 people who open the link, how many add a dish</td>
+</tr>
+<tr>
+<td><strong>Must not get worse</strong></td>
+<td>Orders cancelled, and people who say they felt pushed</td>
+</tr>
+<tr>
+<td><strong>Split by</strong></td>
+<td>Group, not person. Friends in one group must see the same page</td>
+</tr>
+<tr>
+<td><strong>Honest rule</strong></td>
+<td>The names and the closing time are real. If nobody has joined, the box says "Be the first"</td>
+</tr>
+<tr>
+<td><strong>If it wins</strong></td>
+<td>Keep it. Next, test a reminder 15 minutes before closing</td>
+</tr>
+</tbody>
+</table>
+<p>The two screens are drawings, made with Claude.</p>
+<h2>2. Quick Mart, the numbers</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Old</th>
+<th>New</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visitors</td>
+<td>500</td>
+<td>500</td>
+<td></td>
+</tr>
+<tr>
+<td>Paid</td>
+<td>308 (61.6%)</td>
+<td>345 (69.0%)</td>
+<td>+7.4 points, likely between 1.5 and 13.3</td>
+</tr>
+<tr>
+<td>Average order, people who paid</td>
+<td>₹432</td>
+<td>₹440</td>
+<td>+₹8, may be luck</td>
+</tr>
+<tr>
+<td>Money per visitor</td>
+<td>₹266</td>
+<td>₹304</td>
+<td>+₹37, likely between ₹10 and ₹65</td>
+</tr>
+<tr>
+<td>Seconds to check out</td>
+<td>95</td>
+<td>61</td>
+<td>34 less</td>
+</tr>
+<tr>
+<td>Left at address / payment / review</td>
+<td>29 / 41 / 34</td>
+<td>18 / 24 / 16</td>
+<td>all lower</td>
+</tr>
+<tr>
+<td>Left, no step noted</td>
+<td>88</td>
+<td>97</td>
+<td>not better</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Old</th>
+<th>New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Android</td>
+<td>60%</td>
+<td>67%</td>
+</tr>
+<tr>
+<td>iPhone</td>
+<td>66%</td>
+<td>72%</td>
+</tr>
+<tr>
+<td>18–24</td>
+<td>63%</td>
+<td>74%</td>
+</tr>
+<tr>
+<td>25–34</td>
+<td>61%</td>
+<td>69%</td>
+</tr>
+<tr>
+<td>35–44</td>
+<td>64%</td>
+<td>65%</td>
+</tr>
+<tr>
+<td>45+</td>
+<td>53%</td>
+<td>58%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What I'd do:</strong> switch to the new checkout. More people paid, faster. Then find out why 185 people left with no step noted.</p>
+<p><em>Practice data from class, so the file itself isn't here. The sums are in <code>analyse.py</code>.</em></p></div></details></section>
   <article class="note" id="note">
 <p>7 December 2026 · Arun Nandewal · Portal title: "Experimentation Design &amp; A/B Testing Workshop"</p>
 <h2>The class in one minute</h2>
@@ -167,11 +310,12 @@
 <li>Make a variant document: today's screen, your guess, the new screen.</li>
 <li>Do the Quick Mart analysis yourself, then compare it with an AI tool.</li>
 </ul>
+<p>Both are with my class work.</p>
   </article>
   <nav class="pager" aria-label="Other classes"><a href="../class-38-mixpanel-301-kpi-dashboards/"><small>← Previous</small><b>Mixpanel 301 KPI Dashboards</b></a><a href="../class-40-spotify-and-netflix-ai-engines/"><small>Next →</small><b>Spotify and Netflix AI Engines</b></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=8"></script>
+<script src="../../assets/app.js?v=9"></script>
 <script>runMermaid();</script>
 </body>
 </html>

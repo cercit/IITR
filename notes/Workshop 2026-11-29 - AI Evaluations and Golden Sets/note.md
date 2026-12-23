@@ -67,7 +67,7 @@ Rule: *free to cancel within 2 minutes.*
 
 The edge one is the best. "Within 2 minutes": does that include the second minute exactly? The *company* hasn't decided. So a good test finds holes in the rule, not only in the bot.
 
-**Applied to car loans** (my example).
+**Applied to car loans** (my example). Ten tests and five guardrails for a loan help bot are with my class work.
 
 ## Frameworks to reuse
 

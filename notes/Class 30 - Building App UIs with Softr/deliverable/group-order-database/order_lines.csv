@@ -1,0 +1,7 @@
+line_id,group_id,user_id,item_id,quantity,paid
+L1,G1,U1,M1,2,Yes
+L2,G1,U2,M4,1,No
+L3,G1,U3,M2,1,Yes
+L4,G1,U2,M3,1,No
+L5,G2,U3,M5,1,Yes
+L6,G2,U4,M2,2,Yes

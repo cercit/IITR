@@ -293,7 +293,10 @@
    "pdf": true,
    "assignment": "none",
    "assignmentCounts": {},
-   "made": [],
+   "made": [
+    "README.md",
+    "chocolate-app-screens.png"
+   ],
    "page": "class-09-figma-and-prototyping"
   },
   {
@@ -340,7 +343,9 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": [],
+   "made": [
+    "UPI-Recover-PRD.md"
+   ],
    "page": "class-11-prd-and-user-stories"
   },
   {
@@ -385,7 +390,11 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": [],
+   "made": [
+    "UPI-Recover-acceptance-criteria.md",
+    "UPI-Recover-backlog.md",
+    "UPI-Recover-sizing.md"
+   ],
    "page": "class-13-design-sprint"
   },
   {
@@ -586,7 +595,10 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": [],
+   "made": [
+    "tile-pictures.jpg",
+    "tile-prompts.md"
+   ],
    "page": "class-22-capstone-mentoring-and-image-models"
   },
   {
@@ -824,9 +836,18 @@
    "notes": true,
    "words": 891,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md",
+    "car-loan-database/customers.csv",
+    "car-loan-database/dealers.csv",
+    "car-loan-database/documents.csv",
+    "car-loan-database/loan_files.csv",
+    "car-loan-database/notes.csv"
+   ],
    "page": "class-29-no-code-foundations-and-airtable"
   },
   {
@@ -843,9 +864,18 @@
    "notes": true,
    "words": 1025,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md",
+    "group-order-database/delivery_events.csv",
+    "group-order-database/group_orders.csv",
+    "group-order-database/menu_items.csv",
+    "group-order-database/order_lines.csv",
+    "group-order-database/users.csv"
+   ],
    "page": "class-30-building-app-uis-with-softr"
   },
   {
@@ -919,9 +949,13 @@
    "notes": true,
    "words": 760,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "mParivahan-AI-native-PRD.md"
+   ],
    "page": "class-34-ai-product-strategy-and-hugging-face"
   },
   {
@@ -938,9 +972,13 @@
    "notes": true,
    "words": 939,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md"
+   ],
    "page": "class-35-ai-safety-privacy-and-risk"
   },
   {
@@ -957,9 +995,15 @@
    "notes": true,
    "words": 965,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "partly",
+   "assignmentCounts": {
+    "Partly": 1
+   },
+   "made": [
+    "README.md",
+    "rules_check.py",
+    "rules_result.csv"
+   ],
    "page": "class-36-ai-app-qa-and-evaluations"
   },
   {
@@ -995,9 +1039,13 @@
    "notes": true,
    "words": 934,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md"
+   ],
    "page": "workshop-2026-11-29-ai-evaluations-and-golden-sets"
   },
   {
@@ -1014,9 +1062,13 @@
    "notes": true,
    "words": 844,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "path-explorer.html"
+   ],
    "page": "class-38-mixpanel-301-kpi-dashboards"
   },
   {
@@ -1033,9 +1085,15 @@
    "notes": true,
    "words": 890,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md",
+    "analyse.py",
+    "join-page-A-and-B.png"
+   ],
    "page": "class-39-experimentation-design-and-ab-testing"
   },
   {
@@ -1052,9 +1110,13 @@
    "notes": true,
    "words": 944,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md"
+   ],
    "page": "class-40-spotify-and-netflix-ai-engines"
   },
   {
@@ -1071,9 +1133,14 @@
    "notes": true,
    "words": 999,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md",
+    "mini_rag.py"
+   ],
    "page": "workshop-2026-12-13-agentic-ai-rag-dify-and-mcp"
   },
   {
@@ -1090,9 +1157,14 @@
    "notes": true,
    "words": 854,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md",
+    "cercit-flyer.pdf"
+   ],
    "page": "class-41-gtm-strategy-for-ai-products"
   },
   {
@@ -1109,9 +1181,13 @@
    "notes": true,
    "words": 993,
    "pdf": true,
-   "assignment": "none",
-   "assignmentCounts": {},
-   "made": [],
+   "assignment": "done",
+   "assignmentCounts": {
+    "Done": 1
+   },
+   "made": [
+    "README.md"
+   ],
    "page": "class-42-pm-career-portfolio-and-pitch"
   },
   {

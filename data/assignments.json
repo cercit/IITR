@@ -1,5 +1,101 @@
 [
  {
+  "label": "Class 42",
+  "topic": "PM Career Portfolio and Pitch",
+  "date": "2026-12-18",
+  "text": "Four guesstimates, with units",
+  "status": "Done",
+  "url": "classes/class-42-pm-career-portfolio-and-pitch/"
+ },
+ {
+  "label": "Class 41",
+  "topic": "GTM Strategy for AI Products",
+  "date": "2026-12-14",
+  "text": "Two AI products for each way of charging; price and pitch for one AI product",
+  "status": "Done",
+  "url": "classes/class-41-gtm-strategy-for-ai-products/"
+ },
+ {
+  "label": "Workshop",
+  "topic": "Agentic AI RAG Dify and MCP",
+  "date": "2026-12-13",
+  "text": "A small RAG on a loan policy, with a question it can't answer",
+  "status": "Done",
+  "url": "classes/workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/"
+ },
+ {
+  "label": "Class 40",
+  "topic": "Spotify and Netflix AI Engines",
+  "date": "2026-12-11",
+  "text": "Three ways to cut text for RAG; what a small win is worth to Netflix",
+  "status": "Done",
+  "url": "classes/class-40-spotify-and-netflix-ai-engines/"
+ },
+ {
+  "label": "Class 39",
+  "topic": "Experimentation Design and AB Testing",
+  "date": "2026-12-07",
+  "text": "Variant document with a product screen, and the Quick Mart A/B numbers",
+  "status": "Done",
+  "url": "classes/class-39-experimentation-design-and-ab-testing/"
+ },
+ {
+  "label": "Class 38",
+  "topic": "Mixpanel 301 KPI Dashboards",
+  "date": "2026-12-04",
+  "text": "A clickable page that shows where users go",
+  "status": "Done",
+  "url": "classes/class-38-mixpanel-301-kpi-dashboards/"
+ },
+ {
+  "label": "Workshop",
+  "topic": "AI Evaluations and Golden Sets",
+  "date": "2026-11-29",
+  "text": "Ten golden tests and five guardrails for a loan bot",
+  "status": "Done",
+  "url": "classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/"
+ },
+ {
+  "label": "Class 36",
+  "topic": "AI App QA and Evaluations",
+  "date": "2026-11-20",
+  "text": "Test a car-loan help bot: rules, an AI judge and an A/B test",
+  "status": "Partly",
+  "url": "classes/class-36-ai-app-qa-and-evaluations/"
+ },
+ {
+  "label": "Class 35",
+  "topic": "AI Safety, Privacy and Risk",
+  "date": "2026-11-16",
+  "text": "List what can go wrong with an AI chat you use, one checker for each risk",
+  "status": "Done",
+  "url": "classes/class-35-ai-safety-privacy-and-risk/"
+ },
+ {
+  "label": "Class 34",
+  "topic": "AI Product Strategy and Hugging Face",
+  "date": "2026-11-13",
+  "text": "Redesign a product as AI-native, with a PRD: mParivahan",
+  "status": "Done",
+  "url": "classes/class-34-ai-product-strategy-and-hugging-face/"
+ },
+ {
+  "label": "Class 30",
+  "topic": "Building App UIs with Softr",
+  "date": "2026-10-23",
+  "text": "Group-ordering app: database and website",
+  "status": "Done",
+  "url": "classes/class-30-building-app-uis-with-softr/"
+ },
+ {
+  "label": "Class 29",
+  "topic": "No-Code Foundations and Airtable",
+  "date": "2026-10-19",
+  "text": "A database for a field you know: car loans, five linked tables",
+  "status": "Done",
+  "url": "classes/class-29-no-code-foundations-and-airtable/"
+ },
+ {
   "label": "Workshop",
   "topic": "LLM Selection",
   "date": "2026-10-17",

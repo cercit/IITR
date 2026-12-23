@@ -1,0 +1,12 @@
+document_id,file_id,type,received
+P01,F01,PAN,Yes
+P02,F01,Salary slip,Yes
+P03,F02,PAN,Yes
+P04,F02,Salary slip,No
+P05,F03,PAN,Yes
+P06,F03,Bank statement,Yes
+P07,F05,PAN,No
+P08,F05,Driving licence,Yes
+P09,F06,PAN,Yes
+P10,F06,Salary slip,Yes
+P11,F07,PAN,Yes
