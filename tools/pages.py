@@ -4,7 +4,7 @@ import os
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = open(os.path.join(SITE, "tools", "head.html"), encoding="utf-8").read()
-V = "5"
+V = "6"
 MARKED = '<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>'
 MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>'
 
@@ -104,7 +104,7 @@ getJSON('data/projects.json').then(ps => {
   document.getElementById('featured').innerHTML = ps.filter(p => p.featured).map(cardHTML).join('');
 });
 function cardHTML(p) {
-  return `<article class="card"><div class="visual"><div><b>${esc(p.short)}</b>${esc(p.visual)}</div></div><div class="kicker"><span>${esc(p.from)}</span><span>${esc(p.status)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${p.url ? `<a class="text-link" href="${p.url}">${esc(p.linkText)} ↗</a>` : '<span class="count">Local only, not published yet</span>'}</article>`;
+  return `<article class="card"><div class="visual"><div><b>${esc(p.short)}</b>${esc(p.visual)}</div></div><div class="kicker"><span>${esc(p.from)}</span><span>${esc(p.status)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${p.url ? `<a class="text-link" href="${p.url}">${esc(p.linkText)} ↗︎</a>` : '<span class="count">Local only, not published yet</span>'}</article>`;
 }
 """)
 
@@ -163,8 +163,9 @@ page("projects.html", "Projects · Masai Classes", """
 <section class="section"><div class="card-grid" id="grid"></div></section></div>
 """, """
 getJSON('data/projects.json').then(ps => {
-  const card = p => `<article class="card"><div class="visual"><div><b>${esc(p.short)}</b>${esc(p.visual)}</div></div><div class="kicker"><span>${esc(p.from)}</span><span>${esc(p.status)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${p.url ? `<a class="text-link" href="${p.url}">${esc(p.linkText)} ↗</a>` : '<span class="count">Local only, not published yet</span>'}</article>`;
+  const card = p => `<article class="card"><div class="visual"><div><b>${esc(p.short)}</b>${esc(p.visual)}</div></div><div class="kicker"><span>${esc(p.from)}</span><span>${esc(p.status)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${p.url ? `<a class="text-link" href="${p.url}">${esc(p.linkText)} ↗︎</a>` : '<span class="count">Local only, not published yet</span>'}</article>`;
   const draw = f => { const l = ps.filter(p => f === 'all' || p.status === f); document.getElementById('grid').innerHTML = l.map(card).join(''); document.getElementById('count').textContent = `${l.length} projects`; };
+  document.getElementById('f').hidden = ps.every(p => p.status === 'Live');
   filters(document.getElementById('f'), draw); draw('all');
 });
 """)
@@ -176,7 +177,7 @@ page("learning.html", "Learning · Masai Classes", """
 <div class="wrap">
 <section class="section"><div class="section-heading"><div><span class="eyebrow">Do first</span><h2>Seven courses, in order</h2></div></div>
 <div class="table-wrap"><table class="plain"><thead><tr><th>#</th><th>Course</th><th>Where</th><th>Why it matters</th></tr></thead><tbody>
-<tr><td>1</td><td><a class="text-link" href="https://www.deeplearning.ai/courses/evaluating-ai-agents">Evaluating AI Agents ↗</a></td><td>DeepLearning.AI, free</td><td>Evals come up in almost every AI PM interview</td></tr>
+<tr><td>1</td><td><a class="text-link" href="https://www.deeplearning.ai/courses/evaluating-ai-agents">Evaluating AI Agents ↗︎</a></td><td>DeepLearning.AI, free</td><td>Evals come up in almost every AI PM interview</td></tr>
 <tr><td>2</td><td>Generative AI for Everyone (#17)</td><td>Verizon Skill Forward (edX)</td><td>LLM basics in interview language</td></tr>
 <tr><td>3</td><td>n8n tutorials</td><td>n8n docs</td><td>Agents and automation; Monday classes use n8n</td></tr>
 <tr><td>4</td><td>LLMOps (#31)</td><td>Verizon Skill Forward (edX)</td><td>Testing, deploying and monitoring LLM features</td></tr>
@@ -196,7 +197,7 @@ fetch('data/ai-tools-track.md').then(r => r.ok ? r.text() : Promise.reject()).th
 # ---------- tasks ----------
 page("tasks.html", "Tasks · Masai Classes", """
 <section class="page-intro wrap"><span class="eyebrow">To do</span><h1>Assignments and deliverables.</h1>
-  <p class="lede">What each class asked me to make, in the order I'm doing it. Ticked items are finished; the tracker below shows the evidence.</p></section>
+  <p class="lede">What each class asked me to make, newest module first. Ticked items are finished, and the tracker below shows the evidence.</p></section>
 <div class="wrap">
 <div class="stats" id="tstats"></div>
 <div id="phases"></div>
@@ -236,8 +237,8 @@ page("exams.html", "Exams · Masai Classes", """
 <div class="table-wrap"><table class="plain" id="exams"></table></div>
 <section class="section"><div class="section-heading"><div><span class="eyebrow">Preparation</span><h2>What helps</h2></div></div>
 <div class="card-grid">
-<article class="card"><div class="kicker"><span>Module 4</span><span>Live</span></div><h3>Must reads and 3 mock exams</h3><p>Sessions 23–28 condensed, plus three timed mocks in the real format.</p><a class="text-link" href="https://samsm.vercel.app/pm-module4-prep/">Open Module 4 prep ↗</a></article>
-<article class="card"><div class="kicker"><span>Module 1</span><span>Live</span></div><h3>Practice evaluation</h3><p>Mock questions for Sessions 1–8.</p><a class="text-link" href="https://github.com/cercit/masai-pm-mock-eval">Open on GitHub ↗</a></article>
+<article class="card"><div class="kicker"><span>Module 4</span><span>Live</span></div><h3>Must reads and 3 mock exams</h3><p>Sessions 23–28 condensed, plus three timed mocks in the real format.</p><a class="text-link" href="https://samsm.vercel.app/pm-module4-prep/">Open Module 4 prep ↗︎</a></article>
+<article class="card"><div class="kicker"><span>Module 1</span><span>Live</span></div><h3>Practice evaluation</h3><p>Mock questions for Sessions 1–8.</p><a class="text-link" href="https://github.com/cercit/masai-pm-mock-eval">Open on GitHub ↗︎</a></article>
 <article class="card"><div class="kicker"><span>Lesson learned</span><span></span></div><h3>How subjective answers score</h3><p>Copy each sub-task as a heading and answer under it. Check crore and lakh units before dividing. On multi-select, test every option.</p></article>
 </div></section></div>
 """, """

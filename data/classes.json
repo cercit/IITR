@@ -204,7 +204,11 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": [],
+   "made": [
+    "slice-journey.png",
+    "slice-persona-and-journey.md",
+    "slice-personas.png"
+   ],
    "page": "class-05-research-synthesis-and-personas"
   },
   {
@@ -225,7 +229,10 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": [],
+   "made": [
+    "rapido-comparison.png",
+    "rapido-teardown.md"
+   ],
    "page": "class-06-competitive-teardown"
   },
   {
@@ -308,6 +315,8 @@
     "Partly": 1
    },
    "made": [
+    "UPI-Recover-5-minute-test.md",
+    "UPI-Recover-check-and-fixes.md",
     "Usability-test-kit.md",
     "Usability-test-kit.pdf"
    ],
@@ -353,6 +362,7 @@
     "Done": 2
    },
    "made": [
+    "HDFC-Xpress-Assist-PRD.md",
     "journeys-and-data-flows.md"
    ],
    "page": "class-12-stakeholder-management"
@@ -597,7 +607,11 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": [],
+   "made": [
+    "README.md",
+    "UPI-Recover-journey-map.png",
+    "UPI-Recover-persona.png"
+   ],
    "page": "workshop-2026-09-27-prd-writing"
   },
   {
@@ -665,7 +679,9 @@
    "assignmentCounts": {
     "Done": 1
    },
-   "made": [],
+   "made": [
+    "README.md"
+   ],
    "page": "workshop-2026-10-04-sprint-planning"
   },
   {

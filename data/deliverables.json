@@ -1,6 +1,6 @@
 [
  {
-  "title": "Now: before the exam on 31 Oct",
+  "title": "Module 4: AI for product managers",
   "items": [
    {
     "group": "Class 28 · AI-Driven UX"
@@ -8,26 +8,26 @@
    {
     "done": true,
     "id": "28.1",
-    "text": "NotebookLM audio + video resume from your resume and site text, plus a 3-line note on the mind map",
+    "text": "Audio and video resume made with NotebookLM, and a short review of both",
     "effort": "S"
    },
    {
     "done": true,
     "id": "28.2",
-    "text": "Napkin AI career-journey image, exported as PNG (S) · 23 Dec: done",
-    "effort": ""
+    "text": "Career-journey picture made with Napkin AI",
+    "effort": "S"
    },
    {
     "done": true,
     "id": "28.3",
-    "text": "Gamma deck \"AI PM in 2027\" for interviews, ≤10 slides, every number sourced (M) · 23 Dec: done",
-    "effort": ""
+    "text": "\"AI PM in 2027\" deck made with Gamma: 10 slides, every number sourced",
+    "effort": "M"
    },
    {
     "done": true,
     "id": "28.4",
-    "text": "8-principle UX review of Gamma, ChatGPT or NotebookLM (problem, fix, metric), then a LinkedIn post (M) · 23 Dec: post text ready, not posted",
-    "effort": ""
+    "text": "UX review of NotebookLM on 8 principles, with a fix and a metric for each problem",
+    "effort": "M"
    },
    {
     "group": "Class 26 · Metrics and Prioritisation"
@@ -35,25 +35,25 @@
    {
     "done": true,
     "id": "26.1",
-    "text": "North star + 3 drivers + 2 counter metrics for your product",
+    "text": "North star, 3 drivers and 2 counter metrics for cercit",
     "effort": "S"
    },
    {
     "done": true,
     "id": "26.2",
-    "text": "AARRR table + HEART table for your product",
+    "text": "AARRR and HEART tables for cercit",
     "effort": "S"
    },
    {
     "done": true,
     "id": "26.3",
-    "text": "Prioritise 6 features: MoSCoW, then RICE",
+    "text": "Six features ranked with MoSCoW, then RICE",
     "effort": "S"
    },
    {
     "done": true,
     "id": "26.4",
-    "text": "Tinder download-drop root-cause analysis",
+    "text": "Root-cause analysis of a drop in Tinder downloads",
     "effort": "S"
    },
    {
@@ -62,19 +62,19 @@
    {
     "done": true,
     "id": "25.1",
-    "text": "Compare 3 models (quality, TTFT, TTLT, cost) on Artificial Analysis for one AI feature",
+    "text": "Three AI models compared on quality, speed and cost for one feature",
     "effort": "S"
    },
    {
     "done": true,
     "id": "25.2",
-    "text": "Daily cost calculation at your volume, with the token sums shown",
+    "text": "Daily running cost worked out from tokens and volume",
     "effort": "S"
    },
    {
     "done": true,
     "id": "25.3",
-    "text": "5-test red-team list: jailbreak, injection, false premise, role-play, leakage",
+    "text": "Five red-team tests: jailbreak, injection, false premise, role-play and leakage",
     "effort": "S"
    },
    {
@@ -83,14 +83,14 @@
    {
     "done": true,
     "id": "24.1",
-    "text": "Prompt library: 3 recurring work tasks in Role–Context–Format, each tested once",
+    "text": "Prompt library for 3 recurring work tasks, each one tested",
     "effort": "M"
    },
    {
     "done": true,
     "id": "24.2",
-    "text": "LinkedIn post: \"my top 5 prompting lessons\" (S) · 23 Dec: post text ready, not posted",
-    "effort": ""
+    "text": "Five prompting lessons, written up as a post",
+    "effort": "S"
    },
    {
     "group": "Class 23 · AI Foundations for PMs"
@@ -98,130 +98,130 @@
    {
     "done": true,
     "id": "23.1",
-    "text": "Collect 8–10 AI PM job descriptions (fintech first), list the skills and mark each have / learning / gap",
+    "text": "Skills listed from AI PM job descriptions, each marked have, learning or gap",
     "effort": "M"
    },
    {
     "done": true,
     "id": "23.2",
-    "text": "Turn the gaps into a crawl / walk / run plan",
+    "text": "Crawl, walk, run plan to close the gaps",
     "effort": "S"
    }
   ]
  },
  {
-  "title": "After the exam: Module 3 topics",
+  "title": "Module 3: strategy, pricing and growth",
   "items": [
    {
     "done": true,
     "id": "22.1",
-    "text": "20 image prompts for one product visual, varying one setting each time, saved with outputs",
+    "text": "Image prompts for product visuals, saved with their results",
     "effort": "M"
    },
    {
     "done": true,
     "id": "21.1",
-    "text": "Strategy critique of Spotify, PhonePe or Razorpay, in your own words first",
+    "text": "Critique of PhonePe's strategy",
     "effort": "M"
    },
    {
     "done": true,
     "id": "21.2",
-    "text": "Strategy canvas (8 fields) for your product",
+    "text": "Strategy canvas for cercit",
     "effort": "S"
    },
    {
     "done": true,
     "id": "20.1",
-    "text": "Finalise HireMate: remove \"DRAFT\" and check the 6–8 metrics (S) · 16 Nov: metrics check passes (8); DRAFT stays until your survey responses and 5 interviews are in · 23 Dec: final PDF is in `Mini Project - HireMate/final/`; the DRAFT file is only the older version",
-    "effort": ""
+    "text": "HireMate launch strategy, with 8 metrics",
+    "effort": "S"
    },
    {
     "done": true,
     "id": "19.1",
-    "text": "Spotify or Netflix funnel in Excel: CAC, LTV, LTV:CAC, with 10% what-ifs",
+    "text": "Spotify funnel in Excel: CAC, LTV and what-ifs",
     "effort": "M"
    },
    {
     "done": true,
     "id": "19.2",
-    "text": "PhonePe A/B test design: hypothesis, metric, sample, guardrail",
+    "text": "PhonePe A/B test design",
     "effort": "S"
    },
    {
     "done": true,
     "id": "18.1",
-    "text": "30-day GTM plan (QuickFix or your product): segment, value, 3 channels, activation, metrics",
+    "text": "30-day launch plan for cercit",
     "effort": "M"
    },
    {
     "done": true,
     "id": "17.1",
-    "text": "Pricing teardown: 6 real products, one per pricing model",
+    "text": "Pricing teardown: 6 real products, one for each pricing model",
     "effort": "M"
    },
    {
     "done": true,
     "id": "17.2",
-    "text": "AI Career Coach Free / Pro / Premium tiers with upgrade triggers",
+    "text": "Free, Pro and Premium tiers for an AI career coach",
     "effort": "S"
    },
    {
     "done": true,
     "id": "16.1",
-    "text": "Events dataset: pivot, funnel, half-page diagnosis. Get the dataset from the LMS first (M) · 23 Dec: done on Quick Mart data",
-    "effort": ""
+    "text": "Pivot, funnel and diagnosis on a shopping app's data",
+    "effort": "M"
    },
    {
     "done": true,
     "id": "15.1",
-    "text": "Spotify TAM / SAM / SOM with every assumption written down",
+    "text": "Spotify India market size, with every assumption written down",
     "effort": "S"
    },
    {
     "done": true,
     "id": "15.2",
-    "text": "Groww positioning statement",
+    "text": "Positioning statement for Groww",
     "effort": "S"
    }
   ]
  },
  {
-  "title": "Then: Module 2 tool skills (good for your CV)",
+  "title": "Module 2: requirements and testing",
   "items": [
    {
     "done": true,
     "id": "13.1",
-    "text": "Work breakdown for one capability: epic → needs → scenarios → tasks → acceptance",
+    "text": "Work breakdown for one feature, from epic to acceptance criteria",
     "effort": "S"
    },
    {
     "done": true,
     "id": "12.1",
-    "text": "Journeys + data-flow diagrams for 3 products (Spotify, Swiggy, your product)",
+    "text": "Journeys and data flows for Spotify, Swiggy and cercit",
     "effort": "M"
    },
    {
     "done": false,
     "id": "10.1",
-    "text": "Usability test of the UPI Recover prototype: 3–5 users, 3 tasks, severity table, fixes",
+    "text": "Usability test of UPI Recover with 3 to 5 people. The prototype is repaired and the test is ready",
     "effort": "M"
    }
   ]
  },
  {
-  "title": "Last: Module 1 leftovers",
+  "title": "Module 1: users and research",
   "items": [
    {
     "done": true,
     "id": "08.1",
-    "text": "Design-thinking pass on one real process, for example car-loan document collection (M) · 23 Dec: done",
-    "effort": ""
+    "text": "Design thinking on car-loan document collection",
+    "effort": "M"
    },
    {
     "done": true,
     "id": "03.1",
-    "text": "3 survey questions with answer options for Google Maps emergency routing",
+    "text": "Three survey questions for Google Maps emergency routing",
     "effort": "S"
    }
   ]
@@ -232,30 +232,30 @@
    {
     "done": true,
     "id": "W17.1",
-    "text": "Exercise 7, ZestCart capstone, parts 7A–7E: golden set, latency, cost, model choice (M) · 16 Nov: set up in `Workshop 2026-10-17 - LLM Selection/deliverable/zestcart-exercise.md`; you run Part A in a playground and fill the scores · 23 Dec: prompt test run on two Gemini models",
-    "effort": ""
+    "text": "ZestCart exercise: golden set, speed, cost and model choice",
+    "effort": "M"
    }
   ]
  },
  {
-  "title": "Portfolio moves (after your review)",
+  "title": "Added to this site",
   "items": [
    {
-    "done": false,
+    "done": true,
     "id": "",
-    "text": "Push the class-number renames in Portfolio and Portfolio-pvt",
+    "text": "Older portfolio work, moved here next to the notes for each class",
     "effort": ""
    },
    {
-    "done": false,
+    "done": true,
     "id": "",
-    "text": "Add Class 05 persona + journey and the Class 06 Rapido teardown to the public portfolio",
+    "text": "slice persona and journey (Class 05), and the Rapido teardown (Class 06)",
     "effort": ""
    },
    {
-    "done": false,
+    "done": true,
     "id": "",
-    "text": "Add the HDFC Xpress Assist PRD and the UPI Recover PRD + sprint plan",
+    "text": "HDFC Xpress Assist PRD, and the UPI Recover PRD with its sprint plan",
     "effort": ""
    }
   ]

@@ -12,13 +12,13 @@ Class numbers are the portal Academic Session numbers (see `class-map.md`). Evid
 | 02 | Day-in-the-life image for a favourite product, post on LinkedIn | Done | `Masai/Portfolio/session-02-day-in-life/Day-in-Life-Cars24.png` |
 | 03 | Three survey questions with options for Google Maps emergency routing | Done | `Masai/Classes/Class 03 - Research Methods/deliverable/Google-Maps-emergency-survey.md` (27 Oct 2026) |
 | 04 | Run the interview-guide prompt for a product, read questions for bias | Done | `Masai/Portfolio/session-04-user-interviews/bias-teardown.md` |
-| 05 | Persona and journey grid for a favourite product | Done | `Masai/Session 5 - How to setup Persona, User Journey/persona-and-journey.md` (not yet in public portfolio) |
-| 06 | Competitor/feature analysis, one opportunity, SWOT, TAM/SAM/SOM | Done | `Masai/Session 6 - Competitor Research and Analysis/competitor-teardown.md` (Rapido; not yet in public portfolio) |
+| 05 | Persona and journey grid for a favourite product | Done | `Masai/Classes/Class 05 - Research Synthesis and Personas/deliverable/slice-persona-and-journey.md` (slice; rebuilt on 507 real App Store reviews, 23 Dec 2026) |
+| 06 | Competitor/feature analysis, one opportunity, SWOT, TAM/SAM/SOM | Done | `Masai/Classes/Class 06 - Competitive Teardown/deliverable/rapido-teardown.md` (Rapido; every fact rechecked, 23 Dec 2026) |
 | 08 | Pick another process, map users and journey, ideate per stage, simplify | Done | `Masai/Classes/Class 08 - Design Thinking/deliverable/car-loan-document-collection.md` (23 Dec 2026) |
 | 09 | Own Figma copy: wireframe and clickable prototype | Not needed | Dropped 27 Oct 2026 (Arun: not required). Clickable screens exist in Stitch (`Sunday_PRD_Workshop/mockups/`) and the live prototypes |
-| 10 | Fix prototype end to end, test with users, record struggles | Partly | `Masai/Classes/Class 10 - Usability Testing/deliverable/Usability-test-kit.pdf`: kit ready; needs 3 to 5 real people |
+| 10 | Fix prototype end to end, test with users, record struggles | Partly | `Masai/Classes/Class 10 - Usability Testing/deliverable/UPI-Recover-check-and-fixes.md`: prototype repaired, 12 problems fixed (23 Dec 2026); the test still needs 3 to 5 real people |
 | 11 | Problem statement, goals/non-goals, persona for a product of your choice | Done | `Sunday_PRD_Workshop/docs/PRD.md` (UPI Recover, PhonePe) |
-| 12 | Two complete PRDs: one written yourself, one from the shared prompt | Done | Own: `Sunday_PRD_Workshop/docs/PRD.md` · Prompted: `Masai/PRD - HDFC Xpress Assist/PRD.md` |
+| 12 | Two complete PRDs: one written yourself, one from the shared prompt | Done | Own: `Sunday_PRD_Workshop/docs/PRD.md` · Prompted: `Masai/Classes/Class 12 - Stakeholder Management/deliverable/HDFC-Xpress-Assist-PRD.md` |
 | 12 | Customer journeys and data-flow diagrams for 5–6 products | Done | `Masai/Classes/Class 12 - Stakeholder Management/deliverable/journeys-and-data-flows.md` (Spotify, Swiggy, cercit) |
 | 13 | Break a product into epic → needs → scenarios → tasks → acceptance | Done | `Sunday_PRD_Workshop/sprint-planning/backlog.md` (counted as covered, 16 Nov 2026) |
 | 15 | Spotify TAM/SAM/SOM with assumptions; Groww positioning statement | Done | `Masai/Classes/Class 15 - Market Analysis and Positioning/deliverable/spotify-india-sizing-and-groww-positioning.md` |
@@ -47,5 +47,4 @@ Class numbers are the portal Academic Session numbers (see `class-map.md`). Evid
 ## Summary
 - Done: 33 · Partly: 1 · Not started: 0 · Not needed: 2 (36 items)
 - Dropped 16 Nov 2026 as low value now the exams are over: ChatGPT journey and Maps interview structure (04), meal pain log (05), beta programme (07), Tiffin Track in Jira (14), explain a transformer (20), AI-industry mind map and ARC puzzle (23), experience document and voiceover (24).
-- Ready to add to the public portfolio after Sameer's review: Class 05 persona and journey, Class 06 competitor teardown, Class 12 HDFC Xpress Assist PRD, the UPI Recover PRD and sprint plan.
 - The private portfolio READMEs (`Portfolio-pvt/session-07…10/README.md`) also hold checklists of smaller in-class exercises for those classes.

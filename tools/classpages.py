@@ -97,11 +97,15 @@ def made_html(c, site):
     rest = [f for f in files if f not in pics and f.lower() != "readme.md"]
     e = html.escape
 
+    names = [nice(f.split("/")[-1]) for f in rest]
+
     def link(f):
+        if names.count(nice(f.split("/")[-1])) > 1 and f.lower().endswith(".pdf"):
+            return f'<li><a href="{gh + enc(f)}" target="_blank" rel="noopener">{e(nice(f.split("/")[-1]))} (PDF) ↗︎</a></li>'
         folder = nice(f.split("/")[0]) + ": " if "/" in f else ""
         if re.search(r"\.html?$", f, re.I):
-            return f'<li><a href="{d + enc(f)}" target="_blank" rel="noopener">{e(folder)}open and play ↗</a></li>'
-        return f'<li><a href="{gh + enc(f)}" target="_blank" rel="noopener">{e(folder + nice(f.split("/")[-1]))} ↗</a></li>'
+            return f'<li><a href="{d + enc(f)}" target="_blank" rel="noopener">{e(folder)}open and play ↗︎</a></li>'
+        return f'<li><a href="{gh + enc(f)}" target="_blank" rel="noopener">{e(folder + nice(f.split("/")[-1]))} ↗︎</a></li>'
 
     story = ""
     readme = next((f for f in files if f.lower() == "readme.md"), None)
@@ -113,7 +117,7 @@ def made_html(c, site):
         body = re.sub(r'(<a[^>]+href=")(?!https?:|#|mailto:|/)([^"]+)"',
                       lambda m: m.group(1) + (gh if re.search(r"\.(md|txt)$", m.group(2), re.I) else d)
                       + enc(urllib.parse.unquote(m.group(2))) + '"', body)
-        story = f'<details class="made-story"><summary>Read the write-up</summary><div class="note-body">{body}</div></details>'
+        story = f'<details class="made-story"{" open" if not rest and len(body) < 4500 else ""}><summary>Read the write-up</summary><div class="note-body">{body}</div></details>'
     out = '<section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2>'
     if pics:
         out += '<div class="made-pics">' + "".join(

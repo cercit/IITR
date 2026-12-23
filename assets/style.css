@@ -191,4 +191,8 @@ table.plain th{font-size:14px;color:var(--muted);text-transform:uppercase;letter
 .made-story summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 .made-story .note-body{padding:6px 0 0;color:var(--ink)}
 .made-story .note-body p{line-height:1.7}
+.made-story .note-body a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.made-story .note-body table{width:100%;border-collapse:collapse;margin:18px 0}
+.made-story .note-body th,.made-story .note-body td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.made-story .note-body thead:not(:has(th:not(:empty))){display:none}
 .byline{margin-top:18px;font-size:15px;color:var(--muted)}.byline a{color:var(--green)}
