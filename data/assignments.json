@@ -27,7 +27,7 @@
   "label": "Class 40",
   "topic": "Spotify and Netflix AI Engines",
   "date": "2026-12-11",
-  "text": "Three ways to cut text for RAG; what a small win is worth to Netflix",
+  "text": "Three ways to cut text for RAG; what a small win is worth to Netflix; a Pinecone assistant, tested",
   "status": "Done",
   "url": "classes/class-40-spotify-and-netflix-ai-engines/"
  },
@@ -35,7 +35,7 @@
   "label": "Class 39",
   "topic": "Experimentation Design and AB Testing",
   "date": "2026-12-07",
-  "text": "Variant document with a product screen, and the Quick Mart A/B numbers",
+  "text": "Variant document with a product screen, and the Quick Mart A/B numbers, checked against Julius AI",
   "status": "Done",
   "url": "classes/class-39-experimentation-design-and-ab-testing/"
  },
@@ -59,7 +59,7 @@
   "label": "Class 36",
   "topic": "AI App QA and Evaluations",
   "date": "2026-11-20",
-  "text": "Test a car-loan help bot: rules, an AI judge and an A/B test",
+  "text": "Test a car-loan help bot: rules, an AI judge compared with my marks, and an A/B test",
   "status": "Partly",
   "url": "classes/class-36-ai-app-qa-and-evaluations/"
  },

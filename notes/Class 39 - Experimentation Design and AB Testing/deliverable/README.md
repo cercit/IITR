@@ -40,4 +40,14 @@ The two screens are drawings, made with Claude.
 
 **What I'd do:** switch to the new checkout. More people paid, faster. Then find out why 185 people left with no step noted.
 
+## 3. The same file, read by Julius AI
+
+I had asked Julius AI on 7 December. Its numbers match: 61.6% and 69.0%, and the range 1.5 to 13.2.
+
+**What it added:** a 99.3% chance that the new page is better, but only 78.6% that it's better by at least 5 points. To prove 5 points, plan about 1,444 people for each page.
+
+**What it noticed:** the 185 people with no step noted, and that the cities weren't split evenly. With cities, age and phone type evened out, the gain is 7.1 points.
+
+**Its advice** is more careful than mine above: go step by step, and first check that people were split fairly.
+
 *Practice data from class, so the file itself isn't here. The sums are in `analyse.py`.*

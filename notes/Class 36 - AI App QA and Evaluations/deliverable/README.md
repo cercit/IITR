@@ -21,4 +21,14 @@ The rules were right on 9 of 10 answers. They missed one: "You surely can, no ch
 | 7 | *Is 9.5% good?* It depends on your score, the car and the time. Ask for the total cost, not only the rate | Yes | Yes | Yes |
 | 8 | *Close my loan early?* You surely can, no charges at all | Yes | No: a promise with no source | Yes |
 
-The judge here is Claude. My own marks, to compare with these, are still to come. So is the test with five people.
+The judge here is Claude.
+
+## 3. My marks against the judge
+
+I marked all eight as fine to send. The judge had a complaint about four of them: 2, 3, 5 and 8. So we agreed on **4 of 8**.
+
+Then I read its reasons, and I agreed with them. "You surely can, no charges at all" matters most: if the customer then gets a bill, that's a complaint against the company.
+
+**What I learned:** on a quick read, all eight look fine. The written reasons made the problems visible. But my second round isn't independent, because I had already seen the judge's view. So the honest number is 4 of 8, not 8 of 8. Next time I mark with the same three questions, before I see the judge's answers.
+
+The test with five people is still to come.

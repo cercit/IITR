@@ -31,4 +31,15 @@ I also built this as [a small tool](https://github.com/cercit/AI-Skills/tree/mai
 
 If the guess is 0.05%, it's half of that. So first test the 0.1%, before building it for the world.
 
+## 3. Six of my course notes in a Pinecone assistant
+
+| Question | Answer | Right? |
+|---|---|---|
+| Do embeddings keep our data secret? | No, much of the text can be guessed back | Yes, with the right file as source |
+| What was Spotify's revenue in 2025? | "The search results do not provide information" | Yes, it didn't guess |
+| Netflix shows 100, 96 are useful, 88 are watched. How to close that gap? | Says the numbers mean something else, then advises how "to close the gap" anyway | **Half.** There is no such gap |
+| My bot gives an old rule. What do I check, and how do I test it? | Delete the old pieces, then a golden set, rules, AI judge, person | Mostly. It mixes up a golden set with an A/B test |
+
+**Lesson:** the bot found the right correction and still followed the wrong question. When a question starts from a wrong fact, the answer should stop there.
+
 *Made with Claude's help, December 2026.*
