@@ -19,7 +19,7 @@
   "label": "Workshop",
   "topic": "Agentic AI RAG Dify and MCP",
   "date": "2026-12-13",
-  "text": "A small RAG on a loan policy, with a question it can't answer; a resume RAG tested in n8n",
+  "text": "A small RAG on a loan policy, with a question it can't answer; a resume RAG tested in n8n; an HR helper in Dify",
   "status": "Done",
   "url": "classes/workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/"
  },
@@ -43,7 +43,7 @@
   "label": "Class 38",
   "topic": "Mixpanel 301 KPI Dashboards",
   "date": "2026-12-04",
-  "text": "A clickable page that shows where users go",
+  "text": "A clickable page that shows where users go; two demo dashboards read, with four traps",
   "status": "Done",
   "url": "classes/class-38-mixpanel-301-kpi-dashboards/"
  },
