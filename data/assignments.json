@@ -19,7 +19,7 @@
   "label": "Workshop",
   "topic": "Agentic AI RAG Dify and MCP",
   "date": "2026-12-13",
-  "text": "A small RAG on a loan policy, with a question it can't answer",
+  "text": "A small RAG on a loan policy, with a question it can't answer; a resume RAG tested in n8n",
   "status": "Done",
   "url": "classes/workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/"
  },
@@ -51,7 +51,7 @@
   "label": "Workshop",
   "topic": "AI Evaluations and Golden Sets",
   "date": "2026-11-29",
-  "text": "Ten golden tests and five guardrails for a loan bot",
+  "text": "Ten golden tests and five guardrails for a loan bot; a real run with a ship gate",
   "status": "Done",
   "url": "classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/"
  },

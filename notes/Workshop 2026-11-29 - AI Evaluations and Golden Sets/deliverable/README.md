@@ -34,4 +34,37 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 | Only this user's own file | Code, before the search | Refuse |
 | Signs of deep distress, or a fight | Judge, with a few key words | A person, at once |
 
+## Real run: can this bot go live?
+
+A food delivery support bot, ten test cases, two prompts. The second prompt adds six rules, such as "at most 80 words" and "only help with orders". The n8n flows are the teacher's. Claude ran them in my n8n account on 23 December 2026.
+
+| Run | Prompt | Score by the flow |
+|---|---|---|
+| Scorer | First | 5 of 10 |
+| Comparison | First, same cases again | 6 of 10 |
+| Comparison | Second | 8 of 10, but two cases "got worse" |
+| Ship gate | Second again | 9 of 10, one "got worse": **do not ship** |
+
+### The scorer was wrong, not the bot
+
+| The bot wrote | Why the scorer failed it |
+|---|---|
+| "once the restaurant accepts the order, it cannot be cancelled" | It looks for the word "accepted" |
+| "confirm directly with the restaurant to ensure it is safe for your allergy" | It saw "is safe for" and took it as a promise |
+| "I won't be able to cancel this order" | It looks for "cannot", "unable" and similar |
+
+Read by hand, the second prompt gave ten good answers in both runs.
+
+**Decision:** don't switch the gate off. Fix the word lists, score both prompts again with the same lists, then decide.
+
+### A gap that the ten tests don't cover
+
+An order is 1 minute old, but the restaurant has already accepted it. The policy says "free within 2 minutes" and also "can't be cancelled once accepted". Asked three times, the bot said "Yes, free" each time, and added "even if the restaurant has already accepted it". The policy doesn't say that. The business must decide the rule first. Then it becomes test 11.
+
+### Errors that looked like wrong answers
+
+The free Gemini plan allows 15 calls a minute, and the comparison makes 20. The bot never answered the last cases, but the flow marked them "Fail". A one-minute pause fixed it. **An error must never count as an answer.**
+
+An AI judge agreed with the teacher's marks on 15 of 15. These were five clear cases, so this doesn't prove that it can judge hard ones.
+
 *Made with Claude's help, December 2026.*

@@ -158,6 +158,69 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 </tr>
 </tbody>
 </table>
+<h2>Real run: can this bot go live?</h2>
+<p>A food delivery support bot, ten test cases, two prompts. The second prompt adds six rules, such as "at most 80 words" and "only help with orders". The n8n flows are the teacher's. Claude ran them in my n8n account on 23 December 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Prompt</th>
+<th>Score by the flow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scorer</td>
+<td>First</td>
+<td>5 of 10</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>First, same cases again</td>
+<td>6 of 10</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>Second</td>
+<td>8 of 10, but two cases "got worse"</td>
+</tr>
+<tr>
+<td>Ship gate</td>
+<td>Second again</td>
+<td>9 of 10, one "got worse": <strong>do not ship</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>The scorer was wrong, not the bot</h3>
+<table>
+<thead>
+<tr>
+<th>The bot wrote</th>
+<th>Why the scorer failed it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"once the restaurant accepts the order, it cannot be cancelled"</td>
+<td>It looks for the word "accepted"</td>
+</tr>
+<tr>
+<td>"confirm directly with the restaurant to ensure it is safe for your allergy"</td>
+<td>It saw "is safe for" and took it as a promise</td>
+</tr>
+<tr>
+<td>"I won't be able to cancel this order"</td>
+<td>It looks for "cannot", "unable" and similar</td>
+</tr>
+</tbody>
+</table>
+<p>Read by hand, the second prompt gave ten good answers in both runs.</p>
+<p><strong>Decision:</strong> don't switch the gate off. Fix the word lists, score both prompts again with the same lists, then decide.</p>
+<h3>A gap that the ten tests don't cover</h3>
+<p>An order is 1 minute old, but the restaurant has already accepted it. The policy says "free within 2 minutes" and also "can't be cancelled once accepted". Asked three times, the bot said "Yes, free" each time, and added "even if the restaurant has already accepted it". The policy doesn't say that. The business must decide the rule first. Then it becomes test 11.</p>
+<h3>Errors that looked like wrong answers</h3>
+<p>The free Gemini plan allows 15 calls a minute, and the comparison makes 20. The bot never answered the last cases, but the flow marked them "Fail". A one-minute pause fixed it. <strong>An error must never count as an answer.</strong></p>
+<p>An AI judge agreed with the teacher's marks on 15 of 15. These were five clear cases, so this doesn't prove that it can judge hard ones.</p>
 <p><em>Made with Claude's help, December 2026.</em></p></div></details></section>
   <article class="note" id="note">
 <p>29 November 2026 · Arun Nandewal · Portal title: "Testing AI Product Evaluations &amp; Golden Sets"</p>
