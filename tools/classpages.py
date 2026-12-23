@@ -188,6 +188,7 @@ def write(site, modules, classes, head, v):
 {MERMAID}
 </head>
 <body>
+<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
 <main>
 <div class="wrap">
   <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="{ROOT}roadmap.html">← Roadmap</a></nav>

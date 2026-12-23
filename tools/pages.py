@@ -4,17 +4,21 @@ import os
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = open(os.path.join(SITE, "tools", "head.html"), encoding="utf-8").read()
-V = "7"
+V = "8"
 MARKED = '<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>'
 MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>'
 
 # SEO (audit 6 Dec 2026): public address, titles and descriptions per page
 ORIGIN = "https://samsm.vercel.app/IITR/"
 META = {
-    "index.html": ("Masai Classes: Product Management Notes and Projects | Sameer Mittimani",
+    "index.html": ("AI Product Management Notes, IIT Roorkee and Masai | Sameer Mittimani",
                    "Class-by-class notes, assignments and projects from the IIT Roorkee x Masai Future-Ready PM with Applied AI course, by Sameer Mittimani."),
     "projects.html": ("Projects Built While Learning PM | Masai Classes",
                       "Projects from the Masai x IIT Roorkee PM course: cercit credit appraisal, UPI Recover PRD, exam prep site, Copilot-built games and more."),
+    "learning.html": ("PM Skills and the Work Behind Each | Masai Classes",
+                      "What Sameer Mittimani can do as a product manager: user research, market sizing, PRDs, metrics and AI products, each with the work that shows it."),
+    "tasks.html": ("PM Course Assignments, With the Work | Masai Classes",
+                   "Every assignment from the Masai x IIT Roorkee AI product management course, newest first, with a link to the finished work."),
     "roadmap.html": ("Course Roadmap: Every Class and Workshop | Masai Classes",
                      "Every class and workshop in the Masai x IIT Roorkee PM course, grouped by module, each with a readable note and PDF."),
 }
@@ -43,6 +47,7 @@ def page(name, title, body, script, libs=""):
 {libs}
 </head>
 <body>
+<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
 <main>
 {body}
 </main>
@@ -59,11 +64,11 @@ def page(name, title, body, script, libs=""):
 page("index.html", "Masai Classes", """
 <section class="hero wrap">
   <div>
-    <span class="eyebrow"><span class="live-dot"></span>IIT Roorkee × Masai · Future-Ready PM with Applied AI</span>
-    <h1>Product management, <em class="serif">class by class</em>.</h1>
+    <span class="eyebrow"><span class="live-dot"></span>Future-Ready PM with Applied AI · July 2026 to January 2027</span>
+    <h1>AI product management, <em class="serif">with IIT Roorkee and Masai</em>.</h1>
     <p class="hero-subtitle">Every class, what I took from it, and what I built with it.</p>
     <p class="hero-intro">I work in vehicle finance and I'm moving into product. This is my course roadmap: 43 class sessions and 6 workshops, a short note with drawings for each, the assignments I've finished and the projects they turned into.</p>
-    <div class="hero-actions"><a class="button" href="roadmap.html">See the roadmap <span aria-hidden="true">→</span></a><a class="button secondary" href="projects.html">What I built</a></div>
+    <div class="hero-actions"><a class="button" href="roadmap.html">See every class <span aria-hidden="true">→</span></a><a class="button secondary" href="projects.html">What I built</a></div>
   </div>
   <aside class="hero-journey" aria-label="Course modules">
     <p class="journey-title">Course journey</p>
@@ -118,6 +123,7 @@ page("roadmap.html", "Roadmap · Masai Classes", """
   <span class="count" id="count"></span></div>
 <div id="roadmap"></div></div>
 """, """
+const PRACTICE = { 1: ME + 'masai-pm-mock-eval/', 4: ME + 'pm-module4-prep/' };
 loadData().then(({ modules, classes }) => {
   const box = document.getElementById('roadmap');
   const draw = f => {
@@ -127,7 +133,7 @@ loadData().then(({ modules, classes }) => {
       shown += list.length;
       if (!list.length) return '';
       const rows = [...list].reverse().map(c => `<li><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
-      const exam = f === 'w' ? '' : `<li class="exam"><div class="row"><time>${fmtDate(m.exam)}</time><div><div class="k">Exam</div><div class="t">${m.final ? 'Final exam' : `${m.name} evaluation`}</div><div class="d">${m.final ? 'After Module 6' : '90 minutes · objective + subjective · 10% weightage'}</div></div><div class="chips"><span class="chip ${m.exam < today() ? 'good' : 'part'}">${m.exam < today() ? 'Taken' : 'Upcoming'}</span></div></div></li>`;
+      const exam = f === 'w' ? '' : `<li class="exam"><div class="row"><time>${fmtDate(m.exam)}</time><div><div class="k">Exam</div><div class="t">${m.final ? 'Final exam' : `${m.name} evaluation`}</div><div class="d">${m.final ? 'After Module 6' : '90 minutes · objective + subjective · 10% weightage'}${PRACTICE[m.id] ? ` · <a class="text-link" href="${PRACTICE[m.id]}">Practice paper</a>` : ''}</div></div><div class="chips"><span class="chip ${m.exam < today() ? 'good' : 'part'}">${m.exam < today() ? 'Taken' : 'Upcoming'}</span></div></div></li>`;
       return `<section class="module"><div class="module-head"><h2>${m.name}</h2><span class="meta">${m.label}</span></div><ol class="rail">${exam}${rows}</ol></section>`;
     }).join('');
     document.getElementById('count').textContent = `${shown} ${shown === 1 ? 'class' : 'classes'}`;
@@ -170,82 +176,35 @@ getJSON('data/projects.json').then(ps => {
 });
 """)
 
-# ---------- learning ----------
+# ---------- learning: skills, each with the work that shows it ----------
 page("learning.html", "Learning · Masai Classes", """
-<section class="page-intro wrap"><span class="eyebrow">Beyond the course</span><h1>Learning tracker.</h1>
-  <p class="lede">Extra courses picked for an AI product role in fintech. Each one is paired with a small project so it sticks.</p></section>
-<div class="wrap">
-<section class="section"><div class="section-heading"><div><span class="eyebrow">Do first</span><h2>Seven courses, in order</h2></div></div>
-<div class="table-wrap"><table class="plain"><thead><tr><th>#</th><th>Course</th><th>Where</th><th>Why it matters</th></tr></thead><tbody>
-<tr><td>1</td><td><a class="text-link" href="https://www.deeplearning.ai/courses/evaluating-ai-agents">Evaluating AI Agents ↗︎</a></td><td>DeepLearning.AI, free</td><td>Evals come up in almost every AI PM interview</td></tr>
-<tr><td>2</td><td>Generative AI for Everyone (#17)</td><td>Verizon Skill Forward (edX)</td><td>LLM basics in interview language</td></tr>
-<tr><td>3</td><td>n8n tutorials</td><td>n8n docs</td><td>Agents and automation; Monday classes use n8n</td></tr>
-<tr><td>4</td><td>LLMOps (#31)</td><td>Verizon Skill Forward (edX)</td><td>Testing, deploying and monitoring LLM features</td></tr>
-<tr><td>5</td><td>Credit Risk and Credit Analysis (#59)</td><td>Verizon Skill Forward (edX)</td><td>Domain credential behind cercit</td></tr>
-<tr><td>6</td><td>Product Management (#38)</td><td>Verizon Skill Forward (edX)</td><td>A second PM certificate</td></tr>
-<tr><td>7</td><td>From Database to Dashboard: SQL and Power BI (#45)</td><td>Verizon Skill Forward (edX)</td><td>Pull my own numbers</td></tr>
-</tbody></table></div></section>
-<section class="section"><div class="section-heading"><div><span class="eyebrow">AI tools track</span><h2>Eleven tools, one project each</h2></div></div>
-<div class="md-block" id="track">Loading…</div></section>
+<section class="page-intro wrap"><span class="eyebrow">Learning</span><h1>What I can do, and the work behind it.</h1>
+  <p class="lede">Pick a skill. Each one opens the class where I used it, with the finished work at the top.</p>
+  <div class="hero-actions"><a class="button" href="projects.html">See what I built <span aria-hidden="true">→</span></a></div></section>
+<div class="wrap skills">
+<section class="skill"><h2>Understand users</h2><ul><li><a href="classes/class-03-research-methods/"><b>Write a survey that people can answer</b><span>Google Maps, emergency routing</span></a></li><li><a href="classes/class-04-user-interviews/"><b>Find the bias in interview questions</b><span>Ten questions about Zepto, fixed</span></a></li><li><a href="classes/class-05-research-synthesis-and-personas/"><b>Build personas from real complaints</b><span>slice, 239 unhappy App Store reviews</span></a></li><li><a href="classes/class-08-design-thinking/"><b>Redesign a slow process</b><span>Collecting papers for a car loan</span></a></li></ul></section>
+<section class="skill"><h2>Pick the right bet</h2><ul><li><a href="classes/class-06-competitive-teardown/"><b>Compare competitors</b><span>Rapido against four ride apps</span></a></li><li><a href="classes/class-15-market-analysis-and-positioning/"><b>Size a market</b><span>Spotify in India</span></a></li><li><a href="classes/class-17-pricing-and-business-models/"><b>Set prices</b><span>AI career coach, three plans</span></a></li><li><a href="classes/class-18-gtm-strategy/"><b>Plan a launch</b><span>cercit, first 30 days</span></a></li><li><a href="classes/class-21-product-strategy-and-llm-types/"><b>Question a strategy</b><span>PhonePe</span></a></li></ul></section>
+<section class="skill"><h2>Write it and plan it</h2><ul><li><a href="classes/workshop-2026-09-27-prd-writing/"><b>Write a PRD</b><span>UPI Recover, from problem to stories</span></a></li><li><a href="classes/workshop-2026-10-04-sprint-planning/"><b>Plan a sprint</b><span>Stories, sizes and a board</span></a></li><li><a href="classes/class-26-metrics-and-prioritisation/"><b>Choose what to build first</b><span>Six cercit features, ranked twice</span></a></li></ul></section>
+<section class="skill"><h2>Measure it</h2><ul><li><a href="classes/class-16-mixpanel-funnels-and-retention/"><b>Find where people leave</b><span>Quick Mart funnel</span></a></li><li><a href="classes/class-19-growth-loops-and-lifecycle/"><b>Design an A/B test</b><span>PhonePe</span></a></li></ul></section>
+<section class="skill"><h2>Build with AI</h2><ul><li><a href="classes/workshop-2026-10-17-llm-selection/"><b>Choose a model for the job</b><span>ZestCart, three prompts tested</span></a></li><li><a href="classes/class-25-ai-strategy-and-responsible-ai/"><b>Check cost and safety</b><span>cercit, model choice and red team</span></a></li><li><a href="classes/class-24-reimagining-products-with-ai/"><b>Test prompts</b><span>Three work prompts</span></a></li><li><a href="classes/class-28-ai-driven-ux/"><b>Review an AI product's design</b><span>NotebookLM on 8 principles</span></a></li><li><a href="https://samsm.vercel.app/projects/samsmind.html"><b>Answer from my own papers (RAG)</b><span>The chat on this site</span></a></li></ul></section>
+<section class="skill"><h2>Next on my list</h2><ul class="plain-list">
+<li><a href="https://www.deeplearning.ai/courses/evaluating-ai-agents"><b>Evaluating AI Agents</b><span>DeepLearning.AI. How to test an AI product.</span></a></li>
+<li><a href="https://www.coursera.org/learn/build-ai-agents-n8n"><b>Build AI Agents with n8n</b><span>Coursera. Automations that take a decision.</span></a></li>
+<li><a href="https://www.deeplearning.ai/courses/a2a-the-agent2agent-protocol"><b>A2A: the Agent2Agent protocol</b><span>DeepLearning.AI. How agents talk to each other.</span></a></li>
+</ul></section>
 </div>
-""", """
-fetch('data/ai-tools-track.md').then(r => r.ok ? r.text() : Promise.reject()).then(t => {
-  document.getElementById('track').innerHTML = marked.parse(t.replace(/^# .*\\n/, ''));
-}).catch(() => document.getElementById('track').textContent = 'Tracker not found.');
-""", MARKED)
+""", "")
 
-# ---------- tasks ----------
-page("tasks.html", "Tasks · Masai Classes", """
-<section class="page-intro wrap"><span class="eyebrow">To do</span><h1>Assignments and deliverables.</h1>
-  <p class="lede">What each class asked me to make, newest module first. Ticked items are finished, and the tracker below shows the evidence.</p></section>
-<div class="wrap">
-<div class="stats" id="tstats"></div>
-<div id="phases"></div>
-<section class="section"><div class="section-heading"><div><span class="eyebrow">Evidence</span><h2>Assignment tracker</h2></div></div>
-<div class="controls"><div class="filter-buttons" id="f"><button data-f="all" aria-pressed="true">All</button><button data-f="Not started" aria-pressed="false">To do</button><button data-f="Partly" aria-pressed="false">Partly</button><button data-f="Done" aria-pressed="false">Done</button></div><span class="count" id="count"></span></div>
-<div class="table-wrap md-block" id="tracker" style="max-width:none"></div></section>
-</div>
+# ---------- assignments ----------
+page("tasks.html", "Assignments · Masai Classes", """
+<section class="page-intro wrap"><span class="eyebrow">Assignments</span><h1>What each class asked for, and what I made.</h1>
+  <p class="lede" id="sum">Newest first. Open one to see the work.</p></section>
+<div class="wrap"><ol class="rail" id="list"></ol></div>
 """, """
-getJSON('data/deliverables.json').then(ph => {
-  const items = ph.flatMap(p => p.items.filter(i => i.text));
-  const done = items.filter(i => i.done).length;
-  document.getElementById('tstats').innerHTML = `<div class="stat"><b>${done}/${items.length}</b><span>deliverables done</span><div class="bar"><i style="width:${Math.round(done / items.length * 100)}%"></i></div></div>` +
-    ph.slice(0, 3).map(p => { const it = p.items.filter(i => i.text); const d = it.filter(i => i.done).length; return `<div class="stat"><b>${d}/${it.length}</b><span>${esc(p.title.split(':')[0])}</span><div class="bar"><i style="width:${it.length ? Math.round(d / it.length * 100) : 0}%"></i></div></div>`; }).join('');
-  document.getElementById('phases').innerHTML = ph.map(p => {
-    const it = p.items.filter(i => i.text), d = it.filter(i => i.done).length;
-    const rows = p.items.map(i => i.group ? `</ul><p class="group">${esc(i.group)}</p><ul class="todo">` :
-      `<li class="${i.done ? 'done' : ''}"><span class="box" aria-hidden="true"></span><span class="id">${esc(i.id)}</span><span class="tx">${esc(i.text)}</span><span class="ef">${esc(i.effort)}</span></li>`).join('');
-    return `<section class="phase"><h2>${esc(p.title)}</h2><p class="meta">${d} of ${it.length} done</p><ul class="todo">${rows}</ul></section>`;
-  }).join('');
-});
-fetch('data/assignments.md').then(r => r.text()).then(t => {
-  const tbl = t.split('\\n').filter(l => l.startsWith('|')).join('\\n');
-  const el = document.getElementById('tracker'); el.innerHTML = marked.parse(tbl);
-  el.querySelector('table')?.classList.add('plain');
-  const rows = [...el.querySelectorAll('tbody tr')];
-  rows.forEach(tr => { const s = tr.children[2], k = s.textContent.trim(); tr.dataset.s = k; s.innerHTML = `<span class="chip ${k === 'Done' ? 'good' : k === 'Partly' ? 'part' : 'todo'}">${k}</span>`; });
-  const draw = f => { let n = 0; rows.forEach(tr => { const on = f === 'all' || tr.dataset.s === f; tr.hidden = !on; n += on; }); document.getElementById('count').textContent = `${n} assignments`; };
-  filters(document.getElementById('f'), draw); draw('all');
-});
-""", MARKED)
-
-# ---------- exams ----------
-page("exams.html", "Exams · Masai Classes", """
-<section class="page-intro wrap"><span class="eyebrow">Evaluations</span><h1>Five module exams and a final.</h1>
-  <p class="lede">Modules 1 to 5 each ended with a 90-minute evaluation worth 10%: objective questions (+4 right, −1 wrong) and subjective questions marked against a rubric. The final exam is on 24 January 2027.</p></section>
-<div class="wrap">
-<div class="table-wrap"><table class="plain" id="exams"></table></div>
-<section class="section"><div class="section-heading"><div><span class="eyebrow">Preparation</span><h2>What helps</h2></div></div>
-<div class="card-grid">
-<article class="card"><div class="kicker"><span>Module 4</span><span>Live</span></div><h3>Must reads and 3 mock exams</h3><p>Sessions 23–28 condensed, plus three timed mocks in the real format.</p><a class="text-link" href="https://samsm.vercel.app/pm-module4-prep/">Open Module 4 prep ↗︎</a></article>
-<article class="card"><div class="kicker"><span>Module 1</span><span>Live</span></div><h3>Practice evaluation</h3><p>Mock questions for Sessions 1–8.</p><a class="text-link" href="https://github.com/cercit/masai-pm-mock-eval">Open on GitHub ↗︎</a></article>
-<article class="card"><div class="kicker"><span>Lesson learned</span><span></span></div><h3>How subjective answers score</h3><p>Copy each sub-task as a heading and answer under it. Check crore and lakh units before dividing. On multi-select, test every option.</p></article>
-</div></section></div>
-""", """
-loadData().then(({ modules, classes }) => {
-  const t = today();
-  document.getElementById('exams').innerHTML = '<thead><tr><th>Module</th><th>Sessions</th><th>Exam date</th><th>Status</th><th>Notes ready</th></tr></thead><tbody>' +
-    modules.map(m => { const cs = classes.filter(c => c.module === m.id); return `<tr><td><b>${m.name}</b></td><td>${m.label}</td><td>${fmtDate(m.exam)}${m.final ? ' (final exam)' : ''}</td><td><span class="chip ${m.exam < t ? 'good' : 'part'}">${m.exam < t ? 'Taken' : 'Upcoming'}</span></td><td>${cs.filter(c => c.notes).length}/${cs.length}</td></tr>`; }).join('') + '</tbody>';
+getJSON('data/assignments.json').then(list => {
+  const done = list.filter(a => a.status === 'Done').length;
+  document.getElementById('sum').textContent = `${done} of ${list.length} done. Newest first. Open one to see the work.`;
+  document.getElementById('list').innerHTML = list.map(a => `<li><a class="row" href="${a.url}"><time>${fmtDate(a.date)}</time><div><div class="k">${esc(a.label)}</div><div class="t">${esc(a.text)}</div><div class="d">${esc(a.topic)}</div></div><div class="chips"><span class="chip ${a.status === 'Done' ? 'good' : 'part'}">${a.status === 'Done' ? 'Done' : 'In progress'}</span></div></a></li>`).join('');
 });
 """)
 print("pages written")

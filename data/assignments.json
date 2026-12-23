@@ -1,0 +1,274 @@
+[
+ {
+  "label": "Workshop",
+  "topic": "LLM Selection",
+  "date": "2026-10-17",
+  "text": "Exercise 7: ZestCart capstone (parts 7A–7E): golden set, latency and cost per task",
+  "status": "Done",
+  "url": "classes/workshop-2026-10-17-llm-selection/"
+ },
+ {
+  "label": "Class 28",
+  "topic": "AI-Driven UX",
+  "date": "2026-10-16",
+  "text": "NotebookLM audio and video resume",
+  "status": "Done",
+  "url": "classes/class-28-ai-driven-ux/"
+ },
+ {
+  "label": "Class 28",
+  "topic": "AI-Driven UX",
+  "date": "2026-10-16",
+  "text": "Napkin AI image (career journey)",
+  "status": "Done",
+  "url": "classes/class-28-ai-driven-ux/"
+ },
+ {
+  "label": "Class 28",
+  "topic": "AI-Driven UX",
+  "date": "2026-10-16",
+  "text": "Gamma deck: AI PM in 2027 for interviews",
+  "status": "Done",
+  "url": "classes/class-28-ai-driven-ux/"
+ },
+ {
+  "label": "Class 28",
+  "topic": "AI-Driven UX",
+  "date": "2026-10-16",
+  "text": "Apply the 8 AI UX principles to a favourite AI product, post on LinkedIn",
+  "status": "Done",
+  "url": "classes/class-28-ai-driven-ux/"
+ },
+ {
+  "label": "Class 27",
+  "topic": "GitHub Copilot and Slack vs Copilot",
+  "date": "2026-10-12",
+  "text": "Memory game: context, dark-theme PRD, build, playtest, push",
+  "status": "Done",
+  "url": "classes/class-27-github-copilot-and-slack-vs-copilot/"
+ },
+ {
+  "label": "Class 27",
+  "topic": "GitHub Copilot and Slack vs Copilot",
+  "date": "2026-10-12",
+  "text": "Repeat with another childhood game",
+  "status": "Done",
+  "url": "classes/class-27-github-copilot-and-slack-vs-copilot/"
+ },
+ {
+  "label": "Class 26",
+  "topic": "Metrics and Prioritisation",
+  "date": "2026-10-09",
+  "text": "AARRR/HEART and north-star trees for Google Maps, Airbnb, Gmail, Spotify, ChatGPT; Tinder RCA",
+  "status": "Done",
+  "url": "classes/class-26-metrics-and-prioritisation/"
+ },
+ {
+  "label": "Class 25",
+  "topic": "AI Strategy and Responsible AI",
+  "date": "2026-10-05",
+  "text": "Set up GitHub, VS Code, Copilot, Node, Git",
+  "status": "Done",
+  "url": "classes/class-25-ai-strategy-and-responsible-ai/"
+ },
+ {
+  "label": "Class 25",
+  "topic": "AI Strategy and Responsible AI",
+  "date": "2026-10-05",
+  "text": "Browse model-comparison sites; finish the token-cost example",
+  "status": "Done",
+  "url": "classes/class-25-ai-strategy-and-responsible-ai/"
+ },
+ {
+  "label": "Workshop",
+  "topic": "Sprint Planning",
+  "date": "2026-10-04",
+  "text": "Sprint planning: INVEST stories, criteria, sizing, board",
+  "status": "Done",
+  "url": "classes/workshop-2026-10-04-sprint-planning/"
+ },
+ {
+  "label": "Class 24",
+  "topic": "Reimagining Products with AI",
+  "date": "2026-10-02",
+  "text": "Library of prompts for three recurring tasks; post top 5 prompting learnings",
+  "status": "Done",
+  "url": "classes/class-24-reimagining-products-with-ai/"
+ },
+ {
+  "label": "Class 23",
+  "topic": "AI Foundations for PMs",
+  "date": "2026-09-28",
+  "text": "Collect AI PM job descriptions, extract skill keywords, crawl/walk/run plan",
+  "status": "Done",
+  "url": "classes/class-23-ai-foundations-for-pms/"
+ },
+ {
+  "label": "Workshop",
+  "topic": "PRD Writing",
+  "date": "2026-09-27",
+  "text": "PRD workshop: problem, goals, scope, story with criteria, RICE backlog",
+  "status": "Done",
+  "url": "classes/workshop-2026-09-27-prd-writing/"
+ },
+ {
+  "label": "Class 22",
+  "topic": "Capstone Mentoring and Image Models",
+  "date": "2026-09-25",
+  "text": "Capstone reasoning; 20–40 varied image prompts saved with outputs",
+  "status": "Done",
+  "url": "classes/class-22-capstone-mentoring-and-image-models/"
+ },
+ {
+  "label": "Class 21",
+  "topic": "Product Strategy and LLM Types",
+  "date": "2026-09-21",
+  "text": "Strategy critique of Spotify, PhonePe or Razorpay; strategy canvas for a favourite product",
+  "status": "Done",
+  "url": "classes/class-21-product-strategy-and-llm-types/"
+ },
+ {
+  "label": "Class 20",
+  "topic": "Capstone and LLM Fundamentals",
+  "date": "2026-09-18",
+  "text": "HireMate launch-strategy mini project (6–8 metrics)",
+  "status": "Done",
+  "url": "https://samsm.vercel.app/hiremate-survey/"
+ },
+ {
+  "label": "Class 19",
+  "topic": "Growth Loops and Lifecycle",
+  "date": "2026-09-12",
+  "text": "Funnel for Spotify or Netflix with assumed CAC/LTV; PhonePe A/B test design",
+  "status": "Done",
+  "url": "classes/class-19-growth-loops-and-lifecycle/"
+ },
+ {
+  "label": "Class 18",
+  "topic": "GTM Strategy",
+  "date": "2026-09-11",
+  "text": "GTM plan for a product (or QuickFix 30-day launch)",
+  "status": "Done",
+  "url": "classes/class-18-gtm-strategy/"
+ },
+ {
+  "label": "Class 17",
+  "topic": "Pricing and Business Models",
+  "date": "2026-09-07",
+  "text": "Pricing strategy across six models; AI Career Coach Free/Pro/Premium design",
+  "status": "Done",
+  "url": "classes/class-17-pricing-and-business-models/"
+ },
+ {
+  "label": "Class 16",
+  "topic": "Mixpanel Funnels and Retention",
+  "date": "2026-09-04",
+  "text": "Practise the events dataset: pivot, funnels, short diagnosis",
+  "status": "Done",
+  "url": "classes/class-16-mixpanel-funnels-and-retention/"
+ },
+ {
+  "label": "Class 15",
+  "topic": "Market Analysis and Positioning",
+  "date": "2026-08-31",
+  "text": "Spotify TAM/SAM/SOM with assumptions; Groww positioning statement",
+  "status": "Done",
+  "url": "classes/class-15-market-analysis-and-positioning/"
+ },
+ {
+  "label": "Class 13",
+  "topic": "Design Sprint",
+  "date": "2026-08-24",
+  "text": "Break a product into epic → needs → scenarios → tasks → acceptance",
+  "status": "Done",
+  "url": "https://samsm.vercel.app/upi-wrong-payment-recovery/"
+ },
+ {
+  "label": "Class 12",
+  "topic": "Stakeholder Management",
+  "date": "2026-08-21",
+  "text": "Two complete PRDs: one written yourself, one from the shared prompt",
+  "status": "Done",
+  "url": "classes/class-12-stakeholder-management/"
+ },
+ {
+  "label": "Class 12",
+  "topic": "Stakeholder Management",
+  "date": "2026-08-21",
+  "text": "Customer journeys and data-flow diagrams for 5–6 products",
+  "status": "Done",
+  "url": "classes/class-12-stakeholder-management/"
+ },
+ {
+  "label": "Class 11",
+  "topic": "PRD and User Stories",
+  "date": "2026-08-17",
+  "text": "Problem statement, goals/non-goals, persona for a product of your choice",
+  "status": "Done",
+  "url": "https://samsm.vercel.app/upi-wrong-payment-recovery/"
+ },
+ {
+  "label": "Class 10",
+  "topic": "Usability Testing",
+  "date": "2026-08-14",
+  "text": "Fix prototype end to end, test with users, record struggles",
+  "status": "Partly",
+  "url": "classes/class-10-usability-testing/"
+ },
+ {
+  "label": "Class 08",
+  "topic": "Design Thinking",
+  "date": "2026-08-06",
+  "text": "Pick another process, map users and journey, ideate per stage, simplify",
+  "status": "Done",
+  "url": "classes/class-08-design-thinking/"
+ },
+ {
+  "label": "Class 06",
+  "topic": "Competitive Teardown",
+  "date": "2026-07-30",
+  "text": "Competitor/feature analysis, one opportunity, SWOT, TAM/SAM/SOM",
+  "status": "Done",
+  "url": "classes/class-06-competitive-teardown/"
+ },
+ {
+  "label": "Class 05",
+  "topic": "Research Synthesis and Personas",
+  "date": "2026-07-27",
+  "text": "Persona and journey grid for a favourite product",
+  "status": "Done",
+  "url": "classes/class-05-research-synthesis-and-personas/"
+ },
+ {
+  "label": "Class 04",
+  "topic": "User Interviews",
+  "date": "2026-07-23",
+  "text": "Run the interview-guide prompt for a product, read questions for bias",
+  "status": "Done",
+  "url": "classes/class-04-user-interviews/"
+ },
+ {
+  "label": "Class 03",
+  "topic": "Research Methods",
+  "date": "2026-07-20",
+  "text": "Three survey questions with options for Google Maps emergency routing",
+  "status": "Done",
+  "url": "classes/class-03-research-methods/"
+ },
+ {
+  "label": "Class 02",
+  "topic": "Day in the Life of a PM",
+  "date": "2026-07-16",
+  "text": "Day-in-the-life image for a favourite product, post on LinkedIn",
+  "status": "Done",
+  "url": "classes/class-02-day-in-the-life-of-a-pm/"
+ },
+ {
+  "label": "Class 00",
+  "topic": "Inaugural Session",
+  "date": "2026-07-09",
+  "text": "Orientation: join LMS, follow schedule",
+  "status": "Done",
+  "url": "classes/class-00-inaugural-session/"
+ }
+]

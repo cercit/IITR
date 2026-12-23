@@ -8,7 +8,6 @@ import importlib.util, json, os, re, shutil, urllib.parse
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLASSES = os.path.join(os.path.dirname(SITE), "Classes")
 NEW = os.path.join(os.path.dirname(SITE), "masai_class_git_2.0")  # notes and pictures; everything else still comes from Classes
-VAULT_LEARN = os.path.join(os.path.dirname(os.path.dirname(SITE)), "Vault", "Learning", "AI-Tools-Track.md")
 
 MODULES = [
     {"id": 1, "name": "Module 1", "range": [0, 8], "exam": "2026-08-22", "label": "Academic Sessions 1–8"},
@@ -125,28 +124,19 @@ out.sort(key=lambda x: (x["date"], x["num"] if x["num"] is not None else 99))
 os.makedirs(os.path.join(SITE, "data"), exist_ok=True)
 with open(os.path.join(SITE, "data", "classes.json"), "w", encoding="utf-8") as f:
     json.dump({"modules": MODULES, "classes": out}, f, indent=1, ensure_ascii=False)
-shutil.copy2(os.path.join(CLASSES, "ASSIGNMENTS.md"), os.path.join(SITE, "data", "assignments.md"))
-# deliverables to-do list: "## phase" headings, "- [ ] **id** text (effort)" items
-phases, cur = [], None
-dl = os.path.join(CLASSES, "DELIVERABLES.md")
-if os.path.exists(dl):
-    for line in read(dl).splitlines():
-        h = re.match(r"^##\s+(.+)$", line)
-        if h:
-            cur = {"title": h.group(1).strip(), "items": []}
-            phases.append(cur)
-            continue
-        m = re.match(r"^- \[( |x|X)\]\s+(?:\*\*([^*]+)\*\*\s+)?(.+?)\s*(?:\((S|M|L)\))?\s*$", line)
-        if m and cur is not None:
-            cur["items"].append({"done": m.group(1).lower() == "x", "id": m.group(2) or "",
-                                 "text": m.group(3).replace("*", ""), "effort": m.group(4) or ""})
-        elif cur is not None and line.startswith("### "):
-            cur["items"].append({"group": line[4:].strip()})
-with open(os.path.join(SITE, "data", "deliverables.json"), "w", encoding="utf-8") as f:
-    json.dump([p for p in phases if any("text" in i for i in p["items"])], f, indent=1, ensure_ascii=False)
-
-if os.path.exists(VAULT_LEARN):
-    shutil.copy2(VAULT_LEARN, os.path.join(SITE, "data", "ai-tools-track.md"))
+# assignments, newest first: only what a visitor needs (the tracker's laptop paths and my to-do lists stay private)
+WORK = {"11": "https://samsm.vercel.app/upi-wrong-payment-recovery/", "13": "https://samsm.vercel.app/upi-wrong-payment-recovery/", "20": "https://samsm.vercel.app/hiremate-survey/"}
+by_key, todo = {c["key"]: c for c in out}, []
+for line in read(os.path.join(CLASSES, "ASSIGNMENTS.md")).splitlines():
+    m = re.match(r"\|\s*(W [^|]+|\d\d)\s*\|\s*([^|]*?)\s*\|\s*(Done|Partly|Not started)\s*\|", line)
+    if m:
+        k = m.group(1).strip()
+        c = by_key[k]
+        todo.append({"label": "Workshop" if c["workshop"] else "Class " + k, "topic": c["topic"], "date": c["date"], "text": m.group(2), "status": m.group(3),
+                     "url": WORK.get(k) or f"classes/{c['page']}/"})
+todo.sort(key=lambda t: t["date"], reverse=True)
+with open(os.path.join(SITE, "data", "assignments.json"), "w", encoding="utf-8") as f:
+    json.dump(todo, f, indent=1, ensure_ascii=False)
 
 # one static HTML page per class note: classes/<page>/index.html
 head = read(os.path.join(SITE, "tools", "head.html"))
