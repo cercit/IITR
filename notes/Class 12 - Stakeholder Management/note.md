@@ -1,157 +1,164 @@
-# Class 12: Stakeholder management and finishing the PRD
+# Class 12: Finishing the PRD, and working with people
 
-21 August 2026 · Arun Nandewal · portal title "Academic Session 12 - Stakeholder Management: Communication, Alignment & Case Study"
+21 August 2026 · Arun Nandewal · Portal title: "Stakeholder Management: Communication, Alignment & Case Study"
 
 ## The class in one minute
 
-- This class continues the RedBus PRD from Class 11 and adds the journey, priorities, features, measures, data flow and risks.
-- The exercise moved the case from recovering after a missed bus to preventing the miss. The class picked GPS and ETA (estimated time of arrival) as the features.
-- Measures come in layers: one North Star (the main measure of success), direct supporting measures, other useful ones, and counter metrics that watch for harm.
-- Stakeholder management means matching how often and how much you tell people to how much power and interest they have in the product.
-- RACI is the framework for ownership: who does the work, who owns the result, who gives input and who is kept informed.
+- The second half of a PRD: journey, pain points, features, measures, data flow and risks.
+- Pick one pain point as the top one. If everything is urgent, nothing is.
+- Have one main number, and one that tells you when to stop.
+- Spend your time on people with both power and interest. Inform the rest.
+- You own the result, but other people do much of the work. Say clearly who does what.
 
 ## Core ideas
 
-### The journey and the scope change
+### Where we were
 
-The starting problem is the same: a traveller misses a booked bus and cannot find a quick alternative. The journey table puts each stage next to an action, a touchpoint (a place or channel where the user meets the product), a feeling, a pain and an opportunity. It is not a list of screens.
+In Class 11 the class started a PRD: a redBus user misses a bus. Problem, goals and persona were done. Here is the rest.
 
-![The journey includes uncertainty, price pressure and trust](images/class12-02-redbus-journey.png)
-*The useful opportunity comes from the pain at each step.*
+### Part 4: the journey
 
-```mermaid
-flowchart LR
- A[Notice missed bus] --> B[Search and compare]
- B --> C[Confirm and pay]
- C --> D[Use tracking next time]
- D --> E[Trust and return]
-```
+![The missed bus journey](images/fig-1-missed-bus.svg)
+*What they do at each step, and what hurts (in red).*
 
-The class then collected four pain areas: finding urgent alternatives, high last-minute fares with few seats, not knowing whether you will catch the bus, and the experience after taking an alternative (the narration for this fourth one is incomplete). A class vote put accurate tracking, meaning prevention, first, labelled P0, and recovery second. The instructor warned against calling everything P0. The vote was an exercise, because there were no real customers or business stakeholders in the room. Real choices come from customer evidence, data and business priorities.
+Every pain point turns into a question: "How might we show the next options at once, before they open another app?"
 
-Someone asked why you cannot just add every useful non-goal. The answer was limited people, time and decision capacity. His example assumed four engineers at fifty lakh rupees a year each, which is two crore. Losing four of twelve months to scope debate burns about a third of that, roughly sixty-six lakh. These are hypothetical teaching inputs, not real salary data.
+Arun also used the **pirate funnel (AARRR)**, which describes how someone becomes a loyal customer: awareness, acquisition, activation, retention, referral, revenue. On Blinkit, you see an advert, create an account, place a first order, order again, then tell a friend.
 
-**Remember:** a PRD must say which problem and which boundaries are current, so write the scope change down instead of letting it slip in.
+### Part 5: rank the pains
 
-### Choosing features and measuring them
+| Level | Meaning | The class chose |
+|---|---|---|
+| P0 | Must have. Without it we lose people | "I can't tell if I'll miss my bus" |
+| P1 | Good to have | "I can't see other ways to travel" |
+| P2 | Maybe | "Last-minute seats are few and costly" |
+| P3 | Can live without it | Trouble after booking the other trip |
 
-The brainstorm gave GPS tracking, a "Bus Catcher" score, a Journey Mapper, a chatbot called Redbot, and an ETA calculator. The Bus Catcher idea used values like 100 for "will catch", below 50 for "may miss" and 10 for "already gone". Those were illustrative, not a calibrated model. Features were rated on customer impact (1 low, 5 high) and a second axis the class called effort but defined as ease: 1 difficult, 5 easy. A high number on that axis means easy, not more effort. GPS (ease 5) and ETA (ease 4) were selected. The instructor challenged the idea that a chatbot is simple, since it must handle unexpected questions. No engineering estimate was made.
+One student marked three things as P0. Arun said that in an interview it would show you can't decide.
 
-The North Star for the feature was the percentage of people who used GPS/ETA and caught the bus. The wording switched between people and trips, so a real plan must pick one unit and denominator first. L1 measures contribute directly (the shape of usage, misses despite use, trips where tracking was unavailable). L2 measures still matter but contribute less directly. A counter metric watches for a harmful side effect. For RedBus the class named booking cancellations and GPS/ETA failure.
+Notice what won. The biggest pain wasn't finding another bus. It was not missing the first one.
 
-The other examples were teaching choices, not official company metrics: Amazon revenue as orders times average order value, Meta engagement, a course's placement outcome, and an airline's on-time arrival. The point on education was that the promised result is getting the intended job, not joining a class or leaving a rating. Ratings are subjective, so they explain problems but should not be the only primary measure.
+**Remember:** if it's everyone's baby, it's no one's baby.
 
-![Outcomes, direct drivers, supporting measures and failure checks](images/class12-03-metrics.png)
-*A good primary result needs supporting evidence and a counter measure beside it.*
+### Part 6: choose features
 
-```mermaid
-flowchart TB
- N[North Star: catch bus after GPS/ETA use] --> L1[Direct supporting measures]
- L1 --> L2[Other useful measures]
- N --> C[Counter: cancellation and feature failure]
-```
+Give each idea two scores: how much it helps, and how easy it is to build.
 
-**Remember:** measure the promised result, then watch whether improving it damages something else.
+![Ideas by impact and ease](images/fig-2-impact-ease.svg)
+*Placed roughly as the class voted. GPS tracking and arrival time went ahead.*
 
-### Data flow and risks
+If another PM wants a different idea, don't argue louder. Bring data, customer comments and a leader who supports it.
 
-The first ChatGPT data-flow request stalled, so the instructor used DiagramGPT. He described what to draw, picked the participants (bus operators, GPS-equipped buses, location input, the ETA service and passengers) and the tool asked follow-up questions. Inputs were current location, route and stops, distance, historical travel, traffic and scheduled departures. Outputs went to the passenger app, an operator dashboard and notifications. If location data is missing, late or wrong, the user should be warned that the estimate may be unreliable.
+### Part 7: how you'll know it worked
 
-![Input, storage, calculation and a limited output](images/class12-04-dataflow.png)
-*A reliability question sits between calculating an ETA and showing it.*
+![A metric tree](images/fig-3-metric-tree.svg)
+*Built on the class example. Battery complaints are my addition.*
 
-The case risks were dependence on a Google maps and GPS service, and users refusing location permission. The proposed fixes were storing offline maps and a banner explaining that location needs to be on. Neither was demonstrated, and offline maps alone cannot replace live vehicle location. User stories, epics and acceptance criteria were left for later sprint classes.
+A **north star** is the one number that shows the business is healthy. His test: if all your family's savings were in this company, which number would you watch?
 
-A concept note explores whether an idea is worth pursuing, and a one-pager is a short proposal for discussion and approval. The class allowed about one to two pages for each and five to twenty for a detailed PRD. That is the class's guidance, not a universal standard.
+| Company | North star from class |
+|---|---|
+| Amazon | Revenue: orders × average order value |
+| Meta | Engagement: daily users and time spent |
+| IndiGo | Flights that arrive on time |
+| Masai | Students who get the job they wanted |
 
-**Remember:** show what happens when data is unreliable, not just the successful path.
+Why not "number of students who joined"? That's an **output**. The job is the **outcome**.
 
-### Stakeholders, power and interest
+Star ratings make weak main numbers. He's had "best teacher ever" with 3 out of 5. You can't act on that without asking.
 
-A stakeholder is anyone who can affect the product or be affected by it. Internal ones include engineering, design, QA, leadership, marketing, sales, support, analytics, finance and legal. External ones include customers, partners, vendors, regulators and investors. The deck used the PhonePe UPI Lite launch as an illustration of how many parties must see the same plan. These are slide summaries, not verified project histories.
+**Remember:** a feature without a counter metric can do harm while its main number looks great.
 
-Misalignment is a chain: product defines something, engineering reads it differently, design builds a second version, marketing promises extra and support knows nothing. Delay, rework and lost trust follow.
+### Part 8: data flow
 
-Power is influence over the outcome; interest is involvement in this product. High power and high interest means manage closely. High power and low interest means keep satisfied. Low power and high interest means keep informed. Low power and low interest means monitor. These are communication choices, not a ranking of people, and a job title does not fix the position. The live discussion rated compliance interest low and designer power low where the slide said medium, so map each project afresh.
+This shows engineers what moves where. The most useful box is the one people forget: what happens when it fails.
 
-![The four communication approaches in the power-interest matrix](images/class12-05-power-interest.png)
-*Low day-to-day interest can sit next to a power to block a release.*
+![Data flow for bus arrival time](images/fig-4-data-flow.svg)
+*Made in class with an AI diagram tool (DiagramGPT), redrawn here.*
 
-The instructor warned against managing every detail yourself: set expected outcomes and dates, agree owners and ask for early warnings when work slips. He still recommended daily contact with engineering and regular design and marketing reviews.
+### Part 9: risks
 
-**Remember:** pick the information and the rhythm to fit the dependency and the decision.
+| Risk | What we'll do |
+|---|---|
+| Google Maps service is down | Use maps saved on the phone |
+| People don't share their location | Explain in one line what they get in return |
 
-### RACI and launch readiness
+### Short papers before the long one
 
-Responsible does the work. Accountable owns the final outcome. Consulted gives input before a decision. Informed gets updates. The point is that the PM does not own every specialist task.
+A **concept note** or **one-pager** comes first: one or two pages on the problem, the market and why it's worth solving. Leaders say yes or no. About 1 in 10 becomes a full PRD at Microsoft, he said. The PRD can then run to 5 to 20 pages.
 
-![RACI makes four different relationships to work visible](images/class12-06-raci.png)
-*Doing the work and owning its result are different roles.*
+### People: power and interest
 
-```mermaid
-flowchart LR
- T[Activity] --> R[Responsible: performs]
- T --> A[Accountable: owns outcome]
- T --> C[Consulted: gives input]
- T --> I[Informed: receives update]
-```
+![Power and interest grid](images/fig-5-power-interest.svg)
+*Power: can they stop or help it? Interest: do they care about it?*
 
-The live narration briefly swapped doing and owning (calling the manager responsible and the coder accountable), then corrected itself. The deck's AutoPay example table also leaves some rows without a clear doer or owner. Treat it as a teaching sketch and confirm real assignments for a real project. In the class's reading, the PM is responsible and accountable for requirements, consulted on design, and accountable for the launch with engineering and marketing doing the work.
+Update your leaders once a week, even when all is well. And don't manage designers and testers day by day. Agree on dates, then ask them to tell you if something slips.
 
-**Remember:** name the task, then agree the owner and contributors, because a RACI letter does not do the work.
+### Who does what: RACI
+
+| Letter | Meaning | How many people |
+|---|---|---|
+| **R**esponsible | Does the work | One or more |
+| **A**ccountable | Owns the result. Answers if it fails | Exactly one |
+| **C**onsulted | Is asked before it's decided | A few |
+| **I**nformed | Is told afterwards | Anyone affected |
+
+| Task | PM | Engineering | Design | Marketing |
+|---|---|---|---|---|
+| Write the PRD | A, R | C | C | I |
+| Write the code | C | A, R | I | I |
+| Final screens | C | C | A, R | I |
+| Launch | A | R | C | R |
+
+**A correction.** For coding, the class said the engineering manager is responsible and the person writing the code is accountable. It's the other way round: the coder does the work (R), and the manager answers for it (A).
+
+**Remember:** "I'm accountable, you're responsible" offends nobody and makes things clear.
 
 ## Worked example
 
-The AutoPay case from the deck shows what a missing alignment costs. It is a teaching case, not a verified PhonePe incident.
+### Why say no to good ideas
 
-| Stage | What went wrong | Preventive action |
-|---|---|---|
-| Product defines scope | Scope not explained the same way to everyone | Walk through the PRD and agree the boundary |
-| Engineering builds | Monthly payments only, while product expected weekly and monthly | Review requirements and acceptance criteria together first |
-| Design | Pause and cancel not clearly explained | Product and design review before final UX |
-| Marketing | "Never miss a bill" message though some billers unsupported | Share final MVP scope and approve the message |
-| Support | No training on setup, cancellation or failure | Train and write FAQs before release |
-| Customers | Conflicting answers reduce trust | Make sure every customer-facing team is ready |
+A student asked: if a non-goal would also help us, why not do it? Arun did the sum.
 
-Applied to car loans: say your team adds a new instant-approval check for new-car loans. Credit writes the rule, IT builds it, the dealer team promises "same-day approval for every file", and branch staff are never trained on what happens when the bureau check fails. That is the AutoPay chain with different names. Prevent it by agreeing scope, reviewing acceptance conditions with IT, approving the dealer message against the actual scope, and training branches before the day it goes live.
+1. Four engineers at ₹50 lakh a year cost ₹2 crore.
+2. Ask them for eight features and the team spends four months arguing.
+3. That's a third of the year: about ₹66 lakh spent on talk.
+4. With two clear features, that money goes into building.
+
+**Applied to car loans** (my example). The feature is a promised payment date for the buyer. *North star:* share of loans paid on the promised date. *L1:* loans given a date, files complete the first time. *Counter:* loans that go bad early, because speed must not lower quality. *Power and interest:* the credit head and compliance come first, long before the design is ready.
 
 ## Frameworks to reuse
 
-Power and interest plan, one row per stakeholder:
+### Second page of a PRD
 
-| Stakeholder | Role | Power / interest | PM action |
-|---|---|---|---|
-| (example from slide) VP Product | Roadmap approval | High / high | Weekly review |
-| Engineering manager | Deliver feature | High / high | Daily collaboration |
-| Compliance | Approval | High / medium | Consult early |
-| Support | Customer readiness | Low / high | Product training |
-
-Communication plan from the deck: leadership weekly through an executive summary, engineering daily by stand-up or Slack, design twice a week in a design review, marketing weekly in planning, support before launch with a training session, analytics at sprint planning by dashboard review.
-
-Blank RACI: Activity [ ] · Deliverable [ ] · R [ ] · A [ ] · C [ ] · I [ ] · open gap [ ].
-
-Launch readiness checklist from the deck: product (PRD approved, requirements final, acceptance criteria complete); engineering (development done, critical bugs fixed, performance validated); leadership (risks communicated, approval received, success measures agreed); business (campaign ready, support trained, FAQs written, dashboards set up). Passing it does not guarantee success.
-
-Data-flow template: actors, inputs, storage, processing, output, failure path, open technical design. The GPS/ETA example fills it in as above.
+| Part | Fill this in |
+|---|---|
+| Journey | Step ___, feeling ___, pain ___ |
+| Top pain (only one P0) | ___ |
+| Features, scored 1 to 5 | ___: helps ___, easy ___ |
+| North star, L1, counter | ___ / ___ / ___ |
+| If the data fails | We show ___ |
+| Risk and answer | ___ → ___ |
 
 ## Self-test
 
-1. What scope change happened in the RedBus exercise?
-2. Why is not every pain point P0?
-3. On the second feature axis a score of 5 means: greatest effort, easiest, or strongest proof?
-4. How does a North Star differ from a counter metric?
-5. Compliance has little daily involvement but can block the release. Which matrix approach fits, and what would be the mistake?
+1. Why should there be only one P0?
+2. What is a counter metric? Give one for Amazon.
+3. Which box is most often missing in a data flow?
+4. Compliance has high power and low interest. How do you work with them?
+5. In RACI, who is accountable for a launch, and who is responsible?
 
-**Answers**
+### Answers
 
-1. Recovery after a missed bus became prevention through GPS and ETA. Update the boundaries instead of quietly merging both.
-2. Capacity is limited, so choices must come from customer evidence and business value.
-3. Easiest. The axis runs from 1 difficult to 5 easy.
-4. The North Star is the main intended result; a counter metric watches for harm or failure.
-5. Keep satisfied and consult early. The mistake is ignoring them because their interest is low.
+1. It forces a decision. Three "top" problems means nobody chose.
+2. A number that warns you of harm, such as returns or cancelled orders.
+3. What happens when something fails or the data is old.
+4. Keep them satisfied: bring them in early and get their yes before you build.
+5. The PM is accountable. Engineering and marketing are responsible.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Finish at least two PRDs: one written by you, one with the shared prompt.
+- Draw customer journeys and data flows for five or six products, for practice.
 
-Create customer journeys, PRDs and data-flow diagrams for portfolio and LinkedIn practice. The strongest instruction was to complete at least two PRDs, one written yourself and one generated with the shared prompt, for any product or feature. The instructor also suggested practising journeys across five or six products and sharing them regularly. His named examples were Spotify, Swiggy and JioHotstar. Give diagrams clear names. No submission deadline or grading rubric was given. An evaluation was mentioned for the following day, but the instructor did not know the rules, so ask the programme coordinator. A readiness checklist was previewed for the next class.
+My two PRDs are UPI Recover and HDFC Xpress Assist. The journeys cover Spotify, Swiggy and cercit.

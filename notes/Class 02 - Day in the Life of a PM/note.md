@@ -1,144 +1,137 @@
-# Class 02: Day in the life of a PM
-16 July 2026 · Arun Nandewal, with Rohit Roy teaching the first half · Portal title: Academic Session 2, "A Day in the Life: The PM's Toolkit"
+# Class 02: A day in the life of a PM
+
+16 July 2026 · Rohit Roy (J.P. Morgan) and Arun Nandewal (Microsoft) · Portal title: "A Day in the Life: The PM's Toolkit"
 
 ## The class in one minute
-- A PM follows a problem from discovery through strategy, requirements, delivery, launch and improvement, and backend work such as document migration counts as product work.
-- Interviews, reviews, surveys, support tickets and watching people use the product give the evidence. A complaint is a symptom, so find the cause before choosing a fix.
-- A PRD (product requirements document) lists the problem, user, workflow, success measure and scope, so teams agree on what is being built and what is not.
-- There is no single PM timetable. A discovery day, a strategy day, a definition day, a launch day and a crisis day each need different attention.
-- A good day starts with three chosen outcomes, purposeful meetings, decisions backed by evidence, and risks raised early.
+
+- A PM works out what to build, why, and how to tell if it worked. Then they get other teams to build it.
+- Nobody hands you a feature on day one. You get a problem and find your way to a feature.
+- No two days are alike. Some go to customers, some to planning, some to a launch that is going wrong.
+- Users will do things you never planned for. Good PMs think about that before release.
+- Pick three things to finish each day, or meetings and messages will pick for you.
 
 ## Core ideas
 
-### The PM cycle, and work users never see
-The class showed the PM's work as a loop: discover customer problems, choose a strategy and define scope, build, test and launch, then measure and improve. Measures and complaints after launch send you back to discovery. **Stakeholders** are the people or teams whose needs, work or decisions affect the product, and the PM keeps them aligned.
+### What the job is
 
-![Four connected parts of PM work](images/class02-01-pm-cycle.png)
-*Launch feeds learning. It does not end the PM's responsibility.*
+Rohit's version has four questions: what are you delivering, why, how, and how is it doing after delivery?
 
-```mermaid
-flowchart LR
- A["Discover problems"] --> B["Choose strategy and define scope"]
- B --> C["Build, test, launch"]
- C --> D["Measure and improve"]
- D --> A
-```
+It isn't always a screen that customers see. One of his projects moved a couple of million customer documents from a 15-year-old system to a new one. No user would notice. Still, he had to plan by country, because some don't let customer data leave, and by type of customer. It could never be moved in one go.
 
-Rohit Roy opened with his corporate and investment banking work at J.P. Morgan. **B2B** means business-to-business (the product serves a business or its workers). **B2C** means business-to-consumer. Banking has plenty of B2B work no customer sees: a client submits documents to open an account or get a credit card, and the bank must capture and route that information. A PM may own that internal workflow, not the front screen. His second case was moving documents off an old platform. He used two million documents as an illustration (he began with two to three million), split by geography, business segment and constraint, with China needing a different approach. The work was planned in migration windows.
+![Six stages of the product cycle](images/fig-1-product-cycle.svg)
+*Rohit's example from work on selling ACs online: the sale was easy, fitting the AC was the real product.*
 
-**Remember:** backend work is product work when it supports a user or business outcome.
+**Remember:** start with the problem you were given, not the feature you'd like to build.
 
-### Listening to customers and finding the pain point
-Surveys, reviews, interviews and support tickets show where people struggle. **CSAT** is customer satisfaction measured by questionnaire. For a US launch with weak adoption, the team phoned users for fifteen to twenty minutes each and watched where they got stuck. A review suggests a problem; a conversation explains it.
+### Finding the real problem
 
-A **pain point** is a difficulty met while trying to finish a task. The PhonePe example separates two failures that could both be filed as "payment doesn't work": the login OTP (one-time password) never arrives, versus the QR scan fails because camera permission was refused. Place each difficulty inside the flow instead of lumping complaints together. Even a B2B internal tool has users who raise tickets.
+- **Look for the pattern.** If 4,900 of 5,000 complaints are about payments, you know where to dig. Then ask which payments: credit card, debit card or UPI? Is it your fault or the payment partner's?
+- **Talk to people.** After a slow launch in the US, Rohit's team set up 15 to 20 minute calls. Users were stuck at one step and had no idea what to do next.
+- **Read what they write.** Reviews, surveys and support tickets are free research. Arun's team at Microsoft reads user requests every morning.
 
-**Remember:** record where the task stops, then investigate why.
+A **job to be done** is the goal the user came with. People open Excel with data and want to know what it means. The formula is only a way to get there.
 
-### Strategy, cost and working with design and engineering
-**Product strategy** is the direction that decides what to build to serve the business goal. The thought experiment: WhatsApp is told to earn money from its users. That is a goal; a payments feature is only one way to meet it. The arithmetic of one billion users at one rupee each gives one billion rupees, but it assumes everyone pays and ignores cost. It is a teaching number, not a forecast.
+**Remember:** a complaint tells you where it hurts. You still have to find out why.
 
-Cost is a product decision. A billion-dollar feature may simply not be affordable and stays in the backlog (the list of work waiting to be chosen). The same goes for AI models: a cheaper, faster model that answers the basic questions may be enough. The UPI illustration asked what happens if a free payment suddenly cost two rupees, since price and local availability change behaviour.
+### Working with everyone else
 
-The house analogy covered the rest. Describing rooms on an empty plot leaves everyone imagining a different building. A sketch (a **prototype**, an early representation of a feature) makes feedback specific. Engineers are the builders. **Scope** is the agreed boundary of the work, and a **technical tradeoff** is a compromise forced by a constraint, such as an integration that is hard because the other product has no **API** (an interface that lets software systems talk to each other). The contractor example: a four-month promise against an eight-month estimate teaches dependencies and negotiation, not an estimation rule. Success is tracked with **KPIs** (key performance indicators) on a **dashboard**, a shared view of what is happening.
+Rohit explained the PM's place by comparing it to getting a house built.
 
-**Remember:** a good feature needs user value, a business purpose and an affordable way to run.
+![House building compared with product building](images/fig-2-house.svg)
+*The drawing matters because half the people in the room picture something else until they see it.*
 
-### The PRD, personas and Jobs to Be Done
-The class named five essentials of a PRD: problem, persona, pain point, workflow and success metric. Teams read it, ask questions and give **sign-off**, meaning agreement that it explains the work well enough to proceed. A useful test is to hand a draft to someone outside the team. If they cannot say what the idea is, why it matters and who benefits, simplify it.
+The **PRD** (product requirement document) holds it together. It says what the problem is, who has it, and what will and won't be built. If you launch with three AC brands and someone expected all of them, the PRD settles it. Arun calls it a love letter to your engineers and testers. His test is to give it to someone outside work. If they don't follow it, the team won't either.
 
-A **persona** describes the kind of user a product serves. The Myntra contrast was a seventy-two-year-old man in a tier-three town against a twenty-one-year-old working woman in a tier-one city. It is a simplified contrast, and demographic labels alone do not decide needs.
+**Remember:** if engineers come back more than three times to ask what you meant, the requirement wasn't clear.
 
-**Jobs to Be Done** (JTBD) asks what outcome the user wants. At Microsoft, invited users show how they use Excel. People do not want formulas for their own sake; they want insight from their data. Pivot tables, formulas and asking AI to analyse the data are different means to the same job. Ask what would count as the job being done.
+### What fills the days
 
-**Remember:** write the PRD so a stranger can repeat the problem and scope back to you.
+![Four kinds of PM day](images/fig-3-four-days.svg)
+*Most days are a mix, but one of these usually takes the biggest share.*
 
-### Different kinds of PM day
-Which type of day you get follows the product's stage. A **customer discovery day** is for listening and watching (the speaker gave seventy to eighty percent as one example, not a rule). A **strategy and roadmap day** ties budgets and leadership goals to plans; the class used hypothetical budgets of fifty crore for Excel, one hundred crore for Windows and thirty crore for PowerPoint. A **product definition day** turns a known need into a proposal. For the food-subscription case, the current journey is search restaurant, pick a dish, add to cart, pay, and a subscription changes the screens and raises questions such as how to show savings.
+On launch day, the first question typed into Excel's Copilot had nothing to do with Excel, and other people asked for recipes and concert tickets. The crisis version of that day is worse. He recalled a friend at Paytm who woke up to news of a central bank order. My note: the RBI placed those curbs on Paytm Payments Bank on 31 January 2024. The class gave an earlier date and called it a licence ban.
 
-Launch days and crisis days also exist. A launch reveals behaviour nobody planned for: users of Microsoft 365 Copilot for Excel asked for an executive's phone number, a recipe and concert bookings. **Happy path** is the expected successful route, and **edge cases** are the unusual conditions that expose gaps. Stories on PhonePe, Paytm, a food-ordering app's payment check and replacement QR codes made the same point: validate the right thing (the correct amount was paid, not just that a payment happened) and ask how a feature might be misused. These stories were told from memory, and the folder holds no incident records for them.
+### Users will break it
 
-| Stage | Common day type | Focus |
-|---|---|---|
-| Discovery | Customer discovery | Understand problems, test assumptions |
-| Ideation | Strategy and roadmap | Find opportunities, prioritise |
-| Planning | PRD and definition | Define requirements |
-| Development | Sprint execution | Support engineering, unblock |
-| Testing | Analytics and experiments | Check quality and early results |
-| Launch | Launch | Smooth rollout, watch adoption |
-| Growth | Analytics and experiments | Engagement and retention |
-| Production issues | Firefighting | Fix, restore trust |
+The path where everything goes right is called the **happy path**. Arun wants you to break apps you use and ask why each odd rule exists. Why does a payment app limit your first payment to a new person?
 
-*Stage table from the Nayan sample portfolio image shown in class.*
+![Three ways people broke a product](images/fig-4-edge-cases.svg)
+*Stories told in class about Domino's, UPI Lite and shop QR codes. I haven't checked them.*
 
-**Remember:** the day's emphasis follows the work. No timetable fits every PM.
+Should the PM be fired for these losses? The class was split. Nobody ships a product without bugs, so aim to catch the costly ones first.
 
-### Protecting a good day
-Reading messages and reacting all day is a warning sign. Start with three outcomes chosen for the customer, the product and the business. Meetings need an agenda and a reason for you to be there. The speaker rejected the "mini-CEO" picture of a PM. You serve customer needs and use **influence without authority**, persuading people who do not report to you, with evidence. When saying no to a request, name the measure you own (an **OKR**, objective and key results, is a goal with outcomes that show progress) and show the data. Do not rely on emotion or fear that a rival will build it.
+**Remember:** for every step, ask what happens if someone does it wrong, or on purpose.
 
-When an incident hits, find what is broken, bring in engineering and the right owner, and admit what you do not know before promising a fix. Keep a refreshed dashboard for leadership's repeated questions and one central place for updates. Do not rebuild the roadmap overnight because a competitor shipped something or AI is fashionable, and also do not stop learning: the class suggested at least half an hour a day on products, competitors and technology, and reading one favourite app's "What's New" entry each week.
+### Protecting your time
 
-```mermaid
-flowchart TD
- A["Choose top three outcomes"] --> B["Use purposeful meetings"]
- B --> C["Keep dashboards and updates ready"]
- C --> D["Investigate interruptions, involve owners"]
- D --> A
-```
+![What to do when something urgent lands](images/fig-5-interruptions.svg)
+*Most interruptions fall into one of these four.*
 
-**Remember:** choose the outcome first, then judge each request against it.
+| A good day | A bad day |
+|---|---|
+| You know your top three tasks before you start | You answer messages until evening |
+| Every meeting has a purpose, and you turn some down | Calls every half hour with no result |
+| Decisions come from what customers do | Decisions come from one person's opinion |
+| You warn people about a risk early | They find out after it breaks |
+
+To say no, bring data and leave emotion out of it. And ask for help early. Arun spent two years thinking it would make him look foolish.
+
+**Remember:** choose which meetings to skip as carefully as which to attend.
 
 ## Worked example
-**AC purchase through installation.**
-1. Frame the task as buying an AC and getting it installed, which is wider than a product listing.
-2. Trace the handoffs: the customer buys, the manufacturer receives a request, an installer must visit, and availability must be agreed.
-3. Set the first scope in the PRD: Voltas, LG and Samsung only, so nobody assumes every brand in India.
-4. Build in sprints (short planned work periods) and launch to production, the live environment customers use.
-5. Follow sales, but account for season and region before judging weak numbers.
-6. Fix failures, and roll back a bad release if needed.
 
-![AC customer journey and installation handoffs](images/class02-03-ac-journey.png)
-*The customer's task continues after payment.*
+### WhatsApp has a billion users. Now what?
 
-The discovery side of the payments case: imagine five thousand complaints, four thousand nine hundred about payment failure. That shows a theme, not a cause. Split failures by credit card, debit card and UPI, and check whether a provider such as Razorpay is involved. That is **root cause analysis**.
+1. **Goal from the top:** the company already has the users. Now it wants to earn from them.
+2. **Easy answer:** charge everyone ₹1. With a billion users, that's a billion rupees.
+3. **The snag:** Indians took to UPI because it's free. Charge ₹2 a payment and many would stop.
+4. **So look around:** who else earns from a large free user base, and how?
+5. **Check the cost:** an idea that costs more to build than it brings in goes back on the shelf.
+6. **Pick a number to watch:** the one that shows if the plan is working.
 
-**Applied to car loans.** A new-car loan has the same long tail after the "sign" screen: dealer invoice, insurance, registration, disbursal. A PRD for a first release might cover two OEMs and salaried applicants only, written down so a dealer does not assume everyone is covered. If complaints say "approval is slow", split them by document upload, bureau pull and manual review before touching the form. This illustration is mine, not from class.
+**Applied to car loans** (my example). Say many customers drop out after they're asked for documents. A discovery day means sitting with a dealer and a few customers to see which document stops them. The edge case might be a self-employed buyer with no salary slip. The number to watch is how many complete their documents on the first try.
 
 ## Frameworks to reuse
 
-**Problem-to-release worksheet:** problem __ · evidence __ · affected user __ · desired outcome __ · scope in __ · scope out __ · workflow or prototype __ · engineering constraints __ · dependencies __ · success metric __ · release communication __ · learning after launch __.
+### Words used in the class
 
-**PRD clarity check**
-
-| Prompt | Class example |
+| Word | Plain meaning |
 |---|---|
-| What problem? | Add a subscription to a food-ordering journey |
-| Which persona? | People with the food habits discussed |
-| Current workflow? | Search restaurant, dish, cart, payment |
-| Changed workflow? | Add subscription, explain savings |
-| Success measure? | Required, but no target was given |
-| Agreement? | Read, clarify, sign-off |
+| North star metric | The one number that best shows customers get value |
+| KPI | Key performance indicator: a number you track regularly |
+| OKR | Objective and key results: a goal, and the numbers that prove you got there |
+| Persona | A picture of the typical user you're building for |
+| Scope | What is included this time, and what isn't |
+| Tech debt | Old code you put off fixing until it slows you down |
 
-These layouts are study aids built from the class, not instructor handouts.
+### Start-of-day card
+
+Today's three: ___, ___, ___. A meeting I can skip: ___. A risk to raise today: ___. A customer comment I read: ___.
+
+### Weekly habit
+
+Open the app store page of one product you like and read "What's new". Ask why they built it. Interviewers often ask about your favourite product.
 
 ## Self-test
-1. Why is backend document migration product work?
-2. Which describes the Excel user's job: (A) type formulas, (B) get useful insights, (C) attend a roadmap meeting?
-3. Name the five PRD items from the explanation.
-4. True or false: every PM spends the same share of the day on discovery.
-5. Your PRD covers three AC brands but a stakeholder expects every brand. What do you do?
 
-**Answers**
-1. It supports a user or business outcome and needs constraints, coordination and success measures.
-2. B. Formulas are only a means.
-3. Problem, persona, pain point, workflow, success metric.
-4. False. The product's stage and the type of day change the emphasis.
-5. Return to the written launch boundary, reconfirm it, and clarify what expanding it would take.
+1. What did the document move show about a PM's work?
+2. Most complaints are about failed payments. What do you ask next?
+3. What is the happy path, and why isn't it enough?
+4. A rival launches a feature. What do you do first?
+5. How do you turn down a request without upsetting people?
+
+### Answers
+
+1. The work can be invisible to users and still need careful planning.
+2. Which kind of payment is failing, for whom, and where the fault lies.
+3. The route where all goes well. Real users make mistakes, and some cheat.
+4. Check it against your own customers and plan before you copy it.
+5. Show the data and which number you're trying to move. Keep emotion out.
 
 ## Homework from this class
-Sameer's to do. These are not done for you.
 
-- Make a "day in the life" image for a favourite company or product. Attach the supplied example images (Zomato, Microsoft, J.P. Morgan Chase) to ChatGPT and ask for a similar one for a PM at your chosen company. Cover company context, PM goals, the work, teams and challenges.
-- The recording asks students to post it on LinkedIn and tag Arun, Rohit and Masai. No due date or LMS submission was stated.
-- Keep one folder, week by week and class by class, with images, notes and later practical documents, for the future GitHub portfolio. A one- or two-page learning explanation each week was suggested.
-- Check the generated image yourself. The Salini sample shown in class has overlapping time slots and a duration that does not match its interval, which is a reminder that generated work needs checking.
+- Make a "day in the life of a PM" image for a company you like, using the Zomato, Microsoft and J.P. Morgan examples. Post it on LinkedIn.
+- Keep one folder for the course, week by week. It becomes your portfolio later.
+
+![My homework: a day in the life of a PM at CARS24](images/my-homework-cars24.jpg)
+*My homework, made with ChatGPT: a PM's day at CARS24.*

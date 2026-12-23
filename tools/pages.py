@@ -4,7 +4,7 @@ import os
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = open(os.path.join(SITE, "tools", "head.html"), encoding="utf-8").read()
-V = "6"
+V = "7"
 MARKED = '<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>'
 MERMAID = '<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>'
 
@@ -62,7 +62,7 @@ page("index.html", "Masai Classes", """
     <span class="eyebrow"><span class="live-dot"></span>IIT Roorkee × Masai · Future-Ready PM with Applied AI</span>
     <h1>Product management, <em class="serif">class by class</em>.</h1>
     <p class="hero-subtitle">Every class, what I took from it, and what I built with it.</p>
-    <p class="hero-intro">I work in vehicle finance and I'm moving into product. This is my course roadmap: 43 class sessions and 6 workshops, a short readable note for each, the assignments I've finished and the projects they turned into.</p>
+    <p class="hero-intro">I work in vehicle finance and I'm moving into product. This is my course roadmap: 43 class sessions and 6 workshops, a short note with drawings for each, the assignments I've finished and the projects they turned into.</p>
     <div class="hero-actions"><a class="button" href="roadmap.html">See the roadmap <span aria-hidden="true">→</span></a><a class="button secondary" href="projects.html">What I built</a></div>
   </div>
   <aside class="hero-journey" aria-label="Course modules">
@@ -70,14 +70,14 @@ page("index.html", "Masai Classes", """
     <ol class="journey-list" id="journey"></ol>
   </aside>
 </section>
+<section class="section wrap">
+  <div class="section-heading"><div><span class="eyebrow">Latest</span><h2>Most recent classes</h2></div><a class="text-link" href="roadmap.html">Full roadmap →</a></div>
+  <ol class="rail" id="latest"></ol>
+</section>
 <section class="wrap"><div class="stats" id="stats"></div></section>
 <section class="section wrap">
   <div class="section-heading"><div><span class="eyebrow">Hands-on</span><h2>What I built while learning</h2></div><a class="text-link" href="projects.html">All projects →</a></div>
   <div class="card-grid" id="featured"></div>
-</section>
-<section class="section wrap">
-  <div class="section-heading"><div><span class="eyebrow">Latest</span><h2>Most recent classes</h2></div><a class="text-link" href="roadmap.html">Full roadmap →</a></div>
-  <ol class="rail" id="latest"></ol>
 </section>
 """, """
 loadData().then(({ modules, classes }) => {
@@ -110,8 +110,8 @@ function cardHTML(p) {
 
 # ---------- roadmap ----------
 page("roadmap.html", "Roadmap · Masai Classes", """
-<section class="page-intro wrap"><span class="eyebrow">Roadmap</span><h1>Every class, in order.</h1>
-  <p class="lede">Grouped by the module each exam covers. Class numbers are the portal's Academic Session numbers. Open any class for a 4–5 page note with diagrams and a PDF.</p></section>
+<section class="page-intro wrap"><span class="eyebrow">Roadmap</span><h1>Every class, newest first.</h1>
+  <p class="lede">Grouped by the module each exam covers. Class numbers are the portal's Academic Session numbers. Each class has a short note with drawings, corrections, a self-test and a PDF.</p></section>
 <div class="wrap"><div class="controls"><div class="filter-buttons" id="f">
   <button data-f="all" aria-pressed="true">All</button><button data-f="1" aria-pressed="false">Module 1</button><button data-f="2" aria-pressed="false">Module 2</button>
   <button data-f="3" aria-pressed="false">Module 3</button><button data-f="4" aria-pressed="false">Module 4</button><button data-f="5" aria-pressed="false">Module 5</button><button data-f="6" aria-pressed="false">Module 6</button><button data-f="w" aria-pressed="false">Workshops</button></div>
@@ -122,13 +122,13 @@ loadData().then(({ modules, classes }) => {
   const box = document.getElementById('roadmap');
   const draw = f => {
     let shown = 0;
-    box.innerHTML = modules.filter(m => f === 'all' || f === 'w' || String(m.id) === f).map(m => {
+    box.innerHTML = [...modules].reverse().filter(m => f === 'all' || f === 'w' || String(m.id) === f).map(m => {
       const list = classes.filter(c => c.module === m.id && (f !== 'w' || c.workshop));
       shown += list.length;
       if (!list.length) return '';
-      const rows = list.map(c => `<li><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
+      const rows = [...list].reverse().map(c => `<li><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
       const exam = f === 'w' ? '' : `<li class="exam"><div class="row"><time>${fmtDate(m.exam)}</time><div><div class="k">Exam</div><div class="t">${m.final ? 'Final exam' : `${m.name} evaluation`}</div><div class="d">${m.final ? 'After Module 6' : '90 minutes · objective + subjective · 10% weightage'}</div></div><div class="chips"><span class="chip ${m.exam < today() ? 'good' : 'part'}">${m.exam < today() ? 'Taken' : 'Upcoming'}</span></div></div></li>`;
-      return `<section class="module"><div class="module-head"><h2>${m.name}</h2><span class="meta">${m.label}</span></div><ol class="rail">${rows}${exam}</ol></section>`;
+      return `<section class="module"><div class="module-head"><h2>${m.name}</h2><span class="meta">${m.label}</span></div><ol class="rail">${exam}${rows}</ol></section>`;
     }).join('');
     document.getElementById('count').textContent = `${shown} ${shown === 1 ? 'class' : 'classes'}`;
   };

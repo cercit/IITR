@@ -55,7 +55,8 @@ def render(md, base):
     h = re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>', r'<pre class="mermaid">\1</pre>', h, flags=re.S)
     if base:
         h = re.sub(r'(<img[^>]+src=")(?!https?:|data:|/)([^"]+)"', lambda m: f'{m.group(1)}{base}/{m.group(2)}"', h)
-    return h
+    # wide drawings: on a phone they scroll sideways, so that the words stay readable
+    return re.sub(r'(<img[^>]+\.svg"[^>]*>)', r'<span class="fig" tabindex="0">\1</span>', h)
 
 
 def plain(md):

@@ -1,151 +1,119 @@
-# Workshop: Capstone Introduction and Product Design Practice
-21 December 2026 · Arun Nandewal, with Rohit running the mock interview · Portal title: Capstone Introduction Session
+# Workshop: The capstone, and a design interview
+
+21 December 2026 · Arun Nandewal, with Rohit as the interviewer · Portal title: "Capstone Introduction Session"
 
 ## The class in one minute
 
-- The capstone asks one question: should Swiggy Instamart ship, hold or change its AI shopping assistant after a six-week pilot?
-- The work joins real user tests, a messy pilot dataset and a one-page plan, and ends in a short memo to the head of product.
-- It carries 100 marks and is due on 10 January 2027. Keep the logs of the AI chats you use.
-- A portfolio should prove you can solve a problem, and a reader should reach the point within three clicks.
-- Design questions are won in the pain points: walk through the user's day before suggesting features.
+- The capstone: Swiggy Instamart tried an AI shopping helper for six weeks. Should it ship, hold or change it?
+- You need two proofs: real people, and the pilot's data.
+- **Due on 10 January 2027.** Keep a log of every AI chat you use for it.
+- A portfolio must show in three clicks that you solved a real problem.
+- In a design question, walk through the person's day first. Features come later.
 
 ## Core ideas
 
 ### What the capstone asks
 
-Three teams disagree. Growth says the assistant lifts orders for everyone. Finance says it costs more than it earns. Trust and Safety says it lets down Hindi and Hinglish users and raises cancellations. You test each claim.
+![Capstone](images/fig-1-capstone.svg)
+*The three teams can't all be right. Test each claim.*
 
-```mermaid
-flowchart LR
-  F["Frame<br/>user, hypotheses"] --> R["Test with<br/>5+ real users"]
-  F --> P["Clean and read<br/>pilot data"]
-  R --> C["Reconcile"]
-  P --> C
-  C --> M["Decide, plan<br/>and write memo"]
-```
+![Marks](images/fig-2-marks.svg)
+*From the brief on the course portal.*
 
-| Area | Marks |
-| --- | --- |
-| Frame the problem | 10 |
-| Real-user research | 20 |
-| Pilot data | 22 |
-| AI metrics and golden set | 15 |
-| Next version: PRD, metrics, backlog, economics | 13 |
-| Judgement, memo and answers | 15 |
-| AI log | 5 |
+The data has test accounts, sessions counted twice, two kinds of dates and different spellings. That's on purpose. No code and no difficult statistics are needed.
 
-The data is messy on purpose: test accounts, repeated sessions, two date formats and mixed spellings. No code or significance tests are needed.
+Before you send it: no names or phone numbers of real people, no keys or passwords, and open the link from another account to see that it works.
 
-Arun hopes to have Instamart product leads look at the best three to five submissions and give feedback. He was clear that this isn't a promise of a job.
+### A portfolio that works
 
-**Remember:** the brief wins over anything said from memory. In class he guessed 18 January and a November start; the brief says 10 January and 7 September.
+Five folders: **1** resume and photo · **2** projects · **3** prompts · **4** GitHub links and automations · **5** other interests. One picture and one line for each project.
 
-### What makes a portfolio work
+One story from class: a person was tired of uploading PDFs to strange websites, so they built PDF tools that run on your own laptop. Many people used it, and job offers came. **One small real problem beats ten big descriptions.**
 
-Arun and Rohit looked at several student portfolios and gave the same advice in different words:
+### Design question: "ChatGPT for homemakers"
 
-- Cut the detail. A reader should get to the point in three clicks.
-- Show that you can solve a problem. A fancy site is optional.
-- Keep GitHub active and tidy, because some hiring managers look there first.
-- Arrive with your material sorted, so building the site takes an hour.
+The volunteers went to features at once. The interviewer kept pulling them back:
 
-| Folder | What goes in it |
-| --- | --- |
-| 1 | Resume, LinkedIn PDF, one professional photo |
-| 2 | Projects, as documents and slides |
-| 3 | Prompt library, as PDFs |
-| 4 | 4a: links to GitHub projects. 4b: automations such as n8n workflows |
-| 5 | Other interests, with an image for each |
+1. **What's the goal?** Offer the choices: more users, more use, coming back, or money. *(Coming back.)*
+2. **Who exactly?** *(Meena, 32, two children at school.)*
+3. **What hurts, and how often?**
+4. **What's first?**
 
-Each project also needs one image and a short description.
+![Meena's day](images/fig-3-day.svg)
+*The teacher solved it in five minutes like this, from morning to night.*
 
-Rohit's example was JellyKit, a set of PDF tools that runs on your own device, so files are never uploaded. He said its maker had job offers after it took off. The idea came from an everyday annoyance that many people share.
+First version: "Aaj kya banega?" on the first screen, with voice and photo in any language. For a brand-new product, sort ideas into must, should, could and won't. RICE needs numbers you don't have yet.
 
-**Remember:** one real problem solved beats ten projects described.
+### HEART without freezing
 
-### Product design: start with the person
+Think of what you do in the app in one day. Count it. Then turn each count into a share.
 
-Rohit ran a mock interview: design something like ChatGPT for homemakers. The volunteers went to features quickly, and he kept pulling them back to four questions.
+| For Claude | Count | Share |
+|---|---|---|
+| Happiness | Thumbs up | Good marks, of all marks |
+| Engagement | Questions a day | Daily ÷ monthly users |
+| Adoption | New users | Sign-ups that ask a first question |
+| Retention | Back in week 4 | Of 100 who came in week 1 |
+| Task success | Answers copied or accepted | Of all answers |
 
-1. **What is the business goal?** Offer options: more users, engagement, retention or revenue. Here it was retention.
-2. **Who exactly?** The class settled on Meena, 32, a homemaker with school-age children.
-3. **What hurts, and how often?** Deciding what to cook (three times a day) and homework help (six days a week).
-4. **What goes first?** For a new product use MoSCoW (must, should, could, won't). RICE needs reach data you don't have yet.
+### Corrections
 
-The must-have became "Aaj kya banega?" on the first screen, because a question asked three times a day brings people back. Photo and voice in any language support the homework need.
-
-```mermaid
-flowchart TD
-  G["Goal: retention"] --> U["Meena, 32"]
-  U --> P1["What to cook?<br/>3 times a day"]
-  U --> P2["Homework help<br/>6 days a week"]
-  P1 --> F1["Must: meal idea on<br/>the first screen"]
-  P2 --> F2["Must: photo, voice,<br/>any language"]
-```
-
-Arun then solved it himself in about five minutes by listing her day from morning to night: school bags, house help not turning up, a dull afternoon, homework, an evening out, a diary. Each moment gave a pain point, and he scored each for impact and effort.
-
-**Remember:** spend seven or eight minutes on goal and pain points, and the features follow.
-
-### HEART metrics without freezing
-
-The last drill was HEART metrics (happiness, engagement, adoption, retention, task success) for Claude. Arun's shortcut is to list what a user does each day, then turn each count into a rate.
-
-| | Count | Rate |
-| --- | --- | --- |
-| Happiness | Thumbs up, copies, shares | Share of positive ratings, NPS |
-| Engagement | Daily users, prompts per session | Daily ÷ monthly users |
-| Adoption | New users, first prompt sent | Share of sign-ups who send a prompt |
-| Retention | Users returning in week 4 | Renewal rate |
-| Task success | Answers accepted | Share of tasks finished |
-
-The class left the last two rows mostly open; those cells were filled in for these notes.
-
-**Remember:** a count tells you size, a rate tells you whether it is getting better.
+| Said in class | More exact |
+|---|---|
+| The last day is around 16 to 18 January | The brief says **10 January 2027**. 20 days after 21 December gives the same |
+| You need to build the assistant | The brief doesn't ask for an app. A simple test version helps for the talks with users |
+| The revision class is on 4 November | 4 January 2027 |
 
 ## Worked example
 
-Applied to car loans, using the same method: design an AI assistant for a dealership's finance executive.
+### Same method, my field
 
-- **Goal:** fewer files sent back by the lender.
-- **Person:** Ravi, 28, handles 8–10 loan files a day at a car showroom.
-- **His day:** collects documents in the morning, chases missing bank statements at noon, re-uploads rejected scans in the evening.
-- **Pain:** he learns a document is unreadable only after the lender returns the file, almost daily.
-- **Must:** check each photo as it is taken and say what is missing.
-- **Should:** message the customer with the list.
-- **Metric:** share of files accepted first time.
+**Question:** design an AI helper for the finance person at a car showroom.
+
+- **Goal:** fewer files come back from the lender.
+- **Who:** Ravi, 28. He handles 8 to 10 loan files a day *(made up)*.
+- **His day:** morning: collects papers. Noon: calls customers for missing bank statements. Evening: uploads the rejected scans again.
+- **What hurts most:** he learns only the next day that a scan can't be read. By then the customer is at home.
+- **First version:** check each photo at the moment it's taken. "The name is cut off. Take it again."
+- **Later:** send the customer a list of what's missing.
+- **Main number:** files accepted the first time, of 100.
+- **Must not get worse:** minutes for each file.
+
+That's **applied to car loans** (my example), and it took six short lines before any feature.
 
 ## Frameworks to reuse
 
-| Design question step | Time | Write down |
-| --- | --- | --- |
-| Goal and limits | 2 min | One business goal |
-| Person and their day | 5–6 min | 4–6 moments with a pain in each |
-| Solutions | 8 min | One idea per pain |
-| Priority | 5 min | Impact and effort, then pick one or two |
-| Metrics and risks | 5 min | One main metric, one thing to watch |
+### A design question in 25 minutes
+
+| Minutes | Step | Write down |
+|---|---|---|
+| 2 | Goal and limits | ___ |
+| 6 | One person, their day, a pain at each moment | ___ |
+| 7 | One idea for each pain | ___ |
+| 5 | How often it hurts, how hard it is to build. Pick one or two | ___ |
+| 5 | Main number, one risk, what you'd do next | ___ |
 
 ## Self-test
 
-1. What are the three possible capstone decisions?
-2. Why is MoSCoW a better fit than RICE for a brand-new product?
-3. What goes in portfolio folder 4?
-4. Why was meal planning chosen as the main feature?
-5. How do you turn "number of prompts" into a stronger metric?
+1. What are the three possible answers of the capstone?
+2. When is it due?
+3. Why did cooking win over a Sunday trip?
+4. Why not RICE for a new product?
+5. Turn "number of questions" into a share.
 
 ### Answers
 
-1. Ship, hold or change.
-2. RICE needs reach data, which doesn't exist before launch.
-3. GitHub project links and automation workflows.
-4. It is a problem felt three times a day, which supports retention.
-5. Use a rate, such as prompts per session or growth in prompts per user.
+1. Ship, hold, change.
+2. 10 January 2027.
+3. It comes three times a day, so it brings her back.
+4. You don't know yet how many people it reaches.
+5. Questions in a visit, or the share of users who ask a second one.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Start the capstone. Bring questions on 28 December.
+- Talk to five real shoppers, on different days.
+- Sort the five portfolio folders before 4 January.
+- Practise design questions.
 
-- Start the capstone and bring questions to the one-hour session on 28 December.
-- Speak to at least five real grocery shoppers, spread over several days.
-- Sort portfolio material into the five folders before the 4 January revision class.
-- Practise design and product improvement questions.
+The capstone has its own folder and plan.

@@ -1,167 +1,146 @@
-# Class 16: Mixpanel mastery, events, funnels and retention
+# Class 16: What the app records, and how to read it
 
-4 September 2026 · Arun Nandewal · portal "Academic Session 16 - Workshop: Mixpanel Mastery, Funnels and Retention". The title mentions retention, but this recording does not show a retention report or calculate a retention rate. Mixpanel itself was only previewed; setup was left for later sessions.
+4 September 2026 · Arun Nandewal · Portal title: "Mixpanel Mastery: Funnels & Retention"
 
 ## The class in one minute
 
-- A product journey becomes measurable when important actions are recorded as named events, with extra details called properties. A tool can only analyse what someone captured.
-- Decide what you are counting before you count: an event row, a session (one visit) and a person are three different units.
-- A funnel lists events in the order of the real journey. Sorting alphabetically or by biggest count does not give you that order.
-- Keep onboarding (done once) apart from repeat investing, because they answer different questions about different people.
-- AI can draft an analysis, but the PM must explain the fields, reproduce the numbers and defend the conclusion.
+- Every tap in an app is saved as an **event**, with details about the person, the phone and the product.
+- Some details come free with the tool. The useful ones exist only if the PM asked for them.
+- Join one visit's events together and you can see exactly where that person left.
+- Do that for everyone and you have a **funnel**: how many reach each step.
+- Before trusting any number, ask what it counts: people, visits or taps.
+
+**About the title.** This was the first of three classes. It used only Excel. Mixpanel and retention come next.
 
 ## Core ideas
 
-### Start from a business question, not a column
+### Why PMs need this
 
-The class opened with a practical interview case: Titan, a watch and accessories retailer, had redesigned its product listing page. Discovery improved, yet July revenue was below expectations. A delivery-date experiment had begun in July and support tickets were another thing to check. Saying "page views went up" does not answer why revenue fell. More people may reach the product page while fewer go on to the cart, and the PM has to find which step, which people and which conditions.
+Arun opened with a real hiring task from a watch brand. Its product list page was redesigned, visits went up, but July sales were below plan. Find out why, in four hours, with eight slides.
 
-The assignment asked for a short deck covering data-quality checks, a before-and-after funnel, conversion, average order value, availability, errors and speed, three to five segments, acquisition and first-session cohorts (a cohort is a group with a shared starting condition), an experiment assessment, three priority actions, a mini-PRD and a roadmap. The instructor said a team of three spent about two and a half days on his own version, using Claude. The advice was to judge the scope honestly and say so if you need more time. The actual brief and data files are not saved here.
+It took his team of three about two and a half days. Two lessons from that: ask HR for more time if the task needs it, and don't send half an answer.
 
-A preview from his submission gave June figures read aloud: roughly 6,918 sessions, 4,900 reaching a listing, 1,700 a product page, 484 add-to-cart and 313 checkout, with July showing more product-page arrivals but a smaller share going on to the cart. These came from a presentation, not a spreadsheet we can check.
+### A visit, step by step
 
-![From a product question to a decision](images/class16-01-measurement-chain.png)
-*A decision comes after definitions and validation, not straight after receiving a file.*
+![Six pages and four visitors](images/fig-1-session.svg)
+*One row is one session: one visit from opening the app to leaving it.*
 
-```mermaid
-flowchart TD
- A[Business question] --> B[Map the journey]
- B --> C[Define events and properties]
- C --> D[Capture and validate data]
- D --> E[Choose identity and counting unit]
- E --> F[Build ordered funnels]
- F --> G[Find segments and causes]
- G --> H[Choose action and check outcome]
-```
+You'll hear short names for these pages. **PLP** is the product list page. **PDP** is the product display page, for one item.
 
-**Remember:** more discovery can hide leakage later in the journey, so follow the steps all the way down.
+When does a visit end? In class: when you close the app. In real tools, a rule decides. Google Analytics ends a session after 30 minutes with no activity, unless you change it. So an hour-long phone call would start a new one.
 
-### Events, properties and the data dictionary
+### What's inside one event
 
-The Titan journey runs home page, listing page (PLP, a collection of products), product page (PDP, one selected product), cart, checkout, payment. The class kept "started", "submitted", "failed" and "completed" apart, since reaching checkout is not an order and a cart addition is not a payment.
+![Parts of an event](images/fig-2-event.svg)
+*All the details sent with an event are called its payload.*
 
-An event is one recorded action. Properties are details attached to it. The instructor split them into app or device context (device type, operating system, app version, network, logged-in or anonymous) and product data (which screen, which button, product, price and currency, size, stock status, campaign). "Anonymous" does not mean "new customer": a returning customer may simply not be logged in. Names must be consistent, because two platforms calling the same thing by different field names make reconciliation hard.
+Use the same name everywhere. If the website saves "product size" and the app saves "size preference", you can't join them later.
 
-![An event has several different kinds of information](images/class16-02-event-anatomy.png)
-*Action, identity, context and product details are separate parts of one event.*
+The list of events and what each means is the **data dictionary**. Read it before you touch the data.
 
-A payload is the structured data sent for an event, often in JSON (named fields and values). ChatGPT produced sample payloads in the style of Google Analytics and CleverTap, and the class used a T-shirt selection to practise. The full output was not saved. A data dictionary explains what each column and event means, so you do not guess that every ID is a customer or every checkout flag means a finished checkout. The instructor also warned that an LLM reading a spreadsheet has not observed user behaviour: if an event was never recorded, the data cannot answer the question. His claims about automatic tracking, device IDs and personal data were broad, so treat them as questions to check for each app.
+**Remember:** what isn't recorded can't be improved. But record it for a reason, not just because you can.
 
-**Remember:** write the event name, its trigger, the unit and the properties down before anyone builds anything.
+### Bad data
 
-### Sessions, identity and data quality
+Bad data is a value you didn't expect: an empty box, a zero price, a word in place of a number, or a real email that belongs to someone else. The last one is the hardest to catch, because it looks fine.
 
-A session groups activity into a visit under the tool's rule. A user identity groups activity believed to belong to one person or account. An event is a single action. One person can have several sessions and each session many events. The instructor said a background app continues and a closed-then-reopened app starts a new session, but that is his classroom explanation, so check your tool's setting.
+### Funnels
 
-Data quality checks come before insight. Look for empty, null and unexpected values. Zero can be a real value, so do not delete all zeroes. An email can look valid and still belong to the wrong person. Logs help trace a failure because what the user saw, what was sent and what the payment system reported can differ. A second journey (Groww mutual fund SIP: home, fund, start SIP, details, mandate set-up, bank authorisation) showed the same point, since a request being sent is not the same as a successful outcome.
+![The joining funnel](images/fig-3-onboarding.svg)
+*Practice data for Groww, counted in class with an Excel pivot table.*
 
-**Remember:** read the dictionary and settle what one ID means before you trust a ratio.
+Joining and investing need separate funnels:
 
-### Funnels and signs of struggle
+![Two funnels](images/fig-4-two-funnels.svg)
+*Mix them and the numbers make no sense: one person joins once but may buy fifty times.*
 
-A funnel measures progress through chosen, ordered steps. Struggle also shows up as repeated searches, switching between screens, failed clicks, payment or link failures, network problems and more support requests. A long time on a page is a signal to investigate, not proof the page is bad: the person could be reading, comparing or interrupted. The instructor challenged the answer "the description is not appealing". That is a hypothesis. Useful signals to test it include whether the page finished loading, scroll depth, review use, a postcode check and payment-option clicks.
+### Signs that people are struggling
 
-Mixpanel was previewed as a way to keep funnel views updated as events arrive, instead of recounting every extract by hand. He pointed to a simpler Groww events dataset for practice, with 21 event types and fields like city, city tier, app version and SIP amount. The file itself was not saved.
+![Six signs of struggle](images/fig-5-struggle.svg)
+*The class made this list together.*
 
-**Remember:** time on page is a clue, and a hypothesis is not something recorded in the data.
+An interview question from class: people stay too long on Amazon's product page and then leave. What do you check?
 
-### Two funnels, not one
+1. Did the page finish loading?
+2. How far down did they scroll: photos, reviews, offers, delivery date?
+3. Did they type their pin code and see "not delivered here"?
+4. Is it one product, one phone type or one city, or is it everywhere?
 
-The onboarding path is signup, mobile verification, PAN details (the Indian tax ID), KYC documents (know-your-customer checks), a KYC decision, then bank linking. KYC rejection is a branch to inspect, not a step every user passes. The investing path covers explore, stock or fund detail, buy order, payment and execution. People can browse before finishing KYC, so a single long funnel mixes populations and questions.
+Ask about the data first. Suggest a fix last.
 
-![Separate onboarding from investing](images/class16-03-two-funnels.png)
-*Notice the rejection branch and the difference between onboarding and repeat activity.*
+### What the tools really collect
 
-```mermaid
-flowchart TD
- A[Signup] --> B[Mobile verification]
- B --> C[PAN details]
- C --> D[KYC documents]
- D --> E{KYC decision}
- E -->|Approved| F[Bank linked]
- E -->|Rejected| G[Investigate rejection]
- H[Explore] --> I[Stock or fund detail]
- I --> J[Buy order]
- J --> K[Payment]
- K --> L[Execution]
-```
+Some things said in class were too strong. Here's what I'd say:
 
-**Remember:** choose the required steps for the question you are asking, not every event that exists.
+| Said in class | More exact |
+|---|---|
+| Every app gets your IMEI number | Ordinary apps can't read it on newer Android phones or on iPhones. They use other IDs |
+| Google Analytics gives you email, birth date and phone number | Its rules ban sending such personal details. Those come from the company's own login data |
+| Device plus IP address is always unique | Often a good guess, not proof. A family or an office can share an IP address |
+| One site can see you jump to another site | It can see you leave its tab, not where you go. Ad trackers present on both sites can link them |
+
+India's data protection law (the DPDP Act, 2023) also expects you to tell people what you collect and why.
+
+**Remember:** if you'd be embarrassed to tell the user you record it, don't.
+
+### Should you learn SQL?
+
+AI can write the query for you. But you must know if the answer is right, and some interviews have no internet. One of Arun's students had three rounds of SQL for an associate PM job. For any job at all, learn Excel pivot tables.
 
 ## Worked example
 
-The Excel pivot exercise on the Groww events file. A pivot table groups rows and summarises them. The instructor saved an Excel copy, put event name in rows and set the value to a distinct count of IDs (not a plain row count, since repeated actions inflate the total). The class then put the onboarding events into journey order.
+### Why 11,113 app opens and only 1,000 sign-ups?
 
-| Stage | Spoken count |
-|---|---:|
-| Signup started | 1,000 |
-| Mobile number verified | 900 |
-| PAN details | 793 |
-| KYC documents uploaded | 675 |
-| KYC approved or rejected | not stated clearly |
-| Bank linked | 552 |
+The pivot table showed 11,113 for "app open". Does that mean 10,000 people left?
 
-Step rates are the next count divided by the previous one: 900 ÷ 1,000 = 90%, 793 ÷ 900 ≈ 88.1%, 675 ÷ 793 ≈ 85.1%. Bank linked over signup is 552 ÷ 1,000 = 55.2%. These are my calculations from numbers read aloud, and the file is not here to check them.
+No. The table counted **events**. One person opens the app many times. The 1,000 is close to a count of people, because each signs up once. You can't put these two in one funnel.
 
-Then came the catch. The instructor corrected himself: the distinct IDs may be sessions, not people. So the right label for these numbers is "distinct IDs as described", until the dictionary says what the ID means. Sorting by count or alphabetically does not give the path either, since repeats and branches break a simple descending order. Also, a simple pivot does not prove the same people were followed from step to step.
+| You count | You get | Use it for |
+|---|---|---|
+| Events | Every tap | How busy the app is |
+| Sessions | Visits | Where a visit goes wrong |
+| Unique users | People | Funnels like joining |
 
-![Counting units and the danger of an attractive ratio](images/class16-04-counting-contract.png)
-*Repeated actions and repeated visits change the denominator, so check the unit first.*
+Now read the funnel properly:
 
-```mermaid
-flowchart LR
- A[One person] --> B[Several sessions]
- B --> C[Several event rows]
- C --> D[Choose a distinct key]
- D --> E[Check order and eligibility]
- E --> F[Calculate and label the rate]
-```
+1. 1,000 start and 552 finish: 55.2%.
+2. Step by step: 90%, 88%, 85%, 82%. Every step loses more than the one before.
+3. The biggest loss is at the last step: 123 people who had already sent their papers.
+4. Some were rejected in KYC and some gave up. Those are different problems, so split them before you suggest anything.
 
-Applied to car loans: picture the loan journey as application started, PAN and income documents uploaded, bureau pulled, credit decision, dealer invoice, disbursement. If a dashboard shows 1,000 applications and 552 disbursed, first ask whether a row is an application, a customer or a login session. A customer who applied twice at two dealers would count twice. Then ask whether "rejected at bureau" belongs inside the path or is a branch, and whether you are comparing the same people at each step.
+**Applied to car loans** (my example). *Funnel:* enquiry → documents → credit check → approval → money paid. *Count:* loan applications, not calls. *PM must define:* the reason a file is rejected, and who sent the customer. *Watch out:* one customer with two applications shouldn't count as two people.
 
 ## Frameworks to reuse
 
-Event definition:
+### Define an event before you build
 
-| Field | Fill in |
+| Part | Fill this in |
 |---|---|
-| Product question | What decision needs evidence? |
-| Event name and exact trigger | Action, and when it fires |
-| Counting unit | Person, session, order or event |
-| Identity fields | Account or session keys, and their meaning |
-| Properties | Screen, item, context, status |
-| Allowed and missing values | Dictionary rules |
-| Success and failure | What each outcome means |
-| Validation and owner | How capture is checked, who is responsible |
-
-Funnel contract: business question, eligible population, counting unit and identity, required events in order, optional events and branches, conversion window, filters, definition of completion and drop-off, and a check of the counts.
-
-Root-cause canvas: observed symptom, evidence available, hypotheses, signals that tell them apart, segments to compare, unknowns, next action.
-
-Assignment checklist: quality, funnel, segments, cohorts, experiment, priorities, mini-PRD, roadmap. For each, write the question, field definitions, evidence, uncertainty and next decision.
+| Event name (same on web and app) | ___ |
+| When exactly is it sent? | ___ |
+| Details to save | ___ |
+| The decision it helps with | ___ |
+| Any personal data? Do we need it? | ___ |
 
 ## Self-test
 
-1. What is the difference between an event and a property?
-2. Why can you not build a funnel by sorting events by count?
-3. The pivot shows 1,000 signups and 552 bank-linked. What must you check before calling it 55% conversion?
-4. Why keep onboarding and investing as separate funnels?
-5. A user spends a long time on a product page and leaves. What can you conclude?
+1. What's the difference between an event and a session?
+2. Which details does the PM have to define?
+3. Why keep the joining and investing funnels apart?
+4. 900 people reach a step and 720 pass it. What share is lost?
+5. Visits to the product page went up, but "add to cart" fell as a share. Is the redesign good?
 
-**Answers**
+### Answers
 
-1. An event is a named recorded action; a property is a detail attached to it, such as product, price or device.
-2. Repeats, branches and people entering at different points make counts out of line with the real path. Use the journey and the dictionary.
-3. What an ID represents (person or session), whether the same eligible people are followed through, the time window and whether step order was checked.
-4. Onboarding happens once, investing repeats, and people can browse before KYC, so mixing them blurs the question.
-5. Nothing certain. It is a signal to test: loading, reviews, delivery, payment concerns or an interruption.
+1. An event is one action. A session is one whole visit.
+2. Screens and buttons, product details, and where the person came from.
+3. You join once. You invest many times.
+4. 180 of 900: 20%.
+5. You can't say yet. More people looked, but maybe less serious ones. Check how many actual orders came in.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Build the pivot table and both funnels from the Groww file.
+- Try the watch company's task in four hours.
 
-- Practise with the shared events data until you are comfortable with the fields and funnels, and leave class feedback.
-- A study sequence that follows the class (a suggestion, not a graded task): get the dataset and dictionary, reproduce the pivot, explain what each count means, separate the two journeys, and write a short diagnosis with evidence and unknowns.
-- For the Titan exercise, read the written brief first. Do not invent experiment results, support-ticket categories or revenue impact from the verbal overview.
-
-No deadline or marking rubric was stated. Later sessions will cover Mixpanel setup and more views. The dataset links were shared in the live chat but are not saved with these notes.
+I didn't have the Groww file, so I did the same exercise on the Quick Mart data from Class 39.

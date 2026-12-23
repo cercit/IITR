@@ -1,115 +1,108 @@
-# Class 38: Mixpanel 301 and KPI Dashboards
-4 December 2026 · Arun Nandewal · Academic Session 38
+# Class 38: Dashboards in Mixpanel and Google Analytics
+
+4 December 2026 · Arun Nandewal · Portal title: "Workshop: Mixpanel 301: KPI Dashboards"
 
 ## The class in one minute
 
-- A PM's morning starts with 30–45 minutes on dashboards, because leaders ask "how is the business doing?" and expect the answer to be ready.
-- A good dashboard splits into the top line (users, engagement, retention, revenue) and the bottom line (cost, speed, errors).
-- Mixpanel and Google Analytics only collect raw events from your app; building useful views on top is the PM's job.
-- Funnels show where users drop off and how long each step takes; drill-through shows the full path users take and is the tool for finding root causes.
-- Google Analytics adds ready reports on where users come from, what they buy and who they are, plus Explore for building your own views.
+- The tool collects clicks. You decide which question each chart answers.
+- For any chart, say three things: what's across, what's up, and one thing you see.
+- A funnel shows where people leave. A path chart shows where they went instead.
+- A dashboard answers "How is the business doing?" before anyone asks.
+- Practise in the free demo accounts. No company gives you a week to learn this.
 
 ## Core ideas
 
-### A dashboard answers one question
+### From a click to a decision
 
-Arun's framing: your CEO will not ask you to pull data. They will ask how the business is doing, and you need a dashboard that answers it and shows what is lagging.
+![From click to decision](images/fig-1-click-to-decision.svg)
+*If nobody sends an event for a button, the tool can't show it later.*
 
-The class used Mixpanel's sample "AI company" project. Its dashboard has core metrics at the top (user engagement, prompts sent, how often people use the AI, activation, retention, time to first prompt) and performance at the bottom (API cost, speed, error rate and the business impact of failures). Arun called these the top line and the bottom line.
+**Standard events** come with the tool: page opened, phone or laptop, country. **Your own events** need your team: size chosen, coupon used, video watched to 95%. Your own usually tell you more.
 
-Reading a chart is the first skill: time runs along the bottom, counts up the side, and you should be able to state one observation per card, such as "on 29 April, 382 users sent a prompt". You can switch chart types with a right-click and change the time range and granularity. Hourly data showed usage peaking around 4–6 PM, which tells marketing when to run a campaign.
+### Read any chart in three lines
 
-**Remember:** design the dashboard around the question leadership will ask, not around the data you happen to have.
+1. Across: time, by day.
+2. Up: number of people who asked the AI something.
+3. I see: 463 people on 1 May. The day before, fewer. *Why? Look for a campaign or a holiday.*
 
-### Where the data comes from
+Change days to hours, and you may see a peak between 4 and 6 PM.
 
-Analytics tools such as Mixpanel, Google Analytics, CleverTap and Microsoft Clarity give you an SDK, a small piece of code you put inside your app or site. Arun compared it to a GPS chip in a car. Once it is in, events stream in live: who clicked what, when, from which city and device.
+### The funnel
 
-Out of the box you get default telemetry: pages visited, clicks, device, browser, location, session start and end. Arun walked through a Myntra visit (home, men, t-shirts, product, cart) that any tool can read from the page addresses. What companies keep to themselves is customised telemetry: price, discount, coupon, campaign, how much of a video was actually watched, scrolling and hovering. On his own platform he only unlocks mentoring slots once someone has watched videos to 95%.
+![Funnel](images/fig-2-funnel.svg)
+*Real numbers from Mixpanel's demo company, as shown in class.*
 
-Users show up as an anonymous distinct ID, not a name or email. That avoids duplicates and keeps personal data out of analysis.
+Then split it: phone or laptop, new or old users, one country. One bad step often hides in one group.
 
-The tools hand you raw events and nothing more. Mixpanel deliberately has no export or Claude connector. Rohit, the TA, said some firms pipe data into their own database and use Excel or Power BI for privacy and cost reasons.
+### The path chart
 
-**Remember:** the tool collects; the PM decides what to look at and builds the view.
+![Path chart](images/fig-3-path.svg)
+*Good for finding out what went wrong, step by step.*
 
-### Funnels: where and how long
+### Two tools
 
-A funnel counts users at each step of a journey. In the AI company demo, 2,479 people started a session, 1,671 opened the AI feature and 1,634 sent a prompt. The big loss is between arriving and opening the feature, so the problem is that people don't find the AI.
+![Two tools](images/fig-4-two-tools.svg)
+*Many companies use both.*
 
-Arun's Groww onboarding funnel was starker: 996 started sign-up, 896 verified their mobile, 790 entered PAN, and almost nobody completed KYC. Funnels also show the average time between steps; a step that takes 12 hours is where people stall.
+In Google Analytics we opened: where users come from, phone against laptop, the buying steps, and **Explore**, where you make your own chart by dragging things in.
 
-```mermaid
-flowchart LR
-  A["Started session<br/>2,479"] --> B["Launched AI<br/>1,671"]
-  B --> C["Sent prompt<br/>1,634"]
-  A -. "biggest drop:<br/>discoverability" .-> B
-```
+### Corrections
 
-**Remember:** read both the count lost at each step and the time spent getting there.
+| Said in class | More exact |
+|---|---|
+| Mixpanel doesn't let you export | It does: a chart as CSV, and raw data for the technical team. What you can do depends on the plan |
+| These tools collect the phone's IMEI and battery level | A website can't read an IMEI. Google also forbids sending names, emails or phone numbers to Analytics |
+| A user ID isn't personal data, so GDPR is fine with it | If it can be linked back to a person, GDPR still counts it as personal. You need a clear reason, and often consent |
+| Run ads when your users are most active | A fair first guess, not proof. Try two times of day and compare the sales |
 
-### Drill-through: the whole path
-
-Drill-through (a Sankey chart in Power BI or Tableau, as Sameer pointed out in class) follows every user from one step to wherever they went next. It is the root-cause tool. Arun described a 2023 incident at Microsoft where his team traced a single suspicious session step by step through this kind of view at midnight. He set an exercise: ask Claude to build a clickable drill-through page for Myntra or any product, showing where users typically go.
-
-```mermaid
-flowchart LR
-  U["All users"] --> R["Response sent"]
-  U --> L["Launched AI"]
-  U --> F["Gave feedback"]
-  U --> O["Other"]
-  R --> R2["Next step..."]
-  L --> L2["Next step..."]
-```
-
-**Remember:** a funnel tells you where users leave; drill-through tells you where they went instead.
-
-### Google Analytics reports and Explore
-
-GA suits e-commerce. Its Reports section covers the user lifecycle: acquisition (direct, organic search, paid, referral, email), engagement, monetisation and retention, with real-time views. You can add comparisons; web vs mobile traffic is the split that usually matters. Purchase and checkout journeys are GA's funnels, broken down by device. Monetisation shows revenue, ad revenue and average purchase value.
-
-Two more ideas from the class: a snapshot saves the data as of a fixed moment, such as just before a monthly GST filing, for audits. User data can be segmented by demographics or usage, so you can export, say, people who wishlist but never buy and send them a discount.
-
-Explore is where you build your own views: pick dimensions such as city, metrics such as add-to-carts, a chart type, segments like paid vs organic traffic, and filters. Which report should a PM check first? The one for the area they own.
-
-**Remember:** ready-made reports cover the basics; Explore answers the question you actually have.
+**Remember:** tracking someone's face or eyes needs a clear yes first. "The user won't know" isn't a plan.
 
 ## Worked example
 
-Take Arun's Groww onboarding funnel. Of 996 people who began signing up, 896 verified their phone and 790 entered their PAN, but almost none finished KYC and none linked a bank account. A PM reading this would look at the PAN-to-KYC step first, check how long users spend there, split it by device and channel, and form a hypothesis: maybe the KYC step asks for a document people don't have to hand, or the verification fails silently.
+### "How are we doing?" An answer in one minute
 
-Applied to car loans: an online loan application might run lead, phone OTP, PAN and bureau consent, income proof, sanction. If most applicants stop at income proof and that step takes hours, the likely fix is pulling bank statements through an Account Aggregator instead of asking for PDF uploads. The dashboard should split this by salaried vs self-employed applicants and by dealer vs direct leads.
+Use the funnel above. The boss asks before a board meeting.
+
+1. **What happened:** 2,479 visits. 1,671 opened the AI. 1,634 asked something.
+2. **Where's the leak:** the first step. One in three never opens it.
+3. **What it isn't:** the AI itself. 98 of 100 who open it use it.
+4. **What I'd do:** put a question box on the first screen, for half the users.
+5. **How I'll know:** if the share goes from 67% to 75%, that's about 188 more people for each 2,479 visits. I also watch that they come back next week.
+
+**Applied to car loans** (my example). *Steps:* enquiry, papers complete, approved, paid out. Split by dealer and by car type. If papers get stuck for one dealer only, a new app won't help. A phone call might.
 
 ## Frameworks to reuse
 
-| Section | What to show |
-| --- | --- |
-| Top line | Active users, key actions, usage frequency, activation, retention, revenue |
-| Bottom line | Infra or API cost, speed, error rate, cost of errors |
-| Diagnosis | Funnel per key journey, time between steps, drill-through |
-| Slices | Device, channel, segment, time of day |
+### Plan a dashboard on paper
+
+| Question the boss will ask | Chart | Events needed | Who acts if it's bad? |
+|---|---|---|---|
+| Are more people using it? | ___ | ___ | ___ |
+| Where do they leave? | ___ | ___ | ___ |
+| Do they come back? | ___ | ___ | ___ |
+| What do we earn, and spend? | ___ | ___ | ___ |
+
+If nobody acts on a chart, take it off.
 
 ## Self-test
 
-1. What belongs in the top line and the bottom line of a dashboard?
-2. What is the difference between default and customised telemetry?
-3. What did the AI company funnel show?
-4. When would you use drill-through instead of a funnel?
-5. Why do analytics tools identify users with a distinct ID?
+1. 1,000 open the page, 400 add to cart, 100 pay. Which step loses the larger share?
+2. Funnel or path chart: "Where do people go instead of paying?"
+3. Give one event you'd have to add yourself in a clothes shop.
+4. Visits doubled and sales stayed the same. What do you check first?
+5. What should never go into Google Analytics?
 
 ### Answers
 
-1. Top line: users, engagement, retention, revenue. Bottom line: cost, speed, errors and their impact.
-2. Default is what the tool captures automatically (pages, clicks, device); customised is business data the company tracks privately (price, discount, watch time).
-3. Many users started a session but never opened the AI, so discoverability is the issue.
-4. When you need to see where users went and trace a root cause, not just where they dropped.
-5. To avoid duplicates and keep personal data out of analysis.
+1. Cart to pay: 75% leave. Page to cart: 60% leave.
+2. Path chart.
+3. "Chose a size", or "Used a coupon".
+4. Where the new visits came from. They may not be buyers.
+5. Names, emails, phone numbers.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Do the practice tasks in both demo accounts, one screenshot and one line for each.
+- Build a page that shows the user's path, step by step.
 
-- Work through the deck's Mixpanel and Google Analytics exercises in both demo accounts.
-- Keep a document with one screenshot and one written observation per chart.
-- Ask Claude to build an interactive drill-through page for one product and study it.
-- Fill in the batch NPS survey if not done.
+The path page is built, with made-up data. The demo accounts need my own login.

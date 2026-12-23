@@ -1,161 +1,144 @@
-# Class 23: AI foundations for product managers
+# Class 23: What AI is, and what an AI PM does
 
-28 September 2026 · Arun Nandewal · replacement lecture, the supporting slide deck retains its original Drive title, "Class 24 - Re-imagining products with an AI Lens"
-
-This class is on the Module 4 exam (31 Oct 2026). Material marked "in the slides, not taught live" is still in the exam syllabus.
+28 September 2026 · Arun Nandewal, with Rohit · Portal title: "AI Foundations for Product Managers"
 
 ## The class in one minute
 
-- Start with the user problem and compare simpler options before choosing a large model. Quality, cost and effort go together.
-- AI is a broad umbrella: rules, machine learning, deep learning and generative AI are different things, and many useful AI features do not generate anything.
-- Using AI for PM work, building an AI feature and building a whole AI product are three different levels of experience, and each needs its own evidence.
-- AI features need evaluation: expected answers, traces and error analysis, not just a fluent output.
-- In the slides, not taught live: structured prompts (including Role, Context, Format), prompt chaining, retrieval and a quality gate before you trust an answer.
+- AI is a wide field. ChatGPT-style AI is one small part of it.
+- Use the cheapest method that solves the problem well enough.
+- A transformer can also sort, suggest and predict. It doesn't have to write.
+- Passing for a human (the Turing test) isn't the same as general intelligence (AGI).
+- An AI PM is judged by what they've built and tested, not by the tools they name.
 
 ## Core ideas
 
-### Problem first, then the method (Uber ETA and the milk analogy)
+### AI inside AI
 
-The case was Uber's ETA, the estimated time of arrival for a ride or delivery. A small error breaks the promise made to the customer. The class said Uber compared several model architectures and picked a transformer (an architecture built on attention, covered in Class 20). The article was not in the folder, and the transcript wavered between seven and ten options, so treat it as a classroom case with no accuracy figures.
+![AI, machine learning, deep learning, generative AI](images/fig-1-nested.svg)
+*Every generative model is AI. Most AI isn't generative.*
 
-The lesson: a PM compares options against the problem and does not name the fashionable model. The instructor's analogy: you give someone ₹50 to buy milk. Buying milk solves the agreed problem. Buying snacks or an iPhone goes far past it. In AI terms, ask in order: can plain rules solve this? If not, can a learned model? Is deeper learning needed? Is generation actually required? Building a foundation model from scratch is a very different effort from calling an existing model through an API. The instructor also suggested reading one official company engineering blog a week (Uber, Meta, Netflix, Google and others) to see how teams reason.
+Machine learning learns in three ways:
 
-**Remember:** a PM needs a reason for extra complexity, not just access to it.
+| Way | How | Example |
+|---|---|---|
+| Supervised | You show examples with the right answer | "This mail is spam, this one isn't" |
+| Unsupervised | You give data with no answers. It finds groups | Customers who buy alike |
+| Reinforcement | It tries, and gets a reward or a penalty | A robot learning to walk |
 
-### AI, machine learning, deep learning and LLMs
+You already use a lot of it:
 
-This is a core exam point, so keep the nesting clear.
+| Kind | In daily life |
+|---|---|
+| Reading text in pictures | FASTag cameras, KYC papers |
+| Finding objects | Cleaning robots, driver-assist in cars |
+| Knowing faces | DigiYatra, Google Photos |
+| Speech | Alexa, call transcripts |
+| Feeling in text | Is this review happy or angry? |
 
-- **Artificial intelligence (AI):** the broad field of machines doing tasks that normally need human intelligence. It includes simple rule-based systems, such as a phone menu that says "press 1 for balance".
-- **Machine learning (ML):** a part of AI where a system learns patterns from data instead of following only hand-written rules.
-- **Neural network:** an ML model made of connected units.
-- **Deep learning:** neural networks with many layers.
-- **Generative AI:** models that create new content (text, images, audio, code). Most use deep learning.
-- **Large language model (LLM):** a deep-learning model trained on huge amounts of text to predict and produce language. ChatGPT, Claude, Gemini and Llama are LLMs. An LLM is generative AI for text; not every image or video model is an LLM.
+### Cheapest first
 
-The class's rough timeline gave rule-based AI as prominent in the 1970s–90s, ML in the 1990s–2004, deep learning in 2004–2018 and generative AI from 2019. That is about which idea was most prominent, not strict start dates, and old methods did not disappear.
+Arun gave someone ₹50 to buy milk. Coming back with milk and a ₹10 chocolate is fine. Coming back with an iPhone isn't. Your CEO thinks the same way about AI.
 
-![The AI umbrella and the difference between architecture and task](images/class23-02-ai-family.png)
-*Method family and task type are related questions, but they are not the same label.*
+![Start cheap](images/fig-2-ladder.svg)
+*Times are rough. Calling a ready LLM is quick to start, but you pay every time it's used.*
 
-```mermaid
-flowchart TD
- A[Artificial intelligence] --> B[Rule-based approaches]
- A --> C[Machine learning]
- C --> D[Neural networks]
- D --> E[Deep learning]
- E --> F[Generative AI and LLMs]
- A --> G[Tasks: classify, predict, recommend, generate]
-```
+One question helps: does the answer need **new** text or pictures? If not, you probably don't need generative AI.
 
-The instructor corrected a common mistake: Uber using a transformer does not make ETA generative AI. ETA is a prediction task. Transformers can also classify, predict and recommend. Other task families in class: spam or not-spam (classification), product recommendations, fraud detection and e-KYC (recognition), reading a number plate with OCR (optical character recognition, which pulls text out of an image), and chat or image generation. One product often mixes rules, learned models and generation.
+### One design, four jobs
 
-Two learning styles came up. **Supervised learning** uses examples with correct labels, such as a picture tagged "bird". **Unsupervised learning** finds patterns without labels. A movie-review exercise labelled reviews negative, positive or neutral, and a question about sarcasm showed why you test hard examples. The live description of sentiment as both "generative" and "unsupervised" was loose: the task, the training method and the architecture are three separate questions.
+![What a transformer can do](images/fig-3-transformer-uses.svg)
+*"We use a transformer" doesn't mean "we use ChatGPT".*
 
-**Remember:** name the input, the task and the required output before attaching a technology label.
+### Turing test and AGI
 
-### Human-like answers versus general intelligence
+![Turing test and AGI](images/fig-4-turing-agi.svg)
+*Arun remembers AGI as GACC: general, adaptable, common sense, creative.*
 
-The Turing test idea (Alan Turing, 1950): if an examiner talking in plain language cannot tell the machine from a person, the machine shows human-like performance. The exam-room version in class was only an analogy. **Artificial general intelligence (AGI)** is a hypothetical, broadly human-level capability. The instructor grouped its qualities as **GACC**: generalisation, adaptability, common-sense reasoning and creativity. Being good at physics does not guarantee being good at chemistry, which is the point about generalisation.
+One well-known test for general thinking is [ARC-AGI](https://arcprize.org): small picture puzzles with no instructions. The class tried one together and lost. People don't agree on what AGI means, so be careful when a company says it has it.
 
-A **benchmark** is a fixed set of tasks plus a scoring method. A high score on translation does not show a model is best at coding or at your business task. The class tried an ARC puzzle (a grid game that tests inferring unfamiliar rules). The group did not solve it, and that proves nothing about intelligence.
+A **benchmark** is a set of test questions. Models can be trained to do well on one, so the test makers keep changing them.
 
-```mermaid
-flowchart LR
- A[GACC] --> B[Generalise]
- A --> C[Adapt]
- A --> D[Common sense]
- A --> E[Create]
-```
+### Three kinds of AI PM
 
-**Remember:** doing well on one narrow task and having broad, adaptable ability are different claims.
+![Three kinds of AI PM](images/fig-5-three-pms.svg)
+*Arun's pay ranges: 6–8 lakh for the first, 15–40 for the second, 60–80 for the third. That's his view, not a survey.*
 
-### Three levels of AI product work
+Most people who write "AI PM" on LinkedIn are in the first group, he said. To move to the second, learn these words by using them: **golden set** (questions with the answers you'd accept), **evals** (tests that score the model), **traces** (a record of each step), **fine-tuning**, model choice.
 
-The instructor read AI PM job descriptions on LinkedIn and pulled out keywords: fine-tuning, LLMs, multi-agent systems, proofs of concept, requirements, prototypes. Many "AI PM" roles still contained ordinary PM duties. His learning ladder:
+What if your company doesn't build AI? Choose a new tool, ask an AI for five free project ideas in your field, and build one over a weekend. Show it at work. That's how Arun got his own team to try a new way of building.
 
-- **Crawl, AI-enabled PM:** uses AI for normal PM work, such as prototypes in Lovable or Replit, meeting summaries, personas, planning.
-- **Walk, AI PM:** builds AI features, picks a suitable model, understands guardrails and evaluation, and can explain why generative AI was used. A **golden set** is a curated list of typical inputs with acceptable answers. A **trace** records what happened in an AI run so failures can be investigated.
-- **Run, AI-native PM:** works on foundation models, platforms or full deployed AI products.
+| Role | Main question |
+|---|---|
+| Product manager | What should we build, and why? |
+| AI engineer | How do we build it, and keep it working? |
 
-This is an informal learning model, not a hiring standard. Deploying an app does not mean you trained its model. Salary and productivity claims in class were motivational anecdotes. Fintech teams can experiment freely, but a production launch needs additional checks, and an experiment is not permission to deploy.
+### Corrections
 
-![Three role descriptions, three kinds of evidence](images/class23-03-role-roadmap.png)
-*Using a tool, building a feature and building a platform are different work.*
-
-On the engineer-versus-PM split: the PM owns what to build and why, engineering owns how, including pipelines, tuning and deployment (MLOps). The PM still needs enough technical understanding to judge trade-offs. Evaluations got a separate promise: golden sets, metrics and evals will have their own class.
-
-**Remember:** explain what you built, why AI helped, who used it and how you checked quality.
-
-### Writing a prompt (in the slides, not taught live)
-
-**Prompt writing** asks for one response. **Prompt engineering** designs reusable instructions with inputs, limits and fallbacks, and tests them. The deck's stack TCEPFT lists Task, Context, Exemplar, Persona, Format and Tone, where only Task is mandatory. A simpler shape for exam answers is **Role, Context, Format**: tell the model who it should act as, give the background it needs, and say what the output should look like.
-
-A fair example: "You are a credit analyst (role). The applicant is salaried, income ₹60,000 a month, existing EMIs ₹12,000 (context). Give three bullet points on repayment risk, then a one-line recommendation (format)." Without the context and format, you get a generic essay.
-
-The deck also listed another checklist called CLARITY (Context, Language, Action, Rules, Input, Target output, Yield iterations). It attributed that to OpenAI with no source, so do not claim that origin.
-
-More deck ideas. **Zero-shot** gives the task with no examples and **few-shot** gives two to five examples of the pattern. **Prompt chaining** feeds one output into the next prompt (summarise a paper into five bullets, then write a post from them), so check the middle step. **ReAct** mixes reasoning with a tool call. **RAG** (retrieval-augmented generation) brings in outside documents to ground the answer; pasting text into the prompt is context, but a full RAG system also has to find the right content. **RLHF** is a training method, not a prompting trick. The closing quality gate: check accuracy, relevance and fitness for the audience.
-
-```mermaid
-flowchart LR
- A[Role, context, format] --> B[Examples and limits]
- B --> C[Generate]
- C --> D[Check accuracy, relevance, fit]
- D --> A
-```
-
-![Prompt chaining and retrieval take different information paths](images/class23-07-chaining-rag.png)
-*A chain links outputs. Retrieval finds source text first.*
-
-**Remember:** pick the technique that fixes a specific failure, and still review the output.
+| Said in class | More exact |
+|---|---|
+| A transformer is many CNNs and RNNs in parallel | It's a different design. It replaced them for text because attention looks at all words at once |
+| Generative AI is part of language processing | They overlap. Models that make pictures or music are generative too |
+| Sorting reviews into happy and sad is generation, and unsupervised | It's **classification**. It's usually trained with labelled examples |
+| Machine learning has two types | Reinforcement learning is usually counted as a third |
 
 ## Worked example
 
-Take the Uber ETA case through the approach-selection card.
+### Uber: when will the car arrive?
 
-1. User problem: the rider needs an arrival time that matches reality.
-2. Current failure: ETAs are sometimes wrong (the class gave no baseline number).
-3. Simple option: could rules or averages by route and hour do it? Test this first.
-4. Learned options: several neural architectures; the class said a transformer won, but gave no result table.
-5. Is generation needed? No. ETA is a prediction, so the transformer does not make it generative AI.
-6. Trade-offs: accuracy, latency, cost, effort.
+[Uber wrote about this](https://www.uber.com/blog/deepeta-how-uber-predicts-arrival-times/) on its engineering blog.
 
-**Applied to car loans.** A lender wants to speed up credit approvals. Document check: rules and OCR may be enough. Estimating default risk: a learned scoring model on past loans. Drafting the credit appraisal memo: generative AI with a credit officer reviewing. Each uses a different method, and only the last one generates text. Before any of them goes live, a golden set of past cases with known correct outcomes lets you measure errors instead of trusting a fluent answer.
+1. **Problem.** The map gives a time. It's often a little wrong. Fares, matching and food delivery all depend on it.
+2. **First answer.** A map-based estimate, corrected by ordinary machine learning.
+3. **Next.** They compared seven kinds of neural network.
+4. **Choice.** A lighter kind of transformer. It was accurate, and fast enough to answer in a few milliseconds.
+5. **What it does.** It doesn't replace the map. It predicts **how wrong** the map's time will be, and corrects it.
+
+What a PM learns: they kept the part that worked, fixed the gap, compared options, and speed was part of the choice. No text was generated anywhere.
+
+**Applied to car loans** (my example). Four jobs, four tools:
+
+| Job | Tool |
+|---|---|
+| Is the loan above 90% of the car's price? | A rule |
+| How likely is this buyer to miss payments? | Machine learning on past loans |
+| Read a scanned salary slip | Deep learning that reads documents |
+| Explain the decision in simple words | An LLM, with a person checking |
+
+If someone wants an LLM for the first one, that's the iPhone.
 
 ## Frameworks to reuse
 
-| Tool | Blank form |
+### Do we need AI, and which kind?
+
+| Question | Your answer |
 |---|---|
-| Approach card | User problem ___ · current failure ___ · simple option ___ · learned options ___ · generation needed? ___ · trade-offs ___ · evidence and decision ___ |
-| AI task map | Example ___ · input ___ · task (classify, predict, recommend, generate) ___ · method family ___ · what to check ___ |
-| Prompt brief | Role ___ · Context ___ · Format ___ (+ Task, Example, Tone if needed) |
-| Golden set | Typical request ___ · expected answer or rule ___ · unacceptable behaviour ___ · trace ___ · change to test ___ |
-| Crawl/walk/run | Crawl evidence ___ → Walk evidence ___ → Run evidence ___ |
+| What's the problem, and what does it cost today? | ___ |
+| Could a rule solve most of it? | ___ |
+| Do we have past examples with right answers? | ___ |
+| Do we need new text or pictures? | ___ |
+| How good and how fast must it be? | ___ |
+| Cheapest option that passes | ___ |
 
 ## Self-test
 
-1. Put these in order from widest to narrowest: deep learning, AI, machine learning, LLM.
-2. Does Uber using a transformer for ETA make ETA generative AI?
-3. What do the letters in Role, Context, Format ask you to supply?
-4. What is a golden set used for?
-5. What is the difference between prompt chaining and RAG?
+1. Put these from widest to narrowest: deep learning, AI, generative AI, machine learning.
+2. Spam filter: does it generate anything?
+3. What does the Turing test check?
+4. Why did Uber care about milliseconds?
+5. What does an AI PM measure that an ordinary PM may not?
 
 ### Answers
 
-1. AI, machine learning, deep learning, LLM.
-2. No. ETA is a prediction task. Transformers can classify, predict or recommend as well as generate.
-3. Who the model should act as, the background it needs, and the shape of the output.
-4. To test an AI feature against representative inputs and acceptable answers, so errors can be counted and inspected.
-5. A chain passes one prompt's output to the next. RAG retrieves outside source text to ground the answer.
+1. AI, machine learning, deep learning, generative AI.
+2. No. It puts mail into two groups.
+3. Whether a judge can tell a machine from a person in a chat.
+4. The time is needed for every request, while people wait.
+5. How often the model is right, its cost and its speed, using a fixed set of test questions.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Collect AI PM job posts, list the skills they ask for, and mark your gaps.
+- Write your own crawl, walk, run plan.
+- Make your own map of where you see each kind of AI.
 
-- Expand the AI-industry table with more fields, such as healthcare or ecommerce. Identify familiar applications and map each to its task family. Build your own mind map, using an assistant to help but checking the categories.
-- Collect job descriptions from companies you want to work for. Pull out AI skill keywords, compare them with the course roadmap, and raise missing topics with the instructors.
-- Create a personal crawl, walk, run plan and update it as you build skills. Suggested evidence: a small public prompt or skill library, prototypes, GitHub work and a useful end-to-end project.
-- Play the ARC task, find the solution and share a screenshot. Tagging the instructor on LinkedIn was a suggestion only.
-- Read at least one official company blog each week.
-- Slides extension: practise prompts across the eight content types and six methods. No deadline was given.
+I went through nine job posts, most of them in lending.

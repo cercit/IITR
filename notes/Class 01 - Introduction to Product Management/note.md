@@ -1,159 +1,146 @@
-# Class 01: Introduction to product management and the PM ecosystem
-13 July 2026 · Prof. Saravana Jaikumar · Portal title: Academic Session 1
+# Class 01: Product management with AI
+
+13 July 2026 · Prof. Saravana Jaikumar · Portal title: "Introduction to Product Management & the PM Ecosystem"
 
 ## The class in one minute
-- AI changes a PM's work in three places: your own productivity, the intelligence inside the product, and the building of the product itself.
-- A task-based model is trained for one job. A foundation model is trained broadly first and can then be pointed at many jobs.
-- Keep the company, the model and the product apart: OpenAI is the company, GPT is a model family, ChatGPT is the product you open.
-- A language model continues text by likelihood, so adding relevant context changes the answer, and a fluent answer is not proof that it is correct.
-- When anyone can generate a simple app, PM judgement matters more: domain knowledge, customer understanding, testing models on the real task, and watching cost and risk.
+
+- AI changes a product manager's work in three layers: your own productivity, the knowledge inside the product, and how the product gets built.
+- A task-based model is trained for one job. A foundation model is trained once and can do many.
+- Keep three words apart: OpenAI is a company, GPT is a model, ChatGPT is a product.
+- A language model picks what is likely to come next. Give it more context and the answer changes.
+- Building an app is now easy. Knowing what is worth building, and proving it works, is the PM's value.
 
 ## Core ideas
 
-### Three places AI changes PM work
-The class framed AI as three lenses on the PM role, not as three software layers that must be wired together.
+### The three layers
 
-A **productivity amplifier** helps you finish your own work faster: documents, paperwork, feature requests, coordination. Rewriting an email in ChatGPT or Claude is the small version. The bigger version is a system that gathers competitor activity, promotions, sales data and customer issues before you sit down, and hands you a pack to check. You still verify it. The "almost 80% of daily work" remark was an illustration, not a measured result.
+The professor uses this framework for the whole course. Each later class fits into one or more of these layers.
 
-**Product intelligence** is knowledge or reasoning that lets the product give useful answers to its users. **Full-stack product creation** means using AI across the whole build (design, front end, back end, testing, deployment, updates). "Full stack" simply means everything the user sees plus the systems behind it.
+![Three layers of PM work](images/fig-1-three-layers.svg)
+*Ask who gets the benefit: you, your customer, or the build.*
 
-![Three ways AI changes PM work](images/session1-01-three-lenses.png)
-*One foundation model can support all three areas, but each answers a different PM question.*
+**Productivity amplifier.** Rewriting an email in ChatGPT is the small version. The bigger one is a system that checks competitors, promotions, sales and customer issues overnight and leaves a pack on your desk. He said about 80% of the daily work could be ready by then. That was an illustration, and you still have to check the pack.
 
-```mermaid
-flowchart TD
- F["Foundation models"] --> A["Productivity amplifier"]
- F --> B["Product intelligence"]
- F --> C["Full-stack creation"]
- A --> D["PM judgement and checks"]
- B --> D
- C --> D
-```
+**Product intelligence.** This is the knowledge a product needs to give a useful answer.
 
-A student asked what architecture connects the three. The answer: none is prescribed. A single feature request can touch all three, in no required order.
+**Full-stack creation.** AI can help from the first idea to the live app. One prompt won't do it, though. You decide where the checks go and where a person must approve.
 
-**Remember:** name who benefits first (you, the customer, or the build) and you know which lens applies.
+The layers aren't connected parts of a system. They are three ways of looking at the job, and one feature request can touch all three.
 
-### The pet-care app: what AI changes about knowledge
-A pet parent enters a pet's age, breed and measurements, and the app returns feeding, training and health information. Traditionally the hard part was assembling the knowledge underneath: breeds, foods, quantities, life stages, brands. The instructor estimated eight months to a year to compile and verify that base. That was a class estimate for such a project, not a general rule.
+**Remember:** intelligence is becoming cheap and common. Knowing how to use it is not.
 
-With a foundation model, the app can send a question plus the pet's details (the recurring case was a six-month-old Labrador) to the model, then check and format the reply. This does not remove every database, since user records are a separate matter. It removes the manual knowledge-gathering step. Two cautions came with it. Answers must be verified and guarded (a **guardrail** is a boundary or check on what the product may say), and general knowledge stops being a differentiator once every competitor can reach the same model.
+### What AI does to a product's knowledge
 
-```mermaid
-flowchart LR
- A["Traditional: research"] --> B["Verify and organise"] --> C["Application"]
- D["Pet details and question"] --> E["Foundation model"] --> F["Check and format"] --> G["Pet parent"]
-```
+A pet owner enters a pet's breed, age and weight, and the app says what to feed and when to vaccinate. A few years ago the coding was the easy part. The slow part was collecting that knowledge for hundreds of breeds and checking it.
 
-![Pet-care knowledge routes](images/session1-02-pet-care.png)
-*The knowledge route changes. A reliable answer for the pet parent is still the goal.*
+![Pet-care app before and now](images/fig-2-pet-care.svg)
+*The slow step goes away. Checking the answer stays your job.*
 
-**Remember:** AI changes where knowledge comes from, not who is responsible for accuracy.
+There's a catch. That knowledge used to set the app apart, because nobody else had put in the work. Now every competitor can ask the same model, so a plain nutrition or meditation app is hard to sell.
 
-### Task-based models and foundation models
-**Machine learning** is a part of AI where patterns are learned from data. The class used a telecom PM who must retain subscribers. A list at the start of the month of customers likely to cancel lets the PM target retention offers, instead of giving promotions to everyone, including people who would have stayed.
+**Remember:** if a customer can get the same answer from ChatGPT, your app needs another reason to exist.
 
-The model learns from history. **Features** are the input characteristics (age, income, occupation were the examples), and a **label** is the known outcome (stayed or cancelled). The instructor compared it to a child learning to tell a dog from a cat through corrections. The numbers used (5,000 predicted cancellations, two lakh customers, 90–95% accuracy) were illustrative, not audited data.
+### Task-based models
 
-The rule of thumb was one trained task, one model. A retention model does not become a customer-lifetime-value model. A wrong prediction here is also not the same as a hallucination, which is the term for generative AI.
+Before foundation models, most business AI was **machine learning**: showing a computer past examples until it finds the pattern. He compared it to a child who calls a cat a dog, gets corrected, and slowly learns the difference.
 
-A **foundation model** is **pre-trained** on a very large body of material (a **corpus**) before anyone gives it a task, then reused. The instructor compared a task model's handful of terms with a foundation model's hundreds of billions of **parameters** (learned values inside the model), as an illustration of scale only. Narrow models remain useful, and they are far smaller to run.
+His example is a PM at a telecom company who has to keep subscribers. What would help most on the first of the month? A list of who is about to leave.
 
-| | Task-based model | Foundation model |
+![Offers with and without a prediction](images/fig-3-telecom.svg)
+*The model is useful because it tells you whom to act on. The numbers are teaching examples.*
+
+To build it, you feed in past customers with their details (age, income, occupation) and what happened (stayed or cancelled). But it only does this one job. To predict customer lifetime value, you train another model.
+
+**Remember:** start with the action you want to take, then ask for the prediction.
+
+### Foundation models
+
+The next idea was to put everything into one model: websites, books, journals, data sets. It's trained in advance, so you can hand it a new task without training it again.
+
+![Many task models compared with one foundation model](images/fig-4-task-or-foundation.svg)
+*Small models still have a place. They are simpler and cheaper to run.*
+
+He gave a sense of scale: 30 to 40 terms in a small prediction model against something like 350 billion in a foundation model. That's why it needs so much computing power. It also has a cut-off date, because it doesn't keep learning by itself.
+
+### Company, model, product
+
+He once watched an interview end early because the candidate called ChatGPT a model. So he covers this in every first class.
+
+![Company, model and product](images/fig-5-company-model-product.svg)
+*Names mentioned in July 2026. They change often, so learn the three columns.*
+
+Two that confuse people: **Gemini** is the name of both a model and a product, and **Copilot** is a product that runs on other companies' models. A company can also use someone else's model. Perplexity pays for image models it doesn't make.
+
+**Remember:** ask who made it, which model answers, and what the person opens.
+
+### How a language model answers
+
+It works by **probability**, not by looking up a stored answer. Finish this sentence: a class 5 student walks in, sits down and opens a… Book, school bag and water bottle are all fair guesses.
+
+![Context changes the likely next word](images/fig-6-context.svg)
+*The scores were made up in class to explain the idea. Only the ranking matters.*
+
+It also can't tell you where it learned "book", just as you can't. And it explains why the same model answers differently in Claude and in Copilot: each has a different memory of you, so the context is different.
+
+**Remember:** give it context first, then check the facts yourself.
+
+### Choosing and using a model
+
+Test two or three models on your real task and weigh **accuracy and cost** together. The best model at every step gives you a great product that costs too much to run.
+
+| Way to use a model | What it means | Watch for |
 |---|---|---|
-| Training | For one task | Broad, before any task |
-| Reuse | One task only | Many tasks |
-| Example | Likely-to-cancel list | Summarise, calculate, explain |
-| Size | Small | Very large |
-
-**Remember:** start with the action a prediction would improve, then choose the model.
-
-### Company, model, product and modality
-Four words, four different things. The **company** builds models and products. The **model** produces the underlying output. The **product** is what a person opens. A **modality** is a type of content: text, image, audio, video or code.
-
-![Company, model and product](images/session1-03-company-model-product.png)
-*The product is what the person uses. A model supplies the capability underneath.*
-
-OpenAI is the company, GPT is a model family, ChatGPT is a product. One product can use different models for text, images and video. Names overlap in places: Gemini is both a Google product and a model family, so read the sentence for which is meant. Copilot is a product, not a foundation model. Hugging Face is a platform for accessing models, not a model. Image and video examples (DALL-E, GPT image, Sora, Whisper) were mentioned, but the captions garbled several version names, so learn the categories, not the spoken list. Calling a product a model signals to an interviewer or a client that you may not understand the system underneath.
-
-**Remember:** ask who the provider is, what the person opens, and what generates the output.
-
-### How a language model answers, and why context matters
-The instructor used a simplified, early-style example. A class-five student walks in, sits down and opens something: book, school bag, pencil box, water bottle or tiffin box are all plausible. Add that the student has been playing for two hours and is very thirsty, and "water bottle" becomes the better fit. The spoken probabilities (0.97 and 0.98) were made up for teaching, so do not reuse them or add them up.
-
-The point is that the output is **probabilistic** (based on likelihood), while a **deterministic** rule gives a fixed result under set conditions. That is why generated text is not a database lookup. The model also cannot point to one exact source for a sentence, much as you cannot say which past experience made you think of a book.
-
-![Context changes the likely continuation](images/session1-04-context.png)
-*New relevant information changes which continuation makes sense.*
-
-```mermaid
-flowchart LR
- A["Student opens something"] --> B["Many plausible continuations"]
- C["Add: games and thirst"] --> D["Water bottle more likely"]
- B --> E["Still check factual claims"]
- D --> E
-```
-
-The same idea explains a student question: why does the same model name answer differently in Claude and Copilot? Context and **memory** (information retained or supplied from earlier interactions) can differ, so a model name alone does not describe the full input.
-
-**Remember:** supply relevant context, then separately check the facts.
-
-### Choosing and accessing models
-The class's advice on model choice was practical. Test the candidates on your actual task, then weigh accuracy, cost and risk together. Using the strongest, most expensive model at every step can make the product too costly. Broad provider comparisons (for example, which suits empathetic customer support or a professional B2B manual) were offered as dynamic, not as rankings. No prices or benchmark scores were given.
-
-Access is a separate question. An **API** lets software ask a provider-hosted model for output; it gives no ownership of the model and no right to install it. Downloadable open models (Qwen and DeepSeek were named) can be run on your own hardware, which brings hardware and licence questions. Two ways to bring your own information into the picture: **RAG** (retrieval-augmented generation) keeps the data outside the model and fetches it when needed, while **fine-tuning** changes the model through extra training and was described as the costlier route. Amazon's shopping assistant was cited as a fine-tuning example, but the name was garbled in the captions and no architecture was shown. A platform that uses another provider's image model is a commercial arrangement, not automatically RAG or fine-tuning.
-
-**Remember:** calling an API, retrieving information and training a model are three different operations.
+| API | Your app sends a question to the company's model and gets a reply | You pay per use and never own the model |
+| Open model | You download it (Qwen, DeepSeek) and run it yourself | You need strong hardware |
+| RAG | Your data stays outside, and the model looks it up when needed | Cheaper than fine-tuning |
+| Fine-tuning | You train the model further on your own data | Costs more. His example was Amazon's shopping assistant, Rufus |
 
 ## Worked example
-**Pet-care knowledge to customer value.**
-1. Start from the pet parent's need: information that fits this pet, not pets in general.
-2. Note the traditional work: collect, verify and organise breed and care information.
-3. Swap the knowledge source: ask a foundation model with the pet's details.
-4. Format the reply as part of the app. That is product intelligence.
-5. Verify it and add guardrails. Their detailed design was left for later classes.
-6. Ask about differentiation. If users can ask a general AI tool the same question, why choose this app? The class raised this but did not settle it.
-7. Separately, AI can help design, build and test the app. That is the creation lens, not the knowledge source.
 
-The case gave no care engine, schema, pricing or forecast. It teaches the changing work and the PM's questions.
+### The pet-care app, layer by layer
 
-**Applied to car loans.** Take a new-car loan app. A credit officer's internal pack of overnight applications, bureau flags and dealer queries is productivity. A customer asking "what EMI fits my salary?" and getting an answer is product intelligence. Prototyping the app screens is creation. Because general loan knowledge is free to everyone, the differentiator becomes how well you understand the dealer-to-credit-officer process. This mapping is a study illustration, not something said in class.
+1. **Need:** the owner of a six-month-old Labrador wants advice for that dog, not dogs in general.
+2. **Intelligence:** the app sends the pet's details to a foundation model.
+3. **Checks:** guardrails stop wrong or unsafe advice from reaching the owner.
+4. **Creation:** AI helps to design, build and test the screens.
+5. **Productivity:** each morning the PM gets a summary of customer issues.
+6. **The open question:** why would the owner use this app instead of asking ChatGPT? The class left this for later sessions.
+
+**Applied to car loans** (my example). The credit officer's morning pack of new applications is productivity. "What EMI fits my salary?" answered in the app is intelligence. Building the screens is creation. Everyone has general loan knowledge, so the edge is knowing how a dealer, a customer and a credit officer really work together.
 
 ## Frameworks to reuse
 
-| Area | Blank form | Class example |
-|---|---|---|
-| Productivity | Task: __. Prepared output: __. Human check: __. | Morning competitor, sales and issue pack, checked by the PM |
-| Intelligence | User question: __. Reference information: __. Response check: __. | Pet details and question to a model, then check and format |
-| Creation | Stage: __. AI-supported work: __. Checkpoint: __. | Idea, prototype, build, tests, deployment, changes |
+### Sort any AI idea by layer
 
-**Task-model planning form:** business objective __ · decision timing (before what happens?) __ · features and known outcome __ · what the model predicts __ · action taken with the prediction __ · how accuracy is checked __.
+| Layer | Fill this in |
+|---|---|
+| Productivity | My task: ___. What AI prepares: ___. What I check: ___ |
+| Intelligence | The user's question: ___. Where the knowledge comes from: ___. The guardrail: ___ |
+| Creation | The stage: ___. What AI does: ___. Who approves: ___ |
 
-**Model-selection record:** task __ · relevant context __ · candidate models __ · quality evidence from trying the real task __ · cost __ · missing checks __ · decision and reason __.
+### Before asking for a prediction model
 
-These are study aids built from the class, not instructor templates.
+Fill in five things: the business goal, the date you need the list by, the past data you have, what you will do with the list, and how you'll know it was right.
 
 ## Self-test
-1. Name the three areas in the PM-with-AI framework.
-2. Which is correct: (A) OpenAI is a model, (B) ChatGPT is a product, (C) GPT is a company?
-3. Why is a cancellation prediction useful before the month ends?
-4. How do RAG and fine-tuning differ?
-5. Two interfaces using the same model name give different answers. What do you check first?
 
-**Answers**
-1. Productivity amplifier, product intelligence and full-stack product creation.
-2. B. OpenAI is the company and GPT is a model family.
-3. It lets the PM make targeted retention offers before customers leave, instead of broad offers to everyone.
-4. RAG uses information that stays outside the model and is fetched when needed. Fine-tuning changes the model through extra training.
-5. The context and memory around the request. A model name does not prove identical input.
+1. Name the three layers and say who each one helps.
+2. Which is right: OpenAI is a model, ChatGPT is a product, or GPT is a company?
+3. Why does the telecom PM want the list on the first of the month?
+4. What's the difference between RAG and fine-tuning?
+5. The same model answers differently in two apps. What do you check first?
+
+### Answers
+
+1. Productivity amplifier (you), product intelligence (your customer), full-stack creation (the build).
+2. ChatGPT is a product. OpenAI is the company and GPT is the model.
+3. To send offers to the people likely to leave, before they leave.
+4. RAG looks up data kept outside the model. Fine-tuning changes the model itself.
+5. The context and memory each app is sending along with your question.
 
 ## Homework from this class
-Sameer's to do. These are not done for you.
 
-| Task | What to do | Deadline |
-|---|---|---|
-| In-class research | Compare firms, products and models across text, image, video, audio and code (OpenAI, Anthropic, Google, Perplexity and the Elon Musk-associated company were suggested) | Five-minute activity; no submission format stated |
-| Revision | Revisit the terminology and concepts | Before the next discussion; no date stated |
-| Shared reading | Read the slides, whiteboards and the three-area framework paper once available | Before the next class; the materials were not in the folder |
+- In the break: list the companies, their models and their products. The company, model and product picture above covers it.
+- Read the slides, the whiteboards and his framework paper once they are shared.
 
-No graded assignment, due date, upload destination or rubric was given.
+Nothing had to be submitted.

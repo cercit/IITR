@@ -1,117 +1,106 @@
-# Class 40: Spotify and Netflix AI Engines, and RAG
-11 December 2026 · Arun Nandewal · Academic Session 40
+# Class 40: Netflix, Spotify, and how RAG works
+
+11 December 2026 · Arun Nandewal · Portal title: "Case Study: Spotify & Netflix AI Engines"
 
 ## The class in one minute
 
-- Netflix's home page is many recommendation models, one per row, plus personalised thumbnails and descriptions, all tuned for a viewer who decides within 60–90 seconds.
-- Spotify's weekly playlist of 30 new songs is how it finds the listeners with real taste; Arun framed it as exploit, explore, explain.
-- LLMs only know what they were trained on. Patching that through uploads, prompts, retraining or fixing answers afterwards doesn't scale.
-- RAG (retrieval-augmented generation) finds the few relevant pieces of your own data, adds them to the prompt and then answers, with sources.
-- Building it means collecting, converting to text, chunking, embedding, storing, retrieving and generating; chunk size and overlap are the key tuning choices.
+- A Netflix page isn't one algorithm. Each row has its own.
+- Good recommendations mix what you love with something new, and say why.
+- RAG: find the right pieces of your own papers, add them to the question, then answer.
+- How you cut the papers into pieces decides much of the quality.
+- Bad papers in, bad answers out. RAG can't fix that.
 
 ## Core ideas
 
-### Netflix: a page of many models
+### Netflix
 
-The setup Arun gave, which he said came from a Google L6 interview: viewers spend 60–90 seconds on the home page before giving up, about 80% of viewing comes from recommendations, and better personalisation was worth around $1 billion a year. What would you do?
+Interview question from class: "You have 60 to 90 seconds before the viewer gives up. Improve the page." That time comes from Netflix's own paper of 2015. It also says that recommendations shape about 80% of the hours watched, search the other 20%, and that the whole system saves more than $1 billion a year ([paper](https://gwern.net/doc/reinforcement-learning/exploration/2015-gomezuribe.pdf)).
 
-Classmates suggested short trailer-style reels by genre, top-three picks, regional ratings and vernacular content. Arun shared a stronger candidate's ideas: let viewers create their own ending, cut 30-second clips from the parts of a show that are trending as memes, and generate descriptions and banners for each viewer instead of static posters. He asked why almost nobody in class reached for generative AI.
+"Continue watching" is one job. "Top picks for you" is another. Even the picture on a film changes from person to person.
 
-What Netflix does, as he described it: every row on the home page is a separate model with its own team and PM, a foundation model launched in 2025 sits on top, and thumbnails and descriptions change by viewer and context and are A/B tested. The open problem he left: of 100 recommended items, 96 are seen as useful but only 88 get watched. Closing that gap, with a revenue case, is the kind of question to expect in interviews.
+![Netflix numbers](images/fig-1-netflix.svg)
+*From a paper by Netflix and university researchers, 2025 ([arXiv](https://arxiv.org/abs/2511.07280)).*
 
-**Remember:** question why each part of a product behaves as it does; usually there is a separate model and team behind it.
+### Spotify
 
-### Spotify: exploit, explore, explain
+Every Monday, *Discover Weekly* brings 30 songs you haven't played. It uses three clues: **people like you**, **words written about a song**, and **the sound itself**. The last one helps a brand-new song that nobody has played yet.
 
-Every Monday Spotify serves 30 songs you haven't heard. Arun said 70% of listeners saved at least one and 40 million came back the next week in the first year. Behind it are collaborative filtering (people who play the same tracks), language models that read how music is described online, and audio models that analyse the sound itself and tell lyric-listeners from music-lovers.
+![Explore, exploit, explain](images/fig-2-eee.svg)
+*The idea comes from a Spotify research paper of 2018.*
 
-His framework: exploit the masses, who pay for premium; explore by showing unfamiliar music to find the few with real taste; explain by asking that group what comes next, so Spotify can find and sign artists early. He compared it to fashion, where fashion weeks set trends, fast followers copy them within a year and the mass market follows after that.
+Why does the business want this? New artists you'd find only there keep you from leaving. In the same way, a clothes site earns more on its own brands.
 
-**Remember:** the users who shape the next product are rarely the ones who generate most of today's revenue.
+### RAG, step by step
 
-### Why plain LLMs fall short
+![RAG](images/fig-3-rag.svg)
+*In the demo, live cricket commentary went in. The question found the right ball out of six pieces.*
 
-Arun had the class ask an LLM which school a classmate went to. It named the wrong college and offered an unrelated doctor. Models have fixed knowledge, limited context and fill gaps by guessing.
+Why not just paste everything into the prompt? It costs more each time, and the important line gets lost. Why not train the model? It's costly, and next week the facts change.
 
-You could feed the data in at three points. At the input, by uploading files or pasting facts into every prompt: repetitive and risky. In the model, by retraining (costly, and knowledge changes) or growing fine-tuning instructions (they bloat, go stale and raise token cost). At the output, with code or scrapers that patch the answer: you can't code for everything and the answer reads broken.
+### Cutting into pieces
 
-**Remember:** adding knowledge by retraining or giant instructions breaks as soon as the facts change.
+![Three ways to cut](images/fig-4-chunks.svg)
+*The overlap keeps a thought from being cut in two. In class: about 1 letter in 10.*
 
-### What RAG does
+### Corrections
 
-RAG retrieves the relevant facts from your own store, augments the prompt with them, then generates. A good RAG system keeps data current, stays accurate, uses few tokens because only relevant chunks are sent, and earns trust by citing sources.
+| Said in class | More exact |
+|---|---|
+| Netflix shows 100 items, 96 are useful and 88 are watched. Close that gap | These numbers mean something else. Today's system is 100. An older method gives 96, and a popular list 88. See the picture above |
+| Recursive cutting: a new piece at every full stop | It tries big breaks first (paragraphs), then smaller ones, until the piece is small enough |
+| Embeddings keep the data secret, since they're only numbers | No. Someone can guess much of the text back from them. Protect them like the papers |
+| The latest data always flows in by itself | Only if you build that. When a paper changes, prepare it again and delete the old pieces |
+| RAG can't use images | It can, if you turn them into text first, or use a model that reads images |
 
-In the demo, Arun pasted live cricket commentary; it was split into six chunks, and for "who got Candler out?" only the one relevant chunk was used to answer "dismissed by Rana".
-
-```mermaid
-flowchart LR
-  S["Sources"] --> P["Parse to text"] --> C["Chunk"] --> E["Embed"] --> V["Vector DB"]
-  Q["Question"] --> R["Retrieve top-k"]
-  V --> R --> A["Prompt + sources"] --> G["Answer with citations"]
-```
-
-On the RAG playground, retrieving the top two of 10,000 documents used about 753 tokens. Sending everything every time would blow the cost up. Without a "cite your sources in brackets" line in the retrieval prompt, the answer carries no citations.
-
-**Remember:** retrieve, augment, generate, and always ask for citations.
-
-### Chunking choices and limits
-
-Large chunks are quicker but less precise; small chunks are precise but slower and need more storage. Overlap, the text shared between neighbouring chunks, keeps meaning from being cut mid-thought; Arun's rule of thumb is about 10% (500-character chunks, 50 overlapping).
-
-Three strategies: fixed character (every N characters), recursive character (split at natural breaks like full stops) and parent-child (a hierarchy, such as match, team, bowler, overs, so a question about one bowler pulls only her overs).
-
-Limits: retrieval adds delay; bad data gives bad answers; duplicates pile up unless removed; images and video aren't parsed; and RAG can't spot personal data, so whoever uploads must remove it. RAG reduces hallucination rather than causing it.
-
-```mermaid
-flowchart TD
-  M["Match"] --> I["India"]
-  I --> B1["Sneh Rana"]
-  I --> B2["Kranti"]
-  B1 --> O1["Over 1"]
-  B1 --> O2["Over 3"]
-  B2 --> O3["Over 2"]
-```
-
-**Remember:** small chunks with about 10% overlap, and clean the data before it goes in.
+**Remember:** RAG lowers made-up answers. It doesn't end them. Always ask it to say "I couldn't find it".
 
 ## Worked example
 
-Yeshvi built a no-code RAG assistant live on Pinecone. She created an account, saved the API key, created an assistant, uploaded a document as text only (multimodal parsing would create extra chunks and cost), and asked questions about it. One file became five chunks; answers pointed to the exact page and line. Pinecone handles chunking, embedding and storage and charges for all of it. Dify, a low-code tool, lets you control chunking and storage; n8n makes you build each step yourself. Those two builds moved to the Sunday workshop.
+### "Improve Netflix's page": my answer in two minutes
 
-Applied to car loans: a credit team could index its lending policy, product notes and RBI circulars. A credit officer asks for the maximum loan-to-value for a self-employed buyer of a new car and gets the answer with the policy clause cited. Parent-child chunking (policy, product, segment, rule) fits, the index must refresh when policy changes, and applicant files with personal data stay out.
+1. **Ask first:** which viewer? I take a couple at 10 PM, after work, who can't agree.
+2. **Problem:** each of them has a different list. They scroll, and stop.
+3. **Idea:** a button "Tonight, for two". Pick two profiles and a time, such as 40 minutes. It shows **three** films with a reason: "Funny like the ones Asha saves, short like Ravi's."
+4. **Main number:** share of evenings when something starts within 90 seconds and is watched past half.
+5. **Must not get worse:** hours watched in a month, and people who cancel.
+6. **Test:** half the homes with two profiles, for four weeks.
+7. **Biggest risk:** one person's private taste shown to the other. So hide what's marked private.
+
+**Applied to car loans** (my example). A dealer's app shows ten schemes. *Exploit:* the scheme this dealer uses most. *Explore:* one new scheme that fits this customer. *Explain:* "Because the customer is salaried and pays 20% down." For loans, the reason isn't only nice. It must be true, and a person must be able to check it.
 
 ## Frameworks to reuse
 
-| Decision | Options |
-| --- | --- |
-| Sources | Files, web, APIs, live feeds |
-| Chunking | Fixed, recursive, parent-child; about 10% overlap |
-| Store | Pinecone, Supabase or another vector database |
-| Retrieval | Top-k and a retrieval prompt asking for citations |
-| Hygiene | Remove duplicates and personal data; refresh on change |
+### Plan a RAG helper
+
+| Question | Fill this in |
+|---|---|
+| Which papers, and who keeps them up to date? | ___ |
+| Who may see which paper? | ___ |
+| How do I cut them? Size, overlap | ___ |
+| How many pieces for each question? | ___ |
+| What if nothing fits? | ___ |
+| 20 test questions with the right page | ___ |
 
 ## Self-test
 
-1. Why is each row on Netflix's home page handled separately?
-2. What are exploit, explore and explain in Arun's Spotify framework?
-3. Why is fine-tuning a poor way to add facts that change?
-4. List the RAG preparation steps.
-5. What does chunk overlap protect against?
+1. What do R, A and G stand for?
+2. Why keep a small overlap between pieces?
+3. A new song has no plays. Which clue can still recommend it?
+4. The leave policy changed yesterday, and the bot tells the old rule. Why?
+5. Explore or exploit: a food app shows your usual biryani first?
 
 ### Answers
 
-1. Each row is its own model with its own team, inputs and outputs.
-2. Earn from the mass of users; find the few with real taste; ask them what comes next.
-3. The instructions keep growing, go out of date and raise token cost.
-4. Collect, parse to text, chunk, embed, store in a vector database.
-5. Meaning being cut off at chunk boundaries.
+1. Retrieve, augment, generate.
+2. So a thought at the edge isn't lost.
+3. The sound itself, or words written about it.
+4. Nobody prepared the new paper, or the old pieces are still there.
+5. Exploit.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Make a table of the three ways to cut text. Post it.
+- Close Netflix's gap, with a revenue guess.
+- Build a Pinecone assistant on your own papers.
 
-- Make a table of fixed, recursive and parent-child chunking with pros, cons and best use cases, and turn it into this week's LinkedIn post.
-- Write how you would close Netflix's gap between 96 items seen and 88 watched, with a revenue estimate.
-- Build a Pinecone assistant on your own text documents.
-- Get n8n and a vector database account ready, and join the Sunday 12–3 PM workshop.
-- Fill in the feedback poll.
+The table and the Netflix answer are done. Pinecone needs my own login.

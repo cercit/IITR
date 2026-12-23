@@ -1,139 +1,141 @@
-# Class 06: Competitive teardown and opportunity assessment
-30 July 2026 · Arun Nandewal, with Rohit reviewing the student exercises · Portal title: Academic Session 6, "Workshop: Competitive Teardown and Opportunity Assessment"
+# Class 06: Competitor research and picking an opportunity
+
+30 July 2026 · Arun Nandewal, with Rohit Roy · Portal title: "Workshop: Competitive Teardown & Opportunity Assessment"
 
 ## The class in one minute
-- Competitor research looks at features, pricing, business models, why customers leave, market share, investment and failed experiments. It should feed a decision and not stop at collecting facts.
-- Do it whenever you plan to add or improve a feature. There is no universal daily, weekly or quarterly schedule.
-- Use the product yourself, and read release notes, official pricing and customer feedback. AI gives a first pass, not a replacement for hands-on checking.
-- The live chain: compare features, pick one opportunity, run a SWOT on that opportunity, then size it with TAM, SAM and SOM. The Blinkit example picked scheduled or bulk orders and found a risk to the fast-delivery brand.
-- Pricing was the item students most often left out of their comparisons. Keep the feature table, SWOT and sizing together as portfolio evidence.
+
+- Study rivals to make a decision, not to make a list.
+- Do it whenever you're about to change your product. There's no fixed calendar.
+- Use the rival's app yourself. AI can't do that part for you.
+- What works for them may not work for you. A SWOT helps you check.
+- Then ask how many people it could reach and how much it could earn.
 
 ## Core ideas
 
-### What competitor research covers
-**Competitor research** is the systematic gathering and interpretation of facts about rival products, pricing, positioning and strategy, to find gaps and opportunities. **Positioning** is how a product is presented to a particular customer relative to alternatives. The class crowdsourced ten things to watch: what competitors are doing, where they spend, who is gaining or losing share, which ideas worked or failed, R&D (research and development) spending, why customers leave, product-market fit (the product meets a market need strongly enough to gain traction), features, growth potential and where industry investment is going.
+### From "they have it" to "should we do it?"
 
-A **forming market** is a new market still being settled, and quick commerce was the example. Missing a key capability while habits are forming can cost adoption. Legacy businesses do not automatically lose when a market shifts; they are forced to innovate. Amazon Now and Flipkart Minutes illustrate that, though no success forecast was made. Spending patterns hint at direction, such as operational cost work in food delivery versus AI R&D elsewhere. The company-specific claims made in passing (foundries, valuations, partnership terms) are not backed by anything in the folder, so do not repeat them as fact.
+![Four steps to a decision](images/fig-1-decision-chain.svg)
+*The whole class in one line, using Blinkit as the example.*
 
-Another company's failed idea is evidence, not a ban. If someone is hurt in a swimming pool, nobody concludes that no one should swim. Ask whether the cause was execution, timing, market readiness or capability. A rival's success does not guarantee it will work for you either. JioSaavn, Spotify and YouTube Music showed customers moving for recommendations, podcasts and **bundling** (several benefits sold together): someone may pick YouTube Premium partly because ad-free video and music come in one package.
+Research on rivals answers five questions:
 
-**Remember:** competitor evidence is a starting point for judgement. It does not replace it.
+1. **What must we offer?** In a new market, a missing feature can cost you customers. When one quick delivery app sold gold and silver coins at Diwali, the rest followed.
+2. **Where is their money going?** Funding and spending show where the market is heading.
+3. **Who is gaining and losing?** If a rival is losing people, find out where they go.
+4. **What did they try that failed?** You don't have to repeat it. Zomato tried selling cancelled orders cheaply. Swiggy didn't copy that, but both have large party orders now.
+5. **Why do people leave us?** JioSaavn users moved to Spotify for its recommendations, and to YouTube Music because it comes with ad-free YouTube.
 
-### How often, how big, and whom to compare with
-The instructor rejected a fixed rhythm. Research is needed when you consider adding or improving a feature, and it should influence a decision you can actually make. Waiting until metrics fall can leave you blind to a change, but endless research without capacity to act wastes time. The Word document gave rough illustrative cadences (daily for AI and LLM companies, weekly for the quick-commerce and food apps, monthly for travel and streaming, quarterly for office products, annually for phones). Treat them as examples, not release schedules.
+These examples are as told in class.
 
-How fast to ship depends on your resources, how often customers can absorb change, and the industry's pattern. **Cognitive feature load** is the effort users spend understanding repeated changes. Picture preparing for an exam while the syllabus keeps changing.
+A rival's failure isn't proof, though. If someone got hurt jumping into a pool, that doesn't mean nobody should swim. And a rival's success isn't proof either. Audio podcasts did well for Spotify abroad, but Arun says Indian listeners prefer video.
 
-The six measures named were adoption, engagement, repeat rate, revenue per customer, task success and CSAT (customer satisfaction). There is no fixed order. If a new entrant lacks orders, growth is the question; if damaged items and missing items climb, quality is. Start from the real problem.
+**Remember:** copying features never makes you the better choice.
 
-Do not compare only with companies of your own size. A startup can change a giant's market and a giant can add a feature that threatens a startup, the David and Goliath point. The remark that such startups "closed overnight" was rhetorical and is unsupported. Also, user research and competitor research run in parallel. Customers name other products they use, which points your competitor research. A competitor feature you spot becomes a prototype to show users.
+### It works together with user research
 
-![User and competitor research inform each other](images/class06-02-research-loop.png)
-*Neither stream has to finish before the other begins.*
+![Two kinds of research feeding each other](images/fig-2-two-kinds.svg)
+*Neither has to come first.*
 
-```mermaid
-flowchart LR
- A["Users describe tasks and alternatives"] --> B["Explore competing workflows"]
- B --> C["Find a feature or gap"]
- C --> D["Discuss or prototype with users"]
- D --> A
-```
+Never assume people use only your product. Excel users have Google Sheets open too.
 
-**Remember:** more change is not automatically more value, and size is not a reason to ignore a rival.
+### How often?
 
-### Match the question to the source
-For features, use the app yourself, read store descriptions and release notes, and try the capability. The instructor warned against relying only on ChatGPT or Claude. For pricing and **GTM** (go-to-market, how the company reaches customers), read pricing pages, plans and trials, and note the route to the customer (the Masai enrolment call is a sales-led example). For customers moving away, read reviews, forums and social accounts. For funding, read company filings and reports. The word "scraping" was explained simply as visiting and studying a website; no code was shown.
+Most of the class said every quarter. Arun's answer: do it each time you plan to add or improve something. So it follows your release cycle.
 
-| Research type | Main question | Sources |
-|---|---|---|
-| Feature | How does the task actually work? | Hands-on use, release notes, blogs |
-| Pricing and GTM | What is sold, to whom, at what price? | Pricing page, trial, sales contact |
-| Customer movement | Why do users prefer the alternative? | Interviews, reviews, forums |
-| Funding | What direction is being funded? | Filings, reports, investor announcements |
+![How often products change](images/fig-3-how-often.svg)
+*Examples from class. The faster you ship, the more often you look.*
 
-**Remember:** pick the source that fits the question, and note the date of the evidence.
+Don't wait for your numbers to drop. Kodak and the Walkman looked healthy until they didn't.
 
-### From feature table to SWOT
-The live exercise: open the prompt library, copy the feature-analysis prompt, choose Claude, and enter Blinkit with its website and app. It returns positioning, a feature matrix, insights and five candidate features. Students repeat it for their own product. Rohit's review of student work asked for pricing, larger rivals (Apple and Whoop in fitness) and a link between the table and a problem you could solve.
+How often should you release? It depends on how many people you have to build it, how much change your customers can take, and what others in your market do. Uber doesn't need a new feature each week. People use it the same way every time.
 
-From the five Blinkit candidates (stronger loyalty tiers, partner bundles, deeper private labels, scheduled or bulk ordering, trust badges), the instructor chose bulk ordering for weekly stock-up. The generated **SWOT** (strengths, weaknesses, opportunities, threats) for that feature:
+Size doesn't protect anyone. Small firms beat Nokia. And when Google launched Stitch, several small design tools lost their market overnight.
 
-| SWOT | Blinkit bulk-order example |
+### Where to look
+
+| You want to know | Go here |
 |---|---|
-| Strengths | Dense dark stores, brand trust, active users, operations and tech |
-| Weaknesses | Small-basket store format, no stock-up loyalty, untested bulk fulfilment, thin margins |
-| Opportunities | Weekly stock-up, higher average order value, less discount dependence |
-| Threats | Dilution of the fast brand, rivals owning the occasion, new capex and logistics, cannibalising quick orders |
+| Features | Use the app yourself. If there's a fee, pay it or take the free trial |
+| What changed | "What's new" on the Play Store and App Store |
+| Price and sales approach | Their website, and a call to their sales team |
+| Why people like or leave them | Reviews, Instagram, YouTube, consumer forums |
+| Where they'll invest next | Quarterly results, funding news, company blog |
 
-A **dark store** is a fulfilment location for orders, not for browsing. **Cannibalisation** is one offer taking demand from another of your own. **Capex** is spending on long-lived assets. The conclusion was conditional: a separate "Bazaar" or "Weekly" flow could protect the fast-delivery promise better than mixing big slow orders into the core app. Two conflicts stand: the feature table already marks scheduled orders as present for Blinkit while recommending them as an opportunity, and the image says average order value rises while one spoken line said it would fall. The notes keep both unresolved.
+Rohit noticed that nearly every student's comparison had left out the price. A fitness band may look great until you see it costs $200 to $300 a year.
 
-![SWOT for Blinkit's proposed bulk-order flow](images/class06-03-bulk-swot.png)
-*A redraw of the class's generated analysis. It is not verified company data.*
+**Remember:** an hour using a rival's new feature teaches you more than a page about it.
 
-**Remember:** a feature table finds possibilities. The SWOT checks whether this company can actually deliver one.
+### SWOT: one idea at a time
 
-### Sizing the opportunity: TAM, SAM, SOM
-**TAM** (total addressable market) is the whole potential market. **SAM** (serviceable available market) is the part your product can reach. **SOM** (serviceable obtainable market) is the realistic share you can capture. The deck defines SOM as realistic share, while the live class simplified it to where the company currently operates. Potential customers count even if they have not subscribed yet. Geography, availability, offer and segment narrow the number step by step.
+A SWOT on a whole company is too wide to help. Take the one feature you picked and ask what would help or hurt you.
 
-```mermaid
-flowchart TD
- A["TAM: overall opportunity"] --> B["SAM: reachable segment"]
- B --> C["SOM: realistic obtainable share"]
-```
+![SWOT for bulk ordering on Blinkit](images/fig-4-swot.svg)
+*Drafted by AI in class, then talked through. Top row: inside the company. Bottom row: the market.*
 
-![Market scope narrows before a capture estimate](images/class06-04-market-scope.png)
-*Whole opportunity, service reach, realistic capture.*
+This one ended with a suggestion instead of a yes or no: keep the 10-minute service as it is, and test bulk orders as a separate weekly bazaar.
 
-The deck added two methods: **top-down** (start with an industry number and narrow it) and **bottom-up** (users times price), with **triangulation** meaning check with more than one approach. Its Airbnb example worked as 20% of a $300 billion SAM giving $60 billion, a deck figure, with the share applied to the SAM and not the TAM.
+**Remember:** a good SWOT changes the idea. If it only praises it, look again.
 
-The class's Blinkit image gave TAM about ₹61,500 crore, SAM about ₹21,500 crore and SOM about ₹1,450 crore, labelled with about 90 million users, 20 million households and 2 million households. These mix users and households, give no derivation and cite no reports. They are AI-generated illustrations, and "UMC" was spoken as upper middle class but labelled urban households, which needs clearing up before reuse.
+### TAM, SAM, SOM: how big is it?
 
-**Remember:** reachable people are not revenue, households are not users, and an AI image is not a calculation.
+![TAM, SAM and SOM](images/fig-5-tam-sam-som.svg)
+*Total, serviceable and obtainable market. Each one sits inside the last.*
+
+**A correction worth knowing.** In class, SOM was "where the product is available today". The usual meaning is the share you can realistically *win* in the next few years, given your rivals and budget. Being present in a city doesn't mean you'll get everyone there. Use the usual meaning in the exam.
+
+AI came up with 90 million, 20 million and 2 million users for Blinkit's bulk orders. Treat numbers like these as a draft. Open the sources, and write down each assumption.
+
+**Remember:** leaders ask about SOM. A huge TAM impresses nobody.
 
 ## Worked example
-**Blinkit bulk ordering.**
-1. Define the company and channel: Blinkit, India, website and app.
-2. List alternatives: Zepto, Instamart, BigBasket, Flipkart Minutes and Amazon Now (the last one is in the narrative but not in the matrix).
-3. Read the gaps in features and pricing. Pricing still needs checking.
-4. Choose one opportunity: weekly stock-up and bulk ordering.
-5. Test fit with a SWOT: the fast network helps, but small baskets, bulk logistics, brand expectation and cannibalisation are constraints.
-6. Form a conditional proposal: a clearly separate Weekly flow, not a promise of the same speed.
-7. Choose the sizing scope: India, B2C, urban upper-middle households, after dropping business customers.
-8. Audit the numbers: 90 million users, 20 million households and 2 million households do not form one funnel without a conversion assumption.
-9. Save the whole chain so another reader can see the reasoning and the doubts.
 
-This is a repeatable way to make a feature decision explicit, not proof that Blinkit should launch bulk orders.
+### Should Blinkit take large scheduled orders?
 
-**Applied to car loans.** A lender asks whether to add a "pre-approved offers for existing customers" feature. Compare how rival lenders and bank apps handle it (use their apps, read their rate pages). Pick that one opportunity and run a SWOT: your customer base and repayment data are strengths, a thin product team is a weakness, risk of cannibalising fresh-lead sourcing is a threat. Size it: all new-car buyers in your states (TAM), those with a loan track record with you (SAM), and the share your branches can realistically convert (SOM). The units must stay the same at each step. This is my illustration, not from class.
+1. **Compare** with Amazon, Flipkart, BigBasket, Instamart and Zepto. Five gaps come up, such as own brands, quality badges and scheduled bulk orders.
+2. **Pick one:** scheduled bulk orders.
+3. **SWOT:** strong stores and trust, but bikes can't carry a month's groceries.
+4. **Size it:** upper middle-class homes in cities, direct customers only.
+5. **Decide:** run a small weekly bazaar in one city before changing the main app.
+
+**Applied to car loans** (my example). A rival lender promises approval in ten minutes. Don't copy the promise. Apply to them yourself and read their reviews. If the approval is quick but the money takes four days, your opportunity is a date you can keep. Then size it: new-car buyers in India, those buying from dealers you work with, and those you could win this year.
 
 ## Frameworks to reuse
 
-**Research note:** decision __ · question __ · product or segment __ · source __ · observation __ · date of evidence __ · uncertainty __ · implication __.
+### Comparison table
 
-**Feature comparison:** rows are user tasks plus price; columns are our product and direct and indirect alternatives; each cell holds observed availability, evidence and uncertainty. A blank or AI-generated claim is not proof that a feature is absent.
+| | Us | Rival 1 | Rival 2 |
+|---|---|---|---|
+| Best feature | ___ | ___ | ___ |
+| Price | ___ | ___ | ___ |
+| What users complain about | ___ | ___ | ___ |
+| Changed in the last 3 months | ___ | ___ | ___ |
 
-**Sizing sheet:** product __ · geography __ · customer __ · unit (users, households or revenue) __ · period __ · sources __ · TAM __ · SAM filters __ · SOM assumptions __ · risks __. Bottom-up: customers __ × spend for the period __ = revenue potential __.
+### Decision line
 
-**Market share:** state the measure (revenue, users or transactions), the denominator, geography, period and source. Downloads are not rides or revenue.
+We should / shouldn't build ___ because our strength is ___, the main risk is ___, and we could win about ___ customers.
 
 ## Self-test
-1. Why is a competitor's failed feature not proof that yours will fail?
-2. Give two sources you would use for feature research and one for pricing.
-3. What is the SWOT chain meant to check that a feature table cannot?
-4. Define TAM, SAM and SOM in one line each.
-5. The Blinkit sizing image shows 90 million users, then 20 million households, then 2 million households. What is wrong with treating it as a funnel?
 
-**Answers**
-1. The failure could be execution, timing, market readiness or capability. Check why before drawing a conclusion.
-2. Hands-on use of the app and its release notes; for pricing, the pricing page, plans or a trial.
-3. Whether this company, with its strengths, weaknesses and brand, is ready and suited to the opportunity.
-4. TAM is the overall market, SAM the part you can reach, SOM the realistic share you can capture.
-5. It mixes users and households, has no conversion assumption and no source, so the steps are not consistent.
+1. When should you do competitor research?
+2. A rival's feature failed. Should you drop the same idea?
+3. Which part of a SWOT comes from outside the company?
+4. Your app runs in 40 cities. Is everyone there your SOM?
+5. What do most student comparisons leave out?
+
+### Answers
+
+1. Whenever you plan to add or improve something.
+2. Not at once. Find out why it failed and whether you're in a better position.
+3. Opportunities and threats.
+4. No. That's closer to SAM. SOM is the share you can really win.
+5. The price.
 
 ## Homework from this class
-Sameer's to do. These are not done for you.
 
-- Create your own competitor and feature analysis for a product of your choice, select one opportunity, add a SWOT, and run TAM, SAM and SOM for that feature.
-- Keep a named copy in your weekly or class portfolio folder.
-- Use an LLM to quiz yourself on the taught topics.
-- LinkedIn sharing is encouraged. No explicit due date or submission format was saved. The review noted that practice and understanding matter more than merely posting that it is done.
+- Compare features for a product you choose, pick one opportunity, then do a SWOT and a TAM, SAM, SOM for it.
+- Practise by asking an AI to test you with two questions on each topic.
+
+Mine asks whether Rapido should go between cities.
+
+![My homework: Rapido compared with four rivals](images/my-homework-rapido.jpg)
+*My homework: Rapido next to its rivals, checked in December 2026.*

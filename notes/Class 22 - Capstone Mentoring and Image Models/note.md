@@ -1,148 +1,139 @@
-# Class 22: Capstone mentoring and image models
+# Class 22: Project reviews, and how AI makes pictures
 
-25 September 2026 · Arun Nandewal · portal title "S1 Project Workshop: Comprehensive Mentoring"
+25 September 2026 · Arun Nandewal · Portal title: "S1 Project Workshop: Comprehensive Mentoring"
 
 ## The class in one minute
 
-- A capstone needs more than a good-looking prototype: show the target segment and its size, the competition, pricing, the minimum product and a documented growth journey.
-- Research counts when it changes your plan. Small surveys are fine if you state their limits and keep planned interviews apart from completed ones.
-- Image classification labels a picture, captioning describes it, and generation creates a new one. They are different tasks.
-- A GAN trains two models against each other; a diffusion model learns to reverse added noise.
-- A good image prompt names the subject, action, setting and emotion, then adds medium, material, camera, lighting and palette.
+- Three students showed their HireMate work. The strong ones had real users and numbers.
+- Early image models could only name a picture. Today's can make one.
+- A GAN is a forger against an inspector. Diffusion starts with noise and cleans it.
+- A good picture prompt says who, what, feeling, place and how it's shot.
+- For many PMs, the harder job is finding fake pictures, not making them.
 
 ## Core ideas
 
-### What the capstone reviews asked for
+### What the project reviews taught
 
-Three students presented work in progress, and the instructor's feedback was consistent. Sameer's idea was a focused interview-preparation product for early-career BFSI roles (banking, financial services and insurance), such as credit analysis, field sales and collections. He called it 30–40% complete and had only about 15–20 survey responses. The instructor praised the segmentation and depth.
+Before you submit, check that you have all of these:
 
-Hamza presented Hiremate, aimed at institutions and bootcamps instead of individual candidates. A learner records a video answer to a role-and-company question, a mentor dashboard receives it, and Hamza manually runs the transcript through an LLM and sends back a score. That is a **concierge MVP** (a person delivers key parts by hand) or a **Wizard-of-Oz MVP** (it looks automated, but a person works behind the scenes). The pricing tiers were free for up to 50 students, a standard tier for up to 150, and a negotiated enterprise tier with white-labelling (selling under the customer's brand). A third student showed a wireframe linking students at less-recruited colleges, placement officers and employers.
+- One clear customer, and how many of them there are.
+- What competitors do, and why that isn't enough.
+- The path from 0 to 1,000, to 5,000, to 10,000 users.
+- The MVP and the price.
+- What you learned from real people, even when it proved you wrong.
 
-The same gaps came up each time: target size and segment, competition, and a written growth path. A screen alone does not explain why the screen should exist. The submission is a short recorded walkthrough of about three minutes plus a structured document, with shareable access. Deadline statements in the recording conflicted (no fixed date, then 30 September), so check the course system.
+I showed my own version in this class. In my survey, one of my guesses failed: I expected field staff to want practice in Hindi or a local language, but most chose English. That's worth saying out loud. Only 14 people finished the survey in the end, so it's a hint, not proof.
 
-```mermaid
-flowchart LR
- A[Target and problem] --> B[Competition and alternatives]
- B --> C[Minimum product and pricing]
- C --> D[Prototype]
- D --> E[Growth journey]
- E --> F[Explain the evidence]
-```
+### From naming to making
 
-![Research, decisions and a useful portfolio](images/class22-01-capstone-chain.png)
-*A prototype needs the reasoning before it and a plan after it.*
+![How image models changed](images/fig-1-timeline.svg)
+*Years are rough. The older kinds are still in daily use.*
 
-**Remember:** show the thinking behind the screens as clearly as the screens.
+### GANs: a forger and an inspector
 
-### Research that changes the plan
+GAN stands for generative adversarial network. "Adversarial" means the two parts work against each other.
 
-Sameer's survey did something useful: it challenged his assumptions. Many respondents preferred English to regional-language practice, so he revised that idea. Payment tied to a job raised distrust, so he dropped that direction. One question had 13 usable answers: eight chose monthly unlimited, four chose free only, one chose per-session payment. That is a small-sample reading, not a market forecast. He also said two HR interviews were planned but not yet done. Record those as planned.
+![A GAN](images/fig-2-gan.svg)
+*In class, three students played this as a drawing game.*
 
-**Remember:** a small survey is evidence of what to test next, not proof of demand.
+Weak points: it can be slow or hard to train, and it copies its examples. If most animal memes are cats and dogs, you won't get a cow.
 
-### Understanding an image versus generating one
+### Diffusion: cleaning up noise
 
-**Classification** picks a label for an image. The deck's toy example scored Cat 0.92, Dog 0.05 and Car 0.03: the scores add to 1.00 and the top one wins. **Captioning** produces a text description. **Generation** creates new image content. One product can combine all three, so the task type does not tell you the architecture.
+![Diffusion in four steps](images/fig-3-diffusion.svg)
+*In training, the model sees good pictures being covered in noise. It learns to undo that.*
 
-A **multimodal** model works with more than one kind of input or output, such as text and images.
+| | GAN | Diffusion |
+|---|---|---|
+| How | Forger and inspector | Remove noise, step by step |
+| Making one picture | Very fast | Slower, many steps |
+| Variety | Often less | More |
+| Often used for | Faces, swaps | Pictures from a text prompt |
 
-**Remember:** ask what the system does, what it was tested on and where it fails.
+### Writing a picture prompt
 
-### Two ways to generate images
+![Prompt recipe](images/fig-4-recipe.svg)
+*Based on a prompt shown in class.*
 
-A **GAN** (generative adversarial network, introduced in 2014) has a generator that makes candidate images and a discriminator that learns to tell real training images from generated ones. The generator improves from the discriminator's feedback. The classroom analogy used an artist and an evaluator, and at one point the transcript swapped the two roles, so keep this straight: the artist is the generator and the evaluator is the discriminator. A GAN does not need a person to approve each pixel. Weak training data limits the output. **Mode collapse** is when the generator produces too little variety. Deck extras: conditional GANs, Pix2Pix (learns from paired examples) and CycleGAN (translates between two image sets without pairs).
+![Six things to change](images/fig-5-dials.svg)
+*Change one at a time and you'll see what each one does.*
 
-![Generator and discriminator roles](images/class22-02-gan-loop.png)
-*Real and generated examples both feed the discriminator.*
+Try reading the ready-made prompts behind ChatGPT's picture styles. If the 1980s photo changes your hair, it's because the prompt says so. Edit that line: "Keep my hair as it is."
 
-```mermaid
-flowchart LR
- A[Random input] --> B[Generator]
- B --> C[Generated samples]
- C --> D[Discriminator]
- E[Real training samples] --> D
- D --> F[Feedback to both models]
-```
+**Remember:** if you don't say it, the model decides for you.
 
-A **diffusion** model is trained by adding more and more noise to example images and learning how to undo it. To generate, it starts from random noise and removes noise step by step, steered by the prompt (a text condition). In class an image appeared gradually on screen and was described as how diffusion works, but a preview on screen is not the algorithm. Diffusion is not filling pixels top to bottom. The deck said GANs are often faster after training and diffusion usually takes more refinement steps, but these are tendencies. The claim "GANs for faces, diffusion for art" is too rigid. Choose by task, inputs, quality, control, speed, cost and failure modes.
+### Finding fake pictures
 
-```mermaid
-flowchart LR
- A[Training image] --> B[Add noise in stages]
- B --> C[Learn to reverse it]
- D[Random noise] --> E[Repeated denoising]
- F[Prompt] --> E
- E --> G[New image]
-```
+People have sent food apps AI photos of insects in their meals, to get money back. Arun also told of an official who got an award with AI pictures of water projects that weren't there.
 
-![Training and generation are different questions](images/class22-03-diffusion.png)
-*Training adds noise; generation removes it.*
+What to look for:
 
-**Remember:** the GAN is a contest between two models, and diffusion is a learned clean-up of noise.
+| Look at | Often wrong |
+|---|---|
+| Light | Shadow and sun don't agree |
+| Counting | Fingers, or three chimneys on the Titanic instead of four |
+| Patterns | Spots or leaves too even |
+| Reflections | Too perfect |
+| Text and small things | Strange letters, objects that melt together |
 
-### Real or generated, and why it matters to a PM
+These signs get weaker every month. So a product shouldn't depend on eyes alone. Ask for a photo taken inside the app, compare it with past claims, look for hidden marks such as Google's **SynthID**, and send unclear cases to a person.
 
-The class played a real-versus-generated game with frogs, ships, schoolchildren and Mount Fuji. Clues included simplified textures, odd hands and arms, lighting and reflections. These are reasons to look closer, not proof. Real photos can be edited or oddly lit, and generated ones can avoid obvious flaws. The instructor gave examples of faked food-support and civic evidence. These were classroom stories, not verified incidents. For a product that accepts photo evidence, a **false positive** (flagging a genuine photo) and a **false negative** (missing a fake) both hurt people, and the class gave no detector accuracy figures.
+Rules for your own pictures: don't use a real person's face without their yes, and never use one to claim something false.
 
-**Remember:** a realistic image is not evidence on its own, so gather other evidence and keep your uncertainty.
+### Corrections
 
-### Writing a visual prompt
-
-"Make a nice image" is not a brief. State the subject, what it is doing, where it is and the emotion. The class example was a village girl seeing the ocean for the first time, with stance, expression, shoreline, clothing and warm evening light. Keep to two or three main elements and describe how they relate.
-
-Then add five controls. **Medium** is how the picture looks made (watercolour, papercraft, oil paint). **Material** is what the subject is made of (porcelain, noodles, light). **Photography style** covers angle, framing and **bokeh** (blurred background). **Lighting** covers golden hour, dramatic shadow or volumetric beams (light showing in haze). **Palette** covers warm, cool, pastel or earth tones. A camera name in a prompt is a visual cue, not proof of a real camera. For preset prompts, read the wording before uploading anything, and change one detail at a time.
-
-![Build a brief and change one choice at a time](images/class22-04-prompt-controls.png)
-*Subject and moment stay central; style controls sharpen the request.*
-
-*In the slides, not taught live:* a long video section covered tools such as Sora, Runway, Pika and Veo. Video adds **temporal consistency**, meaning the subject and scene stay coherent across frames, so the brief must also describe motion, camera movement and sequence. The instructor said video was not reached, and the live video attempt hit paid-plan limits.
-
-**Remember:** specify what happens, how it looks, how it is framed and lit, and what must hold, then review.
+| Said in class | More exact |
+|---|---|
+| Diffusion fills one pixel at a time, from the top | It cleans the **whole** picture in each step. ChatGPT's newer image tool does appear from the top, because it [works in a different way](https://openai.com/index/introducing-4o-image-generation/), closer to writing word by word |
+| The drawing part of a GAN has seen the real picture | It never does. It only hears from the inspector |
+| Google Photos and DigiYatra use GANs | They **recognise** faces. That's matching, not drawing |
 
 ## Worked example
 
-Take Hamza's Hiremate and review it the way the instructor did.
+### One dinner photo, one refund request
 
-1. Customer: institutions and bootcamps, not individuals. Good.
-2. Product: manual scoring behind a dashboard. Fine for an MVP if users know a person is involved.
-3. Differentiator: a cross-institution benchmark such as "top 15%". Needs comparable tasks, a defined comparison group and reliable scoring. Not shown.
-4. Missing: how many institutions exist, who competes, and the order of acquisition (proxy users, friends and cohort, mid-sized academies, university placement cells).
+You're the PM at a food app. A customer asks for ₹600 back with a photo of a fly on their rice.
 
-The instructor's verdict was that the prototype and pricing direction were good, and the written market, competition and growth material was what to add.
+1. **The cost of being wrong.** Refuse an honest customer and you may lose them. Pay every fake one and the word spreads.
+2. **Cheap checks first:** is it a new photo or a saved one? Has this account claimed often?
+3. **Then a model:** it gives a score, not a decision.
+4. **Rules:** low doubt, pay at once. Some doubt, ask for a second photo from another side. High doubt, a person looks.
+5. **Measure two things:** fake claims paid, and honest customers refused.
 
-**Applied to car loans.** Imagine a "dealer finance desk" tool for car showrooms, built by hand first. A credit officer reads the uploaded documents and replies with a pre-approval. That is a concierge MVP. Before expanding, write down how many dealers you can reach, who else serves them, and whether a "better than 80% of dealers" score has a fair comparison group. Likewise, if a loan applicant uploads a salary slip image, treat it as something to cross-check, not trust on sight.
+**Applied to car loans** (my example). A photo of a salary slip, a car or a signature can be made by AI too. Don't try to win by looking harder. Check the salary against the bank statement, take the car photo inside the app with time and place, and ask for the original when two papers don't agree.
 
 ## Frameworks to reuse
 
-| Tool | Blank form |
+### Picture prompt
+
+| Part | Fill this in |
 |---|---|
-| Capstone completeness | Target and problem ___ · evidence and limits ___ · alternatives ___ · minimum experience ___ · pricing hypothesis ___ · growth sequence ___ · what is manual or unfinished ___ |
-| Research-to-decision | Hypothesis → question → responses → sample limit → what changed → next validation |
-| Visual prompt | Subject + action · setting and moment · emotion · medium · material · camera · light · palette · relationships · preserve or avoid |
-| Task selection | Recognise, caption, generate, edit or animate? Inputs? Quality check? Cost, speed, failures that matter? |
-| Image review | Subject right? Action coherent? Anatomy intact? Light consistent? Text accurate? Source and uncertainty noted? |
+| Who or what (three at most) | ___ |
+| Doing what, touching what | ___ |
+| Feeling | ___ |
+| Place and time | ___ |
+| Style, camera, light, colours | ___ |
+| Must not change, must not appear | ___ |
 
 ## Self-test
 
-1. Which three things did every capstone review ask students to add or clarify?
-2. What is a concierge MVP?
-3. What is the difference between classification, captioning and generation?
-4. In a GAN, which model produces candidates and which judges them?
-5. A user uploads a photo that looks "too perfect". Should you reject it automatically?
+1. What are the two parts of a GAN?
+2. What does a diffusion model start with?
+3. What's wrong with "a speeding boat on perfectly still water"?
+4. Is DigiYatra making pictures or recognising them?
+5. Why isn't a "fake photo detector" enough for refunds?
 
 ### Answers
 
-1. Target size and segment, competition, and a documented growth journey (plus pricing and MVP reasoning).
-2. A product where a person delivers key parts of the service by hand, so the full automation is not yet built.
-3. Classification labels an image, captioning describes it in text, generation creates new image content.
-4. The generator produces candidates, the discriminator judges real versus generated.
-5. No. Looks are only a reason to investigate. Seek other evidence and keep the uncertainty.
+1. One that makes pictures and one that judges them.
+2. Random noise.
+3. The two facts disagree, so the picture will look false.
+4. Recognising: it matches your face with one saved earlier.
+5. It makes mistakes in both directions, and fakes improve. You need rules, other checks and a person.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Finish the HireMate project.
+- Make 20 to 40 pictures with different styles, and save each prompt with its picture.
 
-- Complete the capstone's reasoning as well as the prototype: audience and size, competition, pricing and MVP, and a documented growth journey. Keep completed research, planned interviews and target metrics separate.
-- Prepare a short recorded walkthrough (about three minutes) and a readable submission with shareable access. Upload through the LMS assignment (a Drive or GitHub/portfolio link), and check the exact details with the Masai team.
-- Practise image prompting across several deliberate variations, save each prompt with its output, and explain what changed. The recording gave different counts (around 20, and 30–40), so there is no firm quota.
-- Later topics announced: model selection, video generation, fine-tuning, and a PRD workshop.
+I've made 12 so far, one for each project on my website.

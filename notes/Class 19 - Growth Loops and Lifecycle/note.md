@@ -1,161 +1,145 @@
-# Class 19: Growth loops, product lifecycle and A/B testing
+# Class 19: Funnels, growth loops and the product life cycle
 
-12 September 2026 · Arun Nandewal · Portal: Academic Session 19. The live class ended before the A/B testing segment. The supporting Drive deck covers that material.
+12 September 2026 · Arun Nandewal · Portal title: "Growth Loops & Product Lifecycles"
 
 ## The class in one minute
 
-- A funnel shows where users leave. Choose the problem to fix by looking at downstream value, the cost of winning people back and the reason they left, not just the biggest raw drop.
-- Product-led growth lets people try the product and see its value themselves. Sales-led growth helps buyers evaluate a complex, costly or risky purchase. Many products use both.
-- A growth loop feeds its output back in as the next input: users invite users, content attracts creators, or contribution pays for more acquisition.
-- Launch, growth, maturity, decline and retirement call for different priorities, and one company has products in several stages at once.
-- An A/B test compares a control with a variant using random assignment, one hypothesis and a guardrail. A higher percentage alone does not prove a reliable win. This part was deck-only.
+- Before you fix a funnel, work out what it costs to bring people back at each step.
+- Product-led growth: people try it alone. Sales-led growth: a person helps them buy.
+- In a growth loop, each user brings the next one.
+- Every product goes through launch, growth, maturity, decline and retirement. The PM's job changes each time.
+- Closing a product well is also product work.
+
+A/B testing was on the list too, but the class moved it to a later session.
 
 ## Core ideas
 
-### Reading the funnel, and what retargeting really costs
+### Which step do you fix?
 
-The class reused the illustrative Zomato funnel: 1,000,000 aware, 100,000 acquired (10%), 40,000 activated (40%), 8,000 converted (20%), 5,000 retained (62.5%) and 1,000 referring (20%). Each rate uses the previous stage as its base. The slide calls these figures illustrative, and it defines activation as first order and conversion as becoming a paying customer, which could overlap in a real system. Students first picked awareness because its loss is biggest, or conversion because it is closest to revenue. Neither is enough alone. A drop-off tells you where to investigate, not what to build.
+A food app gives you these numbers. You have six months. Where do you start?
 
-![Illustrative Zomato funnel with source counts and stage rates](images/class19-02-funnel.png)
-*Every percentage uses the stage immediately before it as the denominator.*
+![A food app funnel](images/fig-1-funnel.svg)
+*Class numbers. The biggest loss in people is at the top. That isn't always the best place to work.*
 
-Retargeting means contacting people who have already met the product. The class assumed 10 rupees per person contacted. Reaching the 900,000 who never became users costs 9,000,000 rupees (90 lakh), and the 60,000 who were acquired but never activated cost 6 lakh. These are contact costs, not the cost of acquiring each recovered customer. The first discussion used an LTV (customer lifetime value) of 350 rupees. Later homework changed that to 720 and also mentioned about 700 over a year with an average order of 200. Those are sensitivity cases, not one customer profile.
+Each leak has a different cause:
 
-In the long poll, the instructor asked how many of the 60,000 would move forward and used 60,000 × 10% × 40% = 2,400. That applies the acquisition and activation rates again. An already acquired user may not need to pass through acquisition again, and the source does not settle that, so 2,400 is his stated re-entry assumption, not a general formula. For real work, specify the re-entry stage and measure the conditional rates. Finally, an offer that brings back people who would have returned anyway has little incremental value, so compare with a control group where you can.
+| Where people leave | Usual reason |
+|---|---|
+| Few sign up | Wrong channel, or the advert doesn't match the product |
+| Sign up, but never buy | The product is hard to use at the start |
+| Buy once, never again | Poor quality, or not worth the price |
+| Stay for months, then go | A competitor is better, or it was only a trend |
 
-**Remember:** compare the extra value you recover with the full cost of the intervention, and keep each assumption beside its result.
+Marketing can fill the top of the funnel. It can't make people stay.
 
-### Product-led, sales-led and hybrid growth
+**Remember:** the most useful step to fix is often between the first order and the second.
 
-Product-led growth (PLG) runs: discover, sign up, try, experience value, upgrade, invite others. It fits products that are easy to understand, give value fast and cost little to serve one more user. Time to value is how long before the user gets a useful result. Removing an onboarding step helps only if users reach value sooner and no needed check disappears.
+### Product-led and sales-led growth
 
-Sales-led growth (SLG) runs: lead, qualification (is this a fit?), discovery (what is the need?), demo, business case, negotiation, contract, implementation. It fits complex systems, high contract values, several decision-makers and human set-up. The deck's example was enterprise cybersecurity software with an annual contract of 25 lakh to 1 crore rupees, bought by the CISO, CTO, IT security, procurement and legal. Claims that all large companies are sales-led, or that sales salaries are several times another role's, were generalisations with no data.
+![Product-led and sales-led](images/fig-2-plg-slg.svg)
+*You joined this course through sales-led growth: a call, questions, a price, then a contract.*
 
-A hybrid combines the two on purpose. For the security case, sales finds the account, a limited pilot proves value to the security team, and product use then spreads to more teams and supports renewal. Track qualified opportunities, closed-won over eligible opportunities, and pilots completed successfully, separately, since a customer can sign without adopting.
+Ask these to choose:
 
-![Product-led and sales-led paths meet in a hybrid enterprise journey](images/class19-03-growth-models.png)
-*Sales can win the account while the product proves value and drives expansion.*
+1. Can someone understand it in minutes, without a demo?
+2. Does one person decide, or many?
+3. Is the price small?
+4. Does it work alone, or must it connect to other systems?
+5. Can one user invite another?
 
-```mermaid
-flowchart LR
- A[Sales identifies account] --> B[Discovery and demo]
- B --> C[Pilot: product proves value]
- C --> D[Security and procurement review]
- D --> E[Contract and implementation]
- E --> F[Product adoption]
- F --> G[Expansion and renewal]
-```
+Mostly "yes, alone, small": product-led. If not, sales-led. Zoom, Slack and Excel use both: people start free, then a company signs a contract.
 
-**Remember:** choose the amount of human help from the customer's complexity and risk, not from the prestige of a model name.
+Arun said that the largest companies, such as Microsoft, Apple, Google, Nvidia and Tesla, are all sales-led. That's too simple. Microsoft and Nvidia sell mostly through sales teams. But many small firms buy Google's adverts on their own, and people order a Tesla or an iPhone online.
 
 ### Growth loops
 
-A funnel asks how users progress. A growth loop asks how one user's activity helps create the next user or cycle. Three loops were covered.
+A funnel ends. A **loop** feeds itself.
 
-- Viral: a user gets value, invites someone, and that person gets value and invites more. Examples were WhatsApp, Zoom, Dropbox and Slack.
-- Content: content attracts people, some of whom create more content. The Spotify illustration: listen, create a playlist, share it, a friend joins, the friend makes and shares another. Not every reader becomes a creator, so the conversion at each step matters.
-- Paid: acquire a user, earn from them, reinvest the available contribution in acquisition. Revenue is not automatically free cash, because service and other costs come out first. If acquisition destroys contribution, spending more cannot make the loop work.
+![Three growth loops](images/fig-3-loops.svg)
+*Arun's favourite is the content loop. It's why shopping apps now have videos.*
 
-Marketplaces add a twist: you need both supply and demand, and a low commission does not help if restaurants, customers or reliable delivery are missing.
+There's a related idea, the **network effect**: the product gets better as more people join. It has a hard start. A ride app needs drivers to get riders, and riders to get drivers. Rapido's food app, Ownly, has this problem, and so does the government's ONDC. Restaurants ask "how many orders?" while users ask "which restaurants?" The usual way out is to start very small, in one area, until both sides are happy.
 
-![Three growth loops and their reinvested outputs](images/class19-04-growth-loops.png)
-*Every loop needs an output that creates the next input.*
+### The product life cycle
 
-```mermaid
-flowchart LR
- A[User receives value] --> B[Invites or shares]
- B --> C[Another user discovers]
- C --> D[New user receives value]
- D --> B
-```
+![The product life cycle](images/fig-4-lifecycle.svg)
+*Examples as given in class.*
 
-**Remember:** draw the return arrow and name exactly what travels along it. A one-off campaign is not a loop.
+| Stage | Numbers to watch |
+|---|---|
+| Launch | Share of people who get a first good result |
+| Growth | Daily and monthly users, revenue growth |
+| Maturity | People who stay, profit, LTV compared with CAC |
+| Decline | How fast people leave, and which groups still care |
+| Retirement | Share of users moved, complaints, a safe shutdown |
 
-### Product lifecycle and portfolio matrices
+Everyone wants to work on a launch. But moving millions of people from Internet Explorer to Edge without losing them is just as hard.
 
-The five stages and what a PM does in each:
+A product can come back. Grofers became Blinkit when it moved to ten-minute delivery.
 
-| Stage | Main question | What to do and watch |
-|---|---|---|
-| Introduction | Do people want it? | Research, experiments, activation, early feedback |
-| Growth | Can adoption scale? | Distribution, onboarding, user and revenue growth, CAC, LTV |
-| Maturity | Can each customer be worth more? | Retention, pricing, efficiency, profit |
-| Decline | Can value be extended or users moved? | Diagnose, refresh, serve a niche or migrate |
-| Retirement | How do users exit safely? | Communicate, support, migrate, track satisfaction |
+**A correction.** The class heard that a Windows failure stopped IndiGo's flights in October 2025. The worldwide blue-screen failure was on 19 July 2024. The cause was a faulty update from a security company, CrowdStrike, on Windows computers.
 
-Product-market fit means the product meets a real need strongly enough to support continued use. Retirement is product work too, because paying users and customers with stored data cannot simply be abandoned.
+### Where does your product stand?
 
-![Five lifecycle stages and their different PM priorities](images/class19-05-lifecycle.png)
-*The same growth tactic is not right at every stage.*
+![BCG matrix](images/fig-5-bcg.svg)
+*The BCG matrix. "Dog" is the official name.*
 
-The deck placed products in stages (for example Google Lens in introduction, YouTube in maturity, Stadia in retirement, and Indian examples such as Zepto, Paytm and Snapdeal). These are illustrations, and some are awkward, so use them for the priority lesson, not as status reports. The BCG matrix compares market growth with relative share: star (high, high), question mark (high growth, low share), cash cow (low growth, high share), dog (low, low). The instructor then drew a separate customer lens on excitement and innovation potential. The placements (AI models as stars, the metaverse as a dog) were opinion with no share data. A quadrant label is a discussion aid, not a measured diagnosis.
-
-**Remember:** name the product, customer, market and evidence first, then choose the stage and the action.
+Arun made his own version from the customer's side. Swap the two questions: are customers **excited**, and is there room for **new ideas**? AI is a yes to both. Online shopping excites people, but little is new. Ed-tech always promises more than it gives.
 
 ## Worked example
 
-Foodie+, from the deck (PDF-only): a five-year-old food delivery platform with 10 million registered users, 1 million monthly active users, 3% year-on-year growth, rising CAC, falling retention, heavy discount competition and improving contribution margin (what is left after variable costs).
+### Bring people back: which group first?
 
-The solution calls it maturity moving towards early decline. The priority is retention, not more acquisition, a long feature list or retirement. Falling retention shrinks LTV while rising CAC hurts LTV:CAC. So investigate why users leave (price, delivery, restaurant choice, competitor offers or experience) and split cohorts by city, order frequency, segment and acquisition channel. Candidate experiments are better recommendations, easier reordering, loyalty and relevant offers, none proven. The Zomato and Swiggy comparison: ask whether an existing monthly customer can place one more order, rather than chasing another million downloads. The sequence is revitalise, improve retention, improve economics, reassess. Foodie+ is still large, active and contributing, so it is recoverable.
+Reaching one person again costs ₹10. A customer who stays is worth ₹350. Say people who return behave like the first time.
 
-Applied to car loans: a lender's "dealer finance desk" for new cars might be in maturity: stable volume, rising cost per booked loan, and repeat dealers leaving for a competitor's rates. Per this class, you would not buy more dealer leads first. You would find why existing dealers' share is dropping, by dealer, brand and ticket size, and test one retention offer against a control.
+| Who left | How many | Cost | Would stay | Worth | Worth ÷ cost |
+|---|---|---|---|---|---|
+| Never signed up | 9,00,000 | ₹90 lakh | 4,500 | ₹15.8 lakh | 0.2 |
+| Signed up, never ordered | 60,000 | ₹6 lakh | 3,000 | ₹10.5 lakh | 1.8 |
+| Ordered once | 32,000 | ₹3.2 lakh | 4,000 | ₹14 lakh | 4.4 |
+| Ordered again, then left | 3,000 | ₹0.3 lakh | 1,875 | ₹6.6 lakh | 22 |
+
+How to get 4,000: of 32,000, 20% order again (6,400) and 62.5% of those stay.
+
+1. The largest group, nine lakh people, **loses** money.
+2. The last group gives the best return, but it's small.
+3. "Ordered once" gives a good return and a good size. Start there, and do the small group too.
+
+Be careful: people who already left once usually come back **less** often. Test on 500 people first. Arun used 10% × 40% for the second group, because he sent them through the whole funnel again. They have already signed up, though. What you need is a fresh number: how many open your message.
+
+**Applied to car loans** (my example). *Funnel:* enquiry → papers → approval → loan. *Cheapest people to win back:* those approved who didn't take the loan. *Loop:* a buyer who got the money the same day tells the dealer, and the dealer sends the next one. *Life cycle:* paper forms are in decline. Plan how branches move off them, with a date and help.
 
 ## Frameworks to reuse
 
-Growth-loop canvas (Spotify filled in): starting user (person listening), value action (creates a playlist), output (shareable playlist), distribution path (shares with a friend), new input (friend joins and creates), return-arrow constraint (friend must discover, use and choose to share).
+### Closing a product safely
 
-Lifecycle card: product, market and segment, usage trend, retention, CAC and LTV basis, contribution, strategic importance, likely stage, evidence for and against, action, metric, reassessment condition.
-
-Choose PLG, SLG or hybrid by asking: easy to understand unaided? how fast is value felt? contract value? how many decision-makers? is a demo important? is human set-up needed? does wider use drive expansion?
-
-The A/B experiment brief below comes from the deck only.
-
-| Step | Blank | PhonePe exercise |
-|---|---|---|
-| Problem and baseline | [ ] | 72,000 of 100,000 complete payment = 72% |
-| Hypothesis | If [change], then [behaviour] improves because [reason] | Simpler screen information raises completion because friction falls |
-| Primary metric | [ ] | Completed payments over eligible payment-screen entrants |
-| Control and variant | [ ] | Current screen versus simplified screen |
-| Assignment | [ ] | Random, comparable groups |
-| Guardrails | [ ] | Failures, refunds, complaints, transaction value |
-
-![Randomized control and variant with primary metric and guardrails](images/class19-07-ab-test.png)
-*A difference in results starts the analysis. Reliability and side effects still matter.*
-
-```mermaid
-flowchart TD
- A[Eligible users] --> B[Random assignment]
- B --> C[A: current experience]
- B --> D[B: one hypothesis]
- C --> E[Compare primary metric]
- D --> E
- E --> F[Check reliability and guardrails]
- F --> G[Ship, revise or stop]
-```
-
-The deck's sample: group A 10,000 users with 1,000 conversions (10%), group B 10,000 with 1,100 (11%). That is a 1 percentage point gain, or a 10% relative increase. It does not prove statistical significance, so check sample size, normal behaviour over the test period and uncertainty. Change one thing at a time. The deck's brand cases (MakeMyTrip, Amazon, Teams) came with no sample sizes or sources.
+| Step | Fill this in |
+|---|---|
+| Who still uses it, and for what? | ___ |
+| Where do they go now? | ___ |
+| What happens to their data? | ___ |
+| Notice we give | ___ months |
+| Number that says we can switch it off | ___% moved |
 
 ## Self-test
 
-1. Why not simply fix the stage with the biggest drop-off?
-2. Which growth motion suits a 25 lakh to 1 crore rupee security contract, and why?
-3. What is the difference between a funnel and a growth loop?
-4. In an A/B test, 10% convert in A and 11% in B. What are the absolute and relative changes, and is it proven?
-5. Foodie+ has slowing growth, falling retention and rising CAC. What is the priority?
+1. 2,000 sign up and 500 order. What's the conversion rate?
+2. Product-led or sales-led: (a) a photo app, (b) payroll software for a 3,000-person firm?
+3. Why did a new food app with no commission find it hard to grow?
+4. Which stage: users are steady, profits are high, and new ideas are few?
+5. A small share in a fast-growing market. What's it called, and what do you do?
 
-**Answers**
+### Answers
 
-1. A big drop tells you where to look; recovery cost, later value and the reason for leaving decide the priority.
-2. Sales-led with product-assisted adoption (hybrid): many decision-makers, trust and set-up, plus a pilot to prove value.
-3. A funnel shows progression; a loop shows how output becomes the next input.
-4. 1 percentage point absolute, 10% relative. Not proven without sample size, duration and guardrail checks.
-5. Retention first. Find out why users leave and split cohorts before spending on acquisition.
+1. 25%.
+2. (a) Product-led. (b) Sales-led.
+3. It needs restaurants and users at the same time. Neither comes without the other.
+4. Maturity.
+5. A question mark. Decide: invest enough to win, or stop.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Build a funnel for Spotify or Netflix with your own numbers, and change them to see what matters.
+- From the slides: design an A/B test for PhonePe.
 
-- Build a funnel for a familiar product such as Spotify or Netflix. Hypothetical numbers are allowed but label them as assumptions. Change the acquisition or contact cost, the LTV and the returning-user journey. Use ChatGPT or Claude to explain how the result changes, then check the arithmetic and reasoning yourself.
-- Extra practice from the deck: the productivity-app bottleneck exercise, choose a growth motion and three metrics for the security platform, diagnose Foodie+, and design the PhonePe A/B test.
-
-The instructor offered an Indigo case for later discussion if students attempt the funnel exercise. An evaluation on the 19th, a TA session on Thursday and capstone work were mentioned, but the format and deadlines were not given, so confirm in the course system.
+I did both. In my Spotify sheet, keeping subscribers for longer mattered as much as cheaper adverts.

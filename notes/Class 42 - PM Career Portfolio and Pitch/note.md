@@ -1,141 +1,107 @@
-# Class 42: PM Career and Interview Practice
-18 December 2026 · Arun Nandewal · Academic Session 42 · portal title "Workshop: PM Career, Portfolio & Pitch" (the class was interview practice; portfolio advice came in the 21 December session)
+# Class 42: The product interview
+
+18 December 2026 · Arun Nandewal · Portal title: "Workshop: PM Career, Portfolio & Pitch"
 
 ## The class in one minute
 
-- Arun took a live mock interview from Claude for a senior payments role and scored about 2.5 to 3 out of 4, with the whole class watching.
-- A PM interview is 30–45 minutes: introduction, one case, then questions. The case should be finished within 35 minutes.
-- For root cause questions, follow a fixed order: metric, segments, external causes, internal causes, user journey.
-- For guesstimates, the method is what counts: state assumptions, keep the maths simple and get the units right.
-- Interviewers reward one clear decision. A long list of possible reasons reads as avoiding the question.
+- Interviewers don't look for the one right answer. They watch how you think.
+- When they ask you to pick one thing, pick **one**. Say why. Then stop.
+- Never give a number without saying "This is my guess, and I'd check it like this".
+- For "Why did it drop?", first ask what is being counted.
+- In a guess question, write the unit next to every number.
+
+**Dates and rules told in class:** the final exam is on 24 January 2027. For placement support: CGPA of 7 or more, attendance of 65% or more, and the exam taken **offline**. Fill in the choice form even if you choose online.
 
 ## Core ideas
 
-### What the mock interview showed
+### The 45 minutes
 
-Arun gave Claude a job description and his resume, asked it to grill him in voice mode, and answered live. The questions covered his fit for the role, sign-up drop-off, failed bank linking and what to build first.
+![45 minutes](images/fig-1-45-minutes.svg)
+*You'll be judged on: calm, order, fresh ideas, seeing risks, wide and deep thinking, and getting things done without power.*
 
-The feedback is the useful part:
-- **Numbers drifted.** He gave three versions of one figure. Learn each number once and say it once.
-- **Guesses sounded like facts.** Call an estimate a hypothesis and say how you would check it.
-- **Lists replaced decisions.** Asked to pick one fix, he gave three. Choose one, say why, and name the number it moves.
-- **Asking "did I miss anything?"** hands your job to the interviewer.
-- **What worked:** splitting causes into customer side, bank side and app side, and one specific, shippable fix.
+### What the teacher's own mock interview showed
 
-He said real interviews are slower and kinder than this. He practises two or three questions every other day this way.
+He gave Claude a job post and his resume, and asked for a hard interview. Even with his experience, these were marked down:
 
-**Remember:** lead with the decision, then the reason, then the metric.
+| What happened | Better |
+|---|---|
+| Three different numbers for the same thing: 4.2, 8.2, 8.1 billion | Learn your five numbers by heart. They must match the resume |
+| "What's your biggest gap?" "I don't have one" | Name one real gap, and what you did about it |
+| "40 to 45% leave here" with no source | "My guess is that this step loses most. I'd check the funnel" |
+| "Pick one." He gave three | "SMS permission. It hits many, and we can fix it in a month" |
+| "Those two numbers aren't related" | If the first goes up and the second doesn't, say what that tells you |
 
-### How the interview is built
+### "Why did it drop?" (root cause)
 
-| Part | Time |
-| --- | --- |
-| Introduction and past work | 12–15 min |
-| Case study | 20–25 min, 35 at most |
-| Summary and your questions | about 10 min |
+![Root cause](images/fig-2-rca.svg)
+*Start with the number. In class, nobody did. And the counting can be the whole answer.*
 
-The case can be a guesstimate, root cause analysis, product design, product improvement, metrics, technical, AI or behavioural question. With 5–8 years of experience, expect strategy and GTM too.
+### Guess questions
 
-Interviewers check seven things:
-1. Holding a calm 45-minute conversation.
-2. Putting structure on an unfamiliar problem.
-3. Fresh ideas that still serve the main metric.
-4. Spotting risks before being asked.
-5. Going both broad and deep.
-6. Staying comfortable when facts are missing.
-7. Getting work done without authority.
+![Shapes](images/fig-3-shapes.svg)
+*The whole class mixed these up. So learn four formulas.*
 
-The last one is what he called execution bias: PMs control very little and still have to deliver.
+Three steps: say what you assume (3 or 4 things at most), write the formula in words, then do easy sums.
 
-**Remember:** you steer the interview, because each question builds on what you just said.
+### Corrections
 
-### Root cause analysis in a fixed order
-
-The practice question was: Uber ride cancellations rose 5% across India in a month, so why? Three classmates and Rohit worked through it. The class found plenty of external reasons (maps failing, payments, traffic, housing societies closing gates, rivals' offers) but nobody questioned the metric itself.
-
-```mermaid
-flowchart TD
-  M["1. Metric<br/>definition, tracking, timing"] --> S["2. Segments<br/>city, user, device, version"]
-  S --> E["3. External<br/>rivals, partners, law, strikes"]
-  E --> I["4. Internal<br/>pricing, releases, operations"]
-  I --> J["5. User journey<br/>which step loses people?"]
-```
-
-The answers Arun had ready were a changed definition of "cancellation", 5% of tracking data being lost, and the government cancelling vehicle licences so bookings were cancelled automatically.
-
-Lessons from the attempt:
-- Ask one question at a time, and make it specific.
-- If the question already says "all India", assume all tiers are affected and move on.
-- Define the metric out loud. Here a cancellation starts once a driver is matched and ends when the ride starts with an OTP.
-- Summarise what you know every few minutes.
-
-**Remember:** check whether the number is real before explaining why it moved.
-
-### Guesstimates are about method
-
-The class tried "how many hairs on a human head?". Someone offered 1.5 million straight away, which only shows a remembered figure. Then a head was given a radius of 30–60 cm, and circumference, area and volume got mixed up. Arun stopped to say that wrong units get people rejected.
-
-His rules: three or four clarifying points at most, phrased as assumptions; simple maths; and know which shape you are measuring. A head is closer to half a sphere than a flat circle.
-
-```mermaid
-flowchart LR
-  A["Clarify as assumptions"] --> B["Pick the shape or funnel"]
-  B --> C["Write the formula"]
-  C --> D["Fill in round numbers"]
-  D --> E["Sense-check the answer"]
-```
-
-**Remember:** say the formula before you say any number.
+| Said in class | More exact |
+|---|---|
+| "A 60 cm head? No!" | A 60 cm *tape around* the head is quite normal. A 60 cm *radius* isn't. Say which one you mean |
+| A radius of 10 to 12 cm, up to 14 | 56 cm around gives about 9 cm |
+| Sudden drop: inside reason. Slow drop: outside | Not always. A law or an outage outside is sudden too. Use it as a first guess |
+| "Cancellations rose by 5%" | Ask: from 10% to 15%, or from 10% to 10.5%? Both are called "5%" |
 
 ## Worked example
 
-The class ran out of time on the hair question, so this finish was worked out for these notes.
+### Uber cancellations are up 5% in a month
 
-1. Assume an average adult and scalp hair only.
-2. Treat the hairy part as half a sphere. A 60 cm circumference divided by 6.28 gives a radius of about 9.5 cm.
-3. Area = 2 × 3.14 × 9.5 × 9.5, about 570 square cm.
-4. Assume 150–200 hairs per square cm.
-5. Answer: roughly 85,000 to 115,000 hairs.
+- **Me:** "What counts as a cancellation?" *After a driver is matched, before the ride starts.*
+- **Me:** "Did we change how we count it?" *No.*
+- **Me:** "One city, one kind of ride, one phone?" *All of India, all kinds.*
+- **Me:** "So it isn't one place or one app version. Is it the rider or the driver who cancels?" *Neither.*
+- **Me:** "Then our system cancels. Did something change outside, such as a rule or a partner?" *Yes. The government took back some licences.*
 
-Sense check: about one lakh is believable, and 1.5 million is not.
+**In one line:** "Drivers with a cancelled licence still get matched, and our system then drops the ride. First fix: check the licence *before* matching. I'd know it works when system cancellations go back to last month's level. I'd also watch the waiting time, since there are now fewer drivers."
 
-Applied to car loans: "Our approvals fell 10% this month, why?" Start with the metric (did we change what counts as approved, or did a data feed fail?). Then segments (one state, one dealer group, self-employed only?), external causes (rate change, festival timing), internal causes (new policy rule, system release), and last the file's journey from login to decision.
+**Applied to car loans** (my example). "Approvals fell 10% in November." First: do we count by the day of the file or of the decision? Then: one dealer, one car type, one officer? Then outside: Diwali came earlier, so good files moved to October? Many "problems" are only a festival that moved.
 
 ## Frameworks to reuse
 
-| Root cause step | First question to ask |
-| --- | --- |
-| Metric | How is it defined, and did tracking change? |
-| Timing | Sudden or gradual? Seasonal? |
-| Segments | Which city, user type, device or version? |
-| External | Did a rival, partner or rule change? |
-| Internal | Did price, product or operations change? |
-| Journey | At which step do people leave? |
+### Before each interview
 
-Prompt for your own mock interview: "Act as an interviewer for this job. Here are the job description and my resume. Ask one question at a time, push back on weak answers, and score me when I say I'm done."
+| | Fill this in |
+|---|---|
+| My five numbers, the same as on the resume | ___ |
+| My real gap, and what I did about it | ___ |
+| One story: a problem, what I did, the result | ___ |
+| One product of theirs: what I'd change first | ___ |
+| Two questions for them | ___ |
+
+### Prompt for a mock interview
+
+"Here is a job post and my resume. Interview me by voice. One question at a time. Push back when I'm vague, when I list instead of choosing, and when a number has no source. After 30 minutes, give me marks out of 4 for order, user understanding, choosing, numbers and clear speech. Then give me three things to practise."
 
 ## Self-test
 
-1. How long should the case take?
-2. Why start root cause analysis with the metric?
-3. What should you do when you don't have the real number?
-4. What are the last two steps of root cause analysis?
-5. Why was "1.5 million hairs" a poor start?
+1. What do you ask first in a "Why did it drop?" question?
+2. The interviewer says "Pick one". You see three good ones. What do you do?
+3. Which formula: how many stickers cover a football?
+4. You don't know the real number. What do you say?
+5. What's needed for placement support?
 
 ### Answers
 
-1. About 20–25 minutes, never more than 35.
-2. A changed definition or lost tracking can create a fake drop.
-3. Call it a hypothesis and say how you would check it.
-4. Internal causes, then the user journey.
-5. It gave a number with no method behind it.
+1. What's counted, and did the counting change?
+2. Pick one, say why it beats the others, and how you'd measure it.
+3. The outside of a full ball: 4 × π × r × r.
+4. "My guess is ___, because ___. I'd check it with ___."
+5. CGPA 7, attendance 65%, and the offline exam.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Four guess questions: hairs, golf balls, pizza slices, ants.
+- 8 to 10 questions of each kind, and one mock interview.
+- Fill in the exam choice form.
 
-- Solve four guesstimates with units shown: hairs on a head, golf balls in a school bus, pizza slices to cover the Earth, ants climbing an elephant's tail.
-- Practise 8–10 questions in each category.
-- Run one mock interview with an AI, using a real job description and your own resume.
-- Revise 2D and 3D shapes: area, surface area, volume and units.
-- Fill in the online or offline choice form for the final evaluation before its deadline.
+ The mock and the form are mine to do.

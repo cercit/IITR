@@ -7,6 +7,7 @@ import importlib.util, json, os, re, shutil, urllib.parse
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLASSES = os.path.join(os.path.dirname(SITE), "Classes")
+NEW = os.path.join(os.path.dirname(SITE), "masai_class_git_2.0")  # notes and pictures; everything else still comes from Classes
 VAULT_LEARN = os.path.join(os.path.dirname(os.path.dirname(SITE)), "Vault", "Learning", "AI-Tools-Track.md")
 
 MODULES = [
@@ -64,7 +65,11 @@ for r in rows:
     is_ws = folder.startswith("Workshop")
     num = None if is_ws else int(folder.split()[1])
     key = f"{num:02d}" if num is not None else "W " + {"2026-09-27": "27 Sep", "2026-10-04": "4 Oct", "2026-10-17": "17 Oct"}.get(r["date"], r["date"])
-    readable = os.path.join(src, "Workshop - Readable.md" if is_ws else f"Class {num:02d} - Readable.md")
+    note_src = os.path.join(NEW, folder)
+    readable = os.path.join(note_src, "Workshop - Notes.md" if is_ws else f"Class {num:02d} - Notes.md")
+    if not os.path.exists(readable):  # a class that isn't redone yet
+        note_src = src
+        readable = os.path.join(src, "Workshop - Readable.md" if is_ws else f"Class {num:02d} - Readable.md")
     has = os.path.exists(readable)
     wc = 0
     slug = folder
@@ -78,7 +83,7 @@ for r in rows:
         if os.path.exists(pdf):
             shutil.copy2(pdf, os.path.join(dst, "note.pdf"))
         for img in re.findall(r"\]\((images/[^)\s]+)\)", t):
-            ip = os.path.join(src, urllib.parse.unquote(img))
+            ip = os.path.join(note_src, urllib.parse.unquote(img))
             if os.path.exists(ip):
                 os.makedirs(os.path.join(dst, "images"), exist_ok=True)
                 shutil.copy2(ip, os.path.join(dst, urllib.parse.unquote(img)))
@@ -94,6 +99,12 @@ for r in rows:
             for fn in sorted(f for f in files if not draft(f)):
                 made.append(os.path.relpath(os.path.join(root, fn), dsrc).replace(os.sep, "/"))
         made.sort(key=lambda p: (p.count("/"), p.lower() != "readme.md", p.lower()))
+    if has and note_src != src:  # the notes speak of a homework folder; visitors see "What I made" on the page, or nothing
+        np = os.path.join(notes_dir, slug, "note.md")
+        t = read(np)
+        t = re.sub(r"(?<=[.\n])[^.\n|]*\bin (?:the|my) homework(?: folder)?\.", " See \"What I made\" at the top of this page." if made else "", t)
+        with open(np, "w", encoding="utf-8") as f:
+            f.write(t)
     st = assign.get(key, [])
     if not st:
         a = "none"

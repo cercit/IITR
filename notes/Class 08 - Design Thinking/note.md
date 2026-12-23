@@ -1,138 +1,152 @@
-# Class 08: Design thinking for PMs
-6 August 2026 · Prof. Saravana Jaikumar (spelled "Sarvana" in the transcript header) · Portal title: Academic Session 8
+# Class 08: Design thinking for product managers
+
+6 August 2026 · Prof. Saravana Jaikumar · Portal title: "Design Thinking for PMs"
 
 ## The class in one minute
-- Start with the user's whole process. An exam-grading product begins with the exam and the answer sheets, not with a prompt that asks a model to award marks.
-- Adoption depends on how much work you ask people to change. QR labels, fixed booklets and page-by-page preparation can cancel the benefit of automation.
-- Break the journey into stages: create the evaluation, structure the questions, confirm a rubric, read handwriting, match students, grade, resolve exceptions, report.
-- Prototype the two assumptions that can break the product (reading handwriting and grading reliably) before building the whole portal, and compare grading with independent human evaluators.
-- Check three lenses before trusting a good demo: do people want it, can we build it, and can it sustain and scale?
+
+- Follow the user's whole job, from the first step to the last. The AI part is only one step.
+- If your product removes one task but adds another, people won't use it.
+- List all the options first, then choose. Don't fall for the first idea.
+- Before you build everything, test the two or three parts that could kill the product.
+- Let AI do the heavy work and let a person decide where AI isn't sure.
 
 ## Core ideas
 
-### Start with the user's whole job
-The class worked backwards from a real product idea into design-thinking principles, and the framework came last. The pain: one MBA section of about 80 students, each writing roughly ten pages, makes about 800 handwritten pages. The instructor said manual evaluation across several sections can take months. These are his examples, not data from the folder.
+### One product, designed live
 
-Pasting a question paper and an answer sheet into a chat box might produce marks, but different prompts, users and replies give inconsistent judgements. The process starts earlier: prepare course content, set the paper, run a handwritten exam, collect the scripts, and only then evaluate and give feedback. A tool for the last step alone leaves the most inconvenient work untouched.
+The professor didn't start with theory. He took one problem and designed the product with the class: 80 MBA students write a case exam by hand, about 10 pages each. Marking 800 pages takes him two to three months next to his other work. Can AI help?
 
-![Design thinking connects the user's process, product stages, separate prototypes and evidence](images/session8-01-concept.png)
-*Evaluation is one stage inside a larger user journey.*
+He has built this tool, and faculty at his institute use it. The theory came at the end:
 
-```mermaid
-flowchart LR
- A["Understand the existing process"] --> B["Frame the user's problem"]
- B --> C["Explore and choose options"]
- C --> D["Prototype critical modules"]
- D --> E["Compare with evidence"]
- E --> C
- E --> F["Build a usable whole product"]
-```
+![Four steps of design thinking](images/fig-1-four-steps.svg)
+*The four steps, and what each one meant for this product.*
 
-**Remember:** define the complete job, including the work before and after the obvious AI task.
+### Why not just use ChatGPT?
 
-### Fit into the process, and do not add manual work
-Scanning showed this best. Staff can scan each script separately (about 80 PDFs) or put the whole batch through a fast scanner into one 800-page PDF, which then needs separating. The class designed the simpler separate-PDF route first and kept bulk separation as an open problem.
+You could upload the question paper and one answer sheet. But then:
 
-Students proposed ways to tell scripts apart, and each had a hidden cost.
-- QR or barcodes: a student who asks for an extra sheet needs a matching label, and that could mean a printer in every exam room.
-- Fixed booklets or pre-printed question layouts: every institute must change how it runs exams.
-- A colour for each of 80 students: impractical.
+- the marks change with the prompt, the day and the account;
+- you'd do it 80 times by hand;
+- one unfair mark could end in a legal fight.
 
-The proposed lighter change was to have students write their name and roll number on every page. It needs no new hardware or format. The transcript does not show that it handles every missing, wrong or unreadable identifier. A fixed "last page" idea fails because scripts differ in length, and a missing roll number is an exception the system must handle, not a reason to demand perfect student behaviour.
+A chat can answer. A product has to give the same fair result each time.
 
-**Remember:** do not automate one activity by adding difficult manual work somewhere else.
+**Remember:** anyone can call an AI model. Understanding the user's work is what sets you apart.
 
-### The product as a chain of stages
-The stages the class designed, each with a human check where it counts:
+### Follow the whole job
 
-1. **Create an evaluation.** The instructor logs in and enters the course and exam. Nothing is graded yet.
-2. **Structure the paper.** The instructor uploads the typed question paper. The model returns each question's number, type, text and maximum marks, and the instructor edits and confirms. For a longer case, the model may propose a split (three issues of ten marks in a thirty-mark case), which still needs approval. Handwriting OCR is not needed for this typed document.
-3. **Build the rubric.** A **grading rubric** is the set of criteria used to judge an answer and allocate marks. A two-mark question might become checkpoints of 1, 0.5 and 0.5. Inputs can be a model answer, notes, slides, a class transcript or free-text pointers. The model proposes checkpoints, and the instructor edits and confirms. The model should test whether a concept is expressed, not hunt for an exact keyword.
-4. **Read the handwriting.** **OCR** (optical character recognition) turns writing in an image into text. **AI vision** uses a model to interpret the page image and was described as better for hard or cursive handwriting at a higher cost. An **orchestration** layer (coordinating which component runs next) tries OCR first and falls back to vision. A confidence threshold of 90%, which the user can raise to 95%, flags unreadable scripts for a person. That confidence is about reading the handwriting, not about the student's score. The percentages were illustrative, and the class did not show how confidence is checked against real errors.
-5. **Match students.** Extract names and roll numbers and map them to the official list. Show ambiguities for the instructor to resolve. A plausible match is not a confirmed identity.
-6. **Grade independently.** Three evaluators each get the same rubric and answer text and score by question and checkpoint, with awarded marks and a reason. A supervisor then sees everything and reconciles the differences. A simple average was rejected, because one mistaken zero drags it down. The class called this an **LLM council** (several model evaluations plus a supervisor). Its reliability is untested in the folder.
-7. **Resolve and report.** The instructor must clear flagged checkpoints before the system lets reporting proceed. Reports include student feedback with reasons, class marks and dashboards. Feedback that explains the question, marks and reasoning is expected to reduce re-evaluation requests, though no before-and-after count was supplied.
+The class jumped straight to marking. The professor kept pulling them back. Where does an exam begin? What happens in the hall? Who gets the result?
 
-![Routing between reading methods using a confidence threshold](images/session8-03-routing.png)
-*Easy pages take the cheap route. Uncertain ones go to a stronger route or to a person.*
+![The whole journey](images/fig-2-whole-journey.svg)
+*Marking is step 5. If steps 1 to 4 are weak, it can't work.*
 
-```mermaid
-flowchart TD
- A["Scanned script"] --> B["Check a sample page"]
- B --> C{"OCR good enough?"}
- C -->|Yes| D["Use OCR text"]
- C -->|No| E["Use AI vision"]
- D --> F{"Above confidence threshold?"}
- E --> F
- F -->|Yes| G["Match student, then grade"]
- F -->|No| H["Flag for human handling"]
-```
+Two choices show the thinking:
 
-**Remember:** reading confidence is a routing signal. It is not a mark and not proof of correct transcription.
+- **Any question paper should work.** Some have short answers, others one long case. AI splits the paper into questions, types and marks. Then the teacher checks it.
+- **Any input should work.** To make the marking guide, a teacher can upload model answers, slides, a class recording, or nothing at all.
 
-### Prototype what can break, and compare with humans
-Design thinking in this class: **empathy** is understanding the user's situation (exam hall, variable script lengths, scanners, preparation work). **Problem framing** is stating the job precisely, which here is dependable end-to-end evaluation with manageable work. **Diverge** means consider many options and **converge** means choose, as the class did with identification methods and upload routes. **Prototyping** means building enough to learn whether a key assumption holds.
+A **marking guide (rubric)** lists the points a good answer has, with marks for each. It looks for ideas, not exact words.
 
-Two modules could sink the product. For handwriting, test varied writing through the OCR and vision routing. If it cannot beat a hypothetical 70% level, the instructor suggested starting with digital exams and working on handwriting separately. For grading, prepare the structured paper and rubric by hand and use already-digital answers, which separates grading from handwriting errors. Have the instructor and a teaching assistant grade ten or fifty scripts independently, compare with the AI, study where and why they differ, change the system and repeat. The instructor does not require fine-tuning before testing whether the foundation-model workflow works.
+**Remember:** be flexible in what you accept, and strict in what you produce.
 
-![The council of evaluators and a supervisor](images/session8-04-council.png)
-*Three independent evaluations are reconciled by a supervisor, and unresolved checkpoints go to the instructor.*
+### The trap: new work for the user
 
-**Remember:** test the assumption that can break the product before polishing the rest.
+All 800 pages can be scanned in one go. But whose page is whose? The class suggested barcodes and QR codes.
 
-### Three lenses and adoption
-A good decision passes three tests: **desirability** (do people want it), **feasibility** (can we build it) and **viability** (can it sustain and scale). A tool can be possible but too burdensome to adopt, or wanted but too costly. Questions on cost got the answer that automated work can run in parallel or overnight, compared with months of faculty effort. Runtimes of a few hours were illustrative, not guarantees, and token optimisation was deferred.
+![Three ways to label pages](images/fig-3-new-work-trap.svg)
+*The best answer was the least clever one.*
 
-On trust, the instructor separated people who are willing but unaware from people who are sceptical. Start with willing users, collect results, and let evidence persuade the rest. He argued for bottom-up adoption grounded in a real process. He described a prototype tested on courses and then built into a product used at some institutions, but the folder holds no deployment record or independent check.
+**Remember:** fit into how people already work. Every new step you ask for loses users.
 
-**Remember:** a useful claim should lead to a testable result and a clear account of whom it helps.
+### Let AI choose the cheaper way
+
+Reading handwriting can be done in two ways. **OCR** (optical character recognition) is cheap but struggles with joined-up writing. **AI vision** reads far more but costs more per page.
+
+![Handwriting route](images/fig-4-handwriting.svg)
+*In his example, 75 papers were read by AI and 5 went to the teacher.*
+
+The teacher can raise the limit from 90% to 95%.
+
+My note: a model that says "I'm 90% sure" may still be wrong. Test that number on papers you've read yourself before you rely on it.
+
+### Don't trust one judge
+
+![Three models and a supervisor](images/fig-5-council.svg)
+*He calls this an LLM council. Every step is automatic except the red flags.*
+
+Why not take the average of three marks? If one model wrongly gives zero, it drags the mark down. The supervisor looks at *why* they disagree.
+
+Cheaper models mark first, and the costly one only supervises. Students get a reason for each mark, so fewer of them ask for re-marking.
+
+**Remember:** when models disagree, that's useful. It shows a person where to look.
+
+### Build the risky parts first
+
+Two things could kill this product: reading handwriting and marking fairly. So he built and tested those two alone, before any login page or report.
+
+To test the marking, the same 50 papers are marked by AI, by the teacher and by a teaching assistant. Where they differ, find out why, fix it, and run it again.
+
+If handwriting never gets good enough, launch for typed exams first and keep working on it.
+
+**Remember:** a prototype should answer the question that scares you most.
+
+### Three questions before you go on
+
+| Question | For the exam checker |
+|---|---|
+| **Desirable:** do people want it? | It saves months, but some teachers don't trust AI |
+| **Feasible:** can we build it? | Only if both risky parts pass the test |
+| **Viable:** does it pay for itself? | AI cost per exam against the teacher's time |
+
+For people who don't trust AI, talking won't help. Start with those who are open to it, collect results, and let the results do the convincing.
 
 ## Worked example
-**One exam batch, step by step.** The numbers are the class's illustrations.
-1. Define the batch: 80 students at about ten pages each is 800 pages, although real scripts vary in length.
-2. Choose the first route: one PDF per student, about 80 PDFs.
-3. Create the assessment, upload the paper, correct the extracted question types and marks, and confirm.
-4. Prepare the grading basis and review checkpoints (for example 1, 0.5 and 0.5 for a two-mark question).
-5. Inspect a handwriting sample, choose OCR or vision, and apply the confidence threshold.
-6. In one illustration 75 scripts are readable and five are held for manual handling (75 + 5 = 80). The five are not marked low because they were hard to read.
-7. Compare names and roll numbers with the official list, and have the instructor resolve gaps before attaching grades.
-8. Each of three evaluators scores the readable scripts against the confirmed rubric. The supervisor reconciles.
-9. The instructor reviews flagged checkpoints and commits the marks.
-10. Produce checkpoint-level reasons and reports. Faster turnaround and fewer appeals are expected benefits to test.
 
-**Applied to car loans.** The same pattern fits reading a customer's salary slips and bank statements for a new-car loan. Do not start with "AI reads the file." Map the whole path first: how the dealer collects documents, how scans arrive, how files are matched to applications, where the credit officer reviews. Run the cheap reader first and send low-confidence pages to a person. Test reading and judging separately, and compare the tool's output with two officers working independently. This is my illustration, not class content.
+### The same steps, with the reasons
+
+1. **Empathise:** follow one exam from the hall to the student's inbox. Note each pain.
+2. **Define:** "Teachers need to mark long answers fairly in days, not months, without changing how exams are held."
+3. **Ideate:** barcodes, booklets, one scan, 80 separate files.
+4. **Choose:** 80 separate files first, because it's simplest. One big scan comes later.
+5. **Prototype:** handwriting alone, marking alone.
+6. **Test:** AI against teacher against assistant.
+7. **Repeat** until the gap is small, then build the rest.
+
+**Applied to car loans.** I did this for a new-car loan. The obvious AI task is reading the salary slip. But follow the whole job and the delay is elsewhere: papers arrive blurred, incomplete, or twice. So the first thing to build is a check that tells the buyer "page 3 is missing" while they're still holding the phone.
 
 ## Frameworks to reuse
 
-| Check | Question | Class example |
-|---|---|---|
-| Journey and adoption | What work does my feature push onto the user? | QR labels and fixed booklets in exams |
-| Human gate | Where must a person confirm before moving on? | Question breakdown, rubric, identity mapping, flagged marks |
-| Confidence routing | Which pages are cheap, which need more, which need a person? | OCR, then vision, then manual |
-| Independent evaluation | Who else judges, and who reconciles? | Three evaluators and a supervisor |
-| Prototype list | Which assumptions can break the product? | Reading handwriting, grading reliably |
-| Evidence loop | How do I compare with humans and improve? | Instructor and TA grade independently, compare, change, repeat |
-| Three lenses | Wanted? Buildable? Sustainable? | Desirability, feasibility, viability |
+### Whole-job map
 
-**Practice template:** process __ · users __ · stages of the journey __ · what each stage asks users to change __ · simplest option __ · riskiest assumption __ · prototype and human comparison __.
+| Step | Who does it today | What goes wrong | What AI could do | Who checks |
+|---|---|---|---|---|
+| 1 | ___ | ___ | ___ | ___ |
+| 2 | ___ | ___ | ___ | ___ |
+| 3 | ___ | ___ | ___ | ___ |
+
+### The new-work test
+
+For each idea ask: does the user need a new machine, a new habit or a new rule? If yes, look for another way.
 
 ## Self-test
-1. Why was putting a QR code on every page rejected?
-2. What does the confidence threshold measure, and what happens below it?
-3. Why does the supervisor reconcile three evaluations instead of averaging them?
-4. Which two modules did the instructor say to prototype first, and why those?
-5. Name the three lenses.
 
-**Answers**
-1. Extra sheets would need matching labels, perhaps requiring a printer in every exam room, which swaps one manual process for another.
-2. Confidence in reading the handwriting, not the student's score. Below it the script is flagged for human handling.
-3. A mistaken score, such as an erroneous zero, drags an average down. The supervisor looks at why they differ and highlights unresolved checkpoints.
-4. Handwriting conversion and grading, because either failing makes the whole product unreliable.
-5. Desirability, feasibility and viability.
+1. Why did the professor reject barcodes?
+2. What does a marking guide do for AI?
+3. Why send one page to AI before choosing OCR or AI vision?
+4. Why use a supervisor and not the average of three marks?
+5. What two things did he test before building the rest?
+
+### Answers
+
+1. Every exam hall would need a printer, so it adds work while trying to remove it.
+2. It makes every paper get judged on the same points.
+3. To use the cheap reader when the writing is neat, and pay more only when needed.
+4. One wrong zero would ruin the average. The supervisor looks into the disagreement.
+5. Reading handwriting, and marking close to the way a teacher does.
 
 ## Homework from this class
-Sameer's to do. These are not done for you.
 
-- Read the promised material and relate each design-thinking stage to the exam-evaluation case. The reading, the design-thinking image and the whiteboards were promised but are not in the folder.
-- Practice task: pick another process, understand its users and journey, document it, ideate at each stage and simplify it.
-- No submission format, rubric or deadline was given. A later demonstration of the prototype and final product was promised without a date.
+- Pick another process. Map its users and steps, find ideas for each step, then simplify it.
+- Read the design thinking material he promised to share.
+
+Mine covers collecting documents for a new-car loan. See "What I made" at the top of this page.

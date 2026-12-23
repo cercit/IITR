@@ -1,143 +1,146 @@
-# Class 03: Research methods for a PM
-20 July 2026 · Arun Nandewal · Portal title: Academic Session 3, "The Researcher's Toolkit and New Product Development"
+# Class 03: Research methods for product managers
+
+20 July 2026 · Arun Nandewal, with Rohit Roy · Portal title: "The Researcher's Toolkit & New Product Development"
 
 ## The class in one minute
-- Research should feed a decision. Before you ask anything, write down what an answer could confirm or disprove.
-- Look at the evidence you already have first, then choose the users and the questions. What people say they want can differ from what they actually use.
-- "Primary or secondary" describes where evidence comes from. "Qualitative or quantitative" describes what kind of evidence it is. These are two separate sorting questions.
-- Ask people about real events and real concerns. Do not make them approve a feature you have already decided to build.
-- Interviews, observation, focus groups, usability tests, surveys, A/B tests and analytics answer different questions, so match the method to the decision and know its weak spot.
+
+- Research comes before building. It saves you from spending months on something nobody wants.
+- Start with the data you already have. It tells you whom to talk to and what to ask.
+- What people say and what they do are often different. Trust what they do.
+- A good question lets the answer be "no, I don't care about this".
+- Words tell you why. Numbers tell you how many. You usually need both.
 
 ## Core ideas
 
-### What research is for, and where evidence comes from
-Research gathers evidence about requirements, pain points, buying behaviour, expectations and the market. It can reject an attractive idea before the team spends time on it, and poor questions can make an unwanted feature look useful. The deck (a 37-page slide deck that came with this class) names four things to understand about a user: needs (stated problems), behaviour (actual actions), motivation (reasons) and attitude (perceptions). A stated need is only one of the four.
+### Look first, ask later
 
-![Needs, behavior, motivation, attitude](images/class03-02-four-lenses.png)
-*A stated need is only one part of understanding a user.*
+Arun asked the class which comes first, primary or secondary research. Nearly everyone said primary. It's the other way round.
 
-The class listed many kinds of research: user, market, competitor, customer, technical (can it be built?), product-market fit (does it suit its target market?) and financial viability (can it make money?). **Primary research** collects evidence first-hand through a new interview, observation or survey. **Secondary research** reuses what already exists: reports, reviews, academic work, public data. The class was inconsistent about your own company's analytics, calling it secondary in one list and primary in the live exercise. So describe how the data was collected and whether you are reusing it, instead of trusting the label.
+![The order of research](images/fig-1-research-order.svg)
+*Your data decides who is worth talking to.*
 
-```mermaid
-flowchart LR
- A["Decision to make"] --> B["Existing evidence"]
- B --> C["Pick users and method"]
- C --> D["Ask or observe"]
- D --> E["Compare words with behaviour"]
- E --> F["Revise hypothesis and product"]
-```
+**Secondary research** uses information that already exists: reports, reviews, competitor apps. **Primary research** is what you collect yourself, such as interviews and surveys.
 
-A **hypothesis** is an assumption that evidence could support or reject, and a positive comment is not a result.
+His example is Myntra. Say the data shows women in big cities scrolling on the way home, between 6 and 7 in the evening, and buying nothing. Asking them what would make them buy faster is a waste. They are window shopping. But if your goal is to get people to spend more time in the app, they're exactly the right group.
 
-**Remember:** write the research question and the decision it informs. A list of methods is not yet a plan.
+**Remember:** know your goal and your data before you book a single interview.
 
-### Interviews and the Swiggy survey exercise
-The interview example was a "product disappearance" question: imagine you wake up and the product is gone from every device, so what do you do? For Zomato, people said they would use Swiggy, cook, hire a cook or try to download the app again. That reveals substitutes and dependence. Questions criticised in discovery: which feature do you like or hate most, is the product good, and what would you build if you were PM. They invite polite approval or hand the design to the user. The "Mom's Test" was named but deferred to the next class.
+### What people say, and what they do
 
-The Swiggy exercise gave students one survey question to decide whether a feature for people with diabetes was worth building. A **closed question** gives answer options, an **open question** lets people type their own words. The audience was already assumed to have diabetes and to use delivery apps, so there was no need to re-confirm that.
+![What a user says compared with what she does](images/fig-2-says-does.svg)
+*People like to be helpful, so they give you a feature request.*
 
-Questions that were rejected, and why:
-- Asking for a blood-sugar reading: sensitive, no trust established, and it does not answer the product decision.
-- Asking whether Swiggy offers suitable food for "a diabetic like yourself": it labels the person and jumps to judging a feature.
-- Asking how often they order: Swiggy already has its order history.
-- Asking about reading nutrition information and then whether adding it would help: this is **leading**, because the wording steers the answer. The actor analogy: praise an actor repeatedly, then ask if they are good.
+This is why products with good early feedback still fail. For Google Glass, he said, the team talked mainly to tech fans, who loved it. Then real buyers felt awkward wearing it. Microsoft's Zune music player and Amazon's Fire Phone followed a market that was already popular and didn't last.
 
-A better student question asked how much people trust labels like Healthy, Diet and Diabetic-Friendly. The main question asked for the biggest concern on the last Swiggy order, with options for no concern, health impact, blood-sugar impact, delivery, packaging or quality, and another concern not listed. A respondent can then disagree with the PM. The "80% have no concern" remark was hypothetical, not a threshold.
+If someone says they'd love your idea, ask for something small in return: half an hour a day for a week, trying the prototype. Excuses are an answer too.
 
-![Hypothesis, past event, alternatives and decision](images/class03-03-survey-logic.png)
-*"No concern" and "other concern" leave room for evidence the PM did not expect.*
+**Remember:** praise is cheap. Watch what they use.
 
-**Remember:** the answer options must allow your hypothesis to lose.
+### Asking a question that can say no
 
-### Say versus do, and choosing whom to ask
-The PhonePe UPI Lite example: a friend asked for a higher transaction limit, yet usage data showed he had never used the existing feature. Praise from someone who rarely uses the product is equally weak evidence. The recommended order is to look at the data, understand behaviour, choose a segment, set the research objective, and only then interview or survey. **Segmentation** means grouping users by a relevant trait or behaviour. For Myntra, commuters browsing may suit an engagement question, while a fast search-to-purchase path raises a conversion question. The narration mixed those two labels, so the safe lesson is to match the segment to the outcome you study.
+The class spent 40 minutes on one task: you work at Swiggy, you want a feature for people with diabetes, and you get one survey question. It goes only to diabetic users who already order.
 
-For a brand-new product with no usage data, build a prototype (a trial version, even a paper sketch) and watch someone try it. Asking for a commitment of time shows whether interest turns into action, though not whether they will stay.
+![Weak and strong survey questions](images/fig-3-survey-question.svg)
+*The good question never mentions diabetes or a feature.*
 
-Access to users is scarce, so prepare. The class anecdote about Excel: roughly 1.2 billion monthly users, about 25 PMs, a panel of 20 top users visiting every six months, two questions per PM in a half-hour. These were claims from the anecdote, not checked figures. The Google Maps emergency-routing story was an unverified classroom account of a trip that took 30 minutes instead of a familiar five. The research lesson: rehearse sensitive questions carefully when the user has been through something serious.
+Why it works:
 
-**Remember:** choose whom you ask and how before you write a long question list.
+- It asks about a real order, the last one, not about habits or wishes.
+- It doesn't make anyone feel singled out.
+- It can kill the idea. If 80% pick "I had no concerns", this isn't a problem worth solving.
 
-### Failure stories and framing
-These are the class's readings, not independent company histories. Google Glass showed that enthusiasm among tech fans may not become everyday use (the deck adds privacy fears). Zune showed copying a competitor without enough difference. Microsoft phones and the Amazon Fire Phone were attempts to enter an attractive category without a strong reason to switch. Meta Celebrity AI showed novelty without lasting value. Spoonr, described in the deck as matching users for platonic cuddling, showed niche demand not matching a widely felt need. No revenue or retention figures were given.
+One student argued that diabetic people wouldn't order from outside at all. Another said they have diabetes and order twice a week. That's **bias**: your own guess dressed up as a fact.
 
-Framing changes how a question lands. "Exploring life" after meeting someone suggested marriage, while "something fun" suggested dating. The class proposed leaving the outcome open (professional networking, dating or marriage). Wording must also suit the person's age and knowledge.
+**Remember:** before you ask, write down the answer that would make you stop.
 
-**Remember:** enthusiasm, social approval and novelty can all pass for demand in a badly designed study.
+### The methods
 
-### Methods in the field
-**Ethnographic research** studies people where they actually work or live. A nurse's real workflow, with its interruptions and pressure, looks different from her description in an interview. The class mentioned observing pilots, delivery work and support calls. This was about method fit, and no consent procedure was taught.
+| Method | What you do | Words or numbers |
+|---|---|---|
+| Interview | Talk one-to-one for about 30 minutes | Mostly words |
+| Survey | Same questions to many people | Numbers, plus open text |
+| Field visit (ethnographic study) | Watch people where they really work | Words |
+| Focus group | Discuss with about 10 similar people | Mostly words |
+| Usability test | Watch someone try your prototype | Mostly words |
+| A/B test | Show two versions and compare | Numbers |
+| Product data | See where users come, stop and leave | Numbers |
 
-A **focus group** is a moderated discussion with several relevant users. In the MakeMyTrip visa story, ten experienced international travellers were invited. An opening question revealed who dominated and who stayed quiet, so the group was split into five more vocal and five quieter people, each asked the same questions. The deck's own advice is smaller groups of five to eight with a moderator and a co-moderator.
+The formal names are **qualitative** for words and **quantitative** for numbers.
 
-A **usability study** watches whether people can finish a task and where they struggle. The passport-form example: a form an English-fluent user finds easy may confuse an older person. In the Copilot example, users typed into the search bar or an Excel cell while the team expected a click on the Copilot icon. That gap between the design and the user's **mental model** (their expectation of how it works) is a discoverability problem even when the feature works. **UAT** (user acceptance testing) has selected users complete an end-to-end transaction before **GA** (general availability to everyone).
+**Field visits** show what an interview can't. A nurse can describe her day, but you only see the rush and the interruptions at the clinic. My note: he said to watch without telling people. In a hospital or an office, get permission first.
 
-An **A/B test** compares two variants and measures behaviour. The pickle story: same parathas, different pickle, and the group with one pickle ordered more. It was a teaching story, with no sample size or uplift. Examples named: ChatGPT response preferences, MakeMyTrip button colours, Zepto's pass versus free-milk offer. No experiment was set up in class, and the deck warns A/B tests take time and may not explain motivation.
+**Focus groups** can be taken over by one loud person. A PM at MakeMyTrip, working on visa booking, got round this with a question that had nothing to do with visas.
 
-```mermaid
-flowchart TD
- Q["What do I need to know?"] --> W["Why did this happen?"]
- Q --> R["What happens in the real setting?"]
- Q --> C["Can they finish the task?"]
- Q --> H["How common is it?"]
- Q --> V["Which variant works?"]
- W --> I["Interview"]
- R --> E["Ethnographic study"]
- C --> U["Usability study"]
- H --> S["Survey"]
- V --> A["A/B test"]
-```
+![Splitting a focus group](images/fig-4-focus-group.svg)
+*The first question was only there to see who talks.*
 
-**Remember:** the discussion setting changes the evidence you collect.
+**Usability tests** don't need a finished product. A paper sketch will do. When Copilot came to Excel, testers ignored the icon and typed "copilot" into the search bar and even into a cell.
+
+**A/B tests** show which version works better. Rohit's example: serve the old pickle to one group and a new one to the other, then see who orders more parathas.
+
+![How an A/B test works](images/fig-5-ab-test.svg)
+*Arun's version swaps the groups, so you know it's the button and not the people. The dates and colours are my example.*
+
+**Remember:** pick the method after you know what you need to find out.
+
+### A label to be careful with
+
+Early in the class, looking at your own data counted as secondary research. In the exercise at the end, the same thing was marked primary, because the company collected it. Books differ too. In an exam or interview, say which meaning you're using. The order stays the same: look at the data first.
 
 ## Worked example
-**The Swiggy decision.** Nobody collected real responses, so no outcomes are invented.
-1. Decision: investigate a food-ordering feature for people with diabetes. A manager's request is not proof of need.
-2. Assumption: blood-sugar impact may affect ordering.
-3. Check what you already have: Swiggy knows order frequency, so spend the question on what records cannot explain.
-4. Reject the blood-sugar-reading question and the feature-approval question.
-5. Ask about the biggest concern on the last order, with "no concern" and "other" as real options.
-6. Read the possible answers carefully: sugar or health concerns justify more discovery, no concern weakens the assumption, delivery concerns point to a different problem.
-7. Record what is still unknown: how common the concerns are, who answered, and whether a change would help.
 
-A concern is a reason to investigate. It does not define the feature or prove demand.
+### The ambulance and the back gate
 
-**Applied to car loans.** Suppose a lender wants a "pre-approved EMI" feature for dealer showrooms. The weak question to a dealer is "would a pre-approval screen help?" The stronger one is "think of your last customer who walked away: what held the deal up?" with options such as documents, bureau score, down payment, insurance or something else. Order history and rejection reasons already sit in your system, so do not ask about them. This example is mine, not from class.
+This story is why Arun wants questions chosen with care. I'm repeating it as he told it.
+
+1. A family in Bangalore lived five minutes by car from a hospital, using its back gate.
+2. The mother had a seizure. The ambulance followed Google Maps to the main gate, on the far side.
+3. In traffic, the trip took 30 minutes. She lost the use of one side of her body.
+4. The son went to court. A PM at Google Maps was then asked to interview him.
+
+What two questions would you ask him? "Would an emergency mode help?" is a poor one. Everyone says yes, and it teaches you nothing. Ask what happened, step by step, on that day.
+
+**Applied to car loans** (my example). Suppose many approved customers never take the loan. First look at the data: at which step do they stop, and at which dealers? Then ask those customers: "When you last had a loan approved, what did you do next?" Give them "I took a loan elsewhere" and "I dropped the purchase" as choices. If most dropped the purchase, a faster loan process won't help.
 
 ## Frameworks to reuse
 
-| Method | Best for | Watch out for |
-|---|---|---|
-| Interview | Why did this happen? | Time-consuming, interviewer bias |
-| Ethnographic study | What happens in the real setting? | Access, observer bias |
-| Usability study | Can the person finish the task? | May miss whether the need matters |
-| Focus group | Shared opinions and disagreement | Dominant voices, group pressure |
-| Survey | How common is it? | Hard to design, low response, biased sample |
-| A/B test | Which variant changes behaviour? | Slow, does not explain why |
-| Analytics | What do people actually do? | Shows what, not why |
+### One-page research plan
 
-**Research decision brief (blank):** decision __ · hypothesis ("we think __ because __") __ · existing evidence to check first __ · audience __ · method __ · question about the last actual __ · answer that would disprove us __ · evidence, limits and next step __.
+| Part | Fill this in |
+|---|---|
+| Goal | The number I want to move: ___ |
+| What the data shows | Who does what today: ___ |
+| My guess | I think people ___ because ___ |
+| Who to ask | Only people who ___ |
+| Method and question | ___ |
+| What would prove me wrong | If ___, I'll drop the idea |
 
-**Survey steps from the deck:** define the decision, target the audience, keep it short and logical, mix question types, pilot on a small group first. **Interview flow from the deck:** warm-up 5 minutes, context 10, core exploration 20, wrap-up 5 (about 40 minutes, adjust to the access you get).
+### Check each question before you send it
+
+1. Do we already have this answer in our data?
+2. Is it about something that really happened?
+3. Does it push the person towards an answer?
+4. Could it hurt or embarrass anyone?
+5. Can they pick "none of these"?
 
 ## Self-test
-1. What is the difference between primary and secondary research, and is it the same as qualitative versus quantitative?
-2. Why was "Would adding nutrition information help you?" rejected as a survey question?
-3. Why ask about the biggest concern on the last order rather than a feature you plan?
-4. What does a usability study show that a survey cannot?
-5. A friend asks for a bigger limit on a feature, but data shows he never used it. Which evidence do you trust, and what do you do next?
 
-**Answers**
-1. Primary is first-hand collection and secondary is reusing existing material. No, qualitative (words, reasons) versus quantitative (numbers) is a separate distinction.
-2. It is leading: the wording nudges the user towards the answer you want.
-3. It asks about a real event and allows "no concern" or "other concern", so the hypothesis can lose.
-4. Where people actually struggle while attempting a task.
-5. Trust the behaviour data. Segment the users, then research the real use before acting on the request.
+1. Which comes first, primary or secondary research, and why?
+2. A user asks for a feature. What do you check before believing it?
+3. What's wrong with "Would you like healthy food options?"
+4. Why ask a focus group a question that has nothing to do with your topic?
+5. You need to know why people leave at payment. Is that a job for words or numbers?
+
+### Answers
+
+1. Secondary. It tells you whom to ask and what to ask them.
+2. Whether they use the product, and that part of it, at all.
+3. It pushes people to say yes, and it isn't about anything they did.
+4. To see who dominates and who stays quiet, so you can split the group.
+5. Both. Numbers show where they leave. Words tell you why.
 
 ## Homework from this class
-Sameer's to do. These are not done for you.
 
-- Write **three survey questions with response options** about Google Maps emergency routing. An earlier instruction asked for two interview questions on the same incident, and the closing direction refined it to survey questions.
-- Use the deck's highway examples for form and sequence, but note that the emergency case is sensitive. Decide the decision and the audience before drafting the options.
-- Keep a personal copy of the research document in your own Drive.
-- Posting on LinkedIn and tagging was optional. No due date or rubric was stated.
+- Write survey questions, with answer choices, for emergency routing in Google Maps. Sharing it on LinkedIn was optional.
+
+I wrote three questions and explained how I'd read the answers. See "What I made" at the top of this page.

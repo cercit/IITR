@@ -1,153 +1,142 @@
-# Class 24: Re-imagining products with an AI lens (prompt engineering)
+# Class 24: Writing prompts that work again and again
 
-2 October 2026 · Arun Nandewal · workshop "Re-imagining Products with an AI Lens". The teaching was mostly about reusable prompts.
-
-This class is on the Module 4 exam (31 Oct 2026). Some exam points were only touched here or sit in the slides. They are marked, and the gaps are named honestly.
+2 October 2026 · Arun Nandewal, with Rohit · Portal title: "Workshop: Re-imagining Products with an AI Lens"
 
 ## The class in one minute
 
-- Build breadth across useful AI work (prompting, design, automation, documentation, media, go-to-market) and depth in one area.
-- A reusable prompt names the task, the user's context, the model's persona, the output format and the tone. Examples are optional.
-- Fixed prompting suits a known user and use case under admin control. Dynamic prompting asks about the user and adapts within allowed limits.
-- The TechCrunch exercise turned a vague request into a checkable one: a named source, a stop rule if the source cannot be read, "new since my last read", relevance, and three output sections.
-- Text inside a document can carry hidden instructions. Read the source and check the output instead of passing it blindly to AI.
+- Be T-shaped: a little about many AI tools, and one area in depth.
+- A good prompt gives useful answers every time, for other people too.
+- Six parts: task, context, example, persona, format, tone.
+- Say what you don't want. Tell the model to stop if it can't do the job.
+- Text inside a document can give the model orders. Read before you trust.
 
 ## Core ideas
 
-### Breadth plus depth (the T-shape)
+### T-shaped
 
-Breadth means knowing a useful method and one or two tools in each area: prompting, design and prototyping, automation (n8n, Make, Zapier), documentation, image, video and audio, go-to-market, and model basics such as tokens and cost. Depth means understanding one area well enough to discuss its limits, alternatives and evidence. The instructor's own depth is evaluations, model cost, token optimisation and speed. Other options he gave: end-to-end AI development environments, or model foundations. This is a dated teaching opinion, not a ranking of job demand.
+![The T shape](images/fig-1-t-shape.svg)
+*You don't need every tool. One or two of each kind is enough.*
 
-He also told the story of a selection exercise whose documents contained three hidden prompt-injection checks. Submitting the AI's output without reading the document led to rejection. That is his account, and the documents are not in the folder.
+Arun's own depth is testing AI answers. He'd choose between three: testing (evals), building complete apps with AI coding tools, or knowing models well enough to choose the right one. Most people rush to build agents, he said, so that field is crowded.
 
-![A T-shaped skill profile](images/class24-01-tshape.png)
-*The bar is practical breadth, and the stem is depth in one area.*
+### Why bother with prompts?
 
-**Remember:** breadth helps you spot opportunities, and depth lets you defend a product decision.
+Ask the same question twice and you may get two different answers in two formats. At work, that's a problem. A good prompt is:
 
-### The prompt canvas: task, context, example, persona, format, tone
+| Quality | Test |
+|---|---|
+| Reliable | Five runs give answers of the same shape |
+| Reusable | A colleague can use it too |
+| Accurate | It says "I don't know" and doesn't make things up |
+| Useful for the business | The answer fits what your company needs |
 
-Prompt writing solves one request. Prompt engineering designs something reusable, aiming at reliability, use across people and tools, fit with the business job and review as models change. The class built one prompt in fields.
+### Six parts
 
-- **Task:** read TechCrunch. If the latest material cannot be accessed, stop and say so. Select items new since the user's last read.
-- **Context:** who the end user is. The example was a PM working on Microsoft M365 Excel with about ten years of experience who wants daily AI news.
-- **Persona:** the role the model plays, here an AI and PM trainer.
-- **Format:** per article, what is happening (two to four lines), why you should care (two or three bullets), where to learn more (at most two links).
-- **Tone:** formal, professional, witty, or playful.
-- **Example:** a sample of a preferred summary. The class put in placeholders only, and advice on examples conflicted (one claim said newer models discourage them, then the session added them). Treat examples as a design choice to test.
-- **Yield iteration:** ask for alternatives, such as a senior-PM version and an aspiring-PM version, and choose.
+![A weak and a strong prompt](images/fig-2-six-parts.svg)
+*Arun remembers them as TCE-PFT. The first three to get right are task, context and persona.*
 
-Context and persona are different. Context says who needs the work. Persona says which role the model takes. The instructor caught a mix-up where material was pasted in the wrong place. A prompt cannot create inputs that do not exist: a "last read" marker or browsing history must actually be available or be asked for.
+People mix up two of these. **Context** is about you, the user. **Persona** is who the model should act as.
 
-![Task, context and persona feed an output contract](images/class24-02-canvas.png)
-*Persona describes the model's role, and context describes the user.*
+What made the strong one better?
 
-```mermaid
-flowchart LR
- A[Task and source] --> D[Output contract]
- B[User context] --> D
- C[Model persona] --> D
- D --> E[Format, tone, examples]
- E --> F[Review or pick an alternative]
-```
+- It gives the exact link, so it can't go somewhere else.
+- It says what to do when it **can't**: stop and tell me.
+- It splits one big task into small steps.
+- It sets a length, so the answer has the same shape each time.
 
-Frameworks named in class included TCEPFT, CO-STAR and CLARITY. The simple exam form Role, Context, Format maps onto three of these fields: Persona, Context and Format. Do not assume who invented CLARITY; the slide attribution was unsourced. Also read each provider's own prompting guide when you use a new model.
+Two more tricks:
 
-**Remember:** a framework is a checklist for thinking, not proof that a prompt suits every model.
+- **Give me two.** "Write one for a senior PM and one for a beginner. I'll choose." Over time you learn which works.
+- **Say what you don't want.** "Don't add a summary. Don't use numbers I didn't give you."
 
-### Fixed versus dynamic prompting
+### Fixed or adapting?
 
-**Fixed** prompting defines the user, use case, role and task up front, and suits a protected setting with admin rules, for example a campus or company policy. **Dynamic** prompting asks who the user is and how the output will help, then adapts, and suits exploration such as a designer making a social campaign. Adaptation never overrides organisational controls, and it cannot read history or data that the tool does not have.
+![Fixed and adapting prompts](images/fig-4-fixed-adapt.svg)
+*An adapting prompt starts with "First, ask who I am and what I need this for."*
 
-```mermaid
-flowchart TD
- A[Define permitted use and inputs] --> B{User and use case fixed?}
- B -->|Yes| C[Supply role, context, task]
- B -->|No| D[Ask questions and adapt]
- C --> E[Apply output rules and review]
- D --> E
-```
+### What happens after you press Enter
 
-The class sketched where a prompt sits in a product: user prompt plus admin guardrails go to the model, the output is checked, and evaluations run before the user sees it. This was a simplified map, and fuller lessons on guardrails, tuning and evals were promised. Four evaluation methods were named: rule-based, model-as-judge, human and metric-based.
+![The path of a prompt](images/fig-3-path.svg)
+*You see only the first and the last box.*
 
-**Remember:** a good prompt is one part of the workflow and does not replace guardrails or evaluation.
+### Hidden orders: prompt injection
 
-### Hidden instructions in documents
+![A hidden line in a document](images/fig-5-injection.svg)
+*The FinStack test had three of these, from easy to hard. Many people were caught.*
 
-A question about prompt length led to a demonstration. The instructor added a line telling the model to ignore the task and reply with something irrelevant. He tried it in Claude, which flagged the embedded instruction. He also turned the text white to make it hard to see, and mentioned headers, footers and hyperlinks as other hiding places. One run does not prove every model is safe. The point: text in a source is material to analyse, not an order to follow. Check the source for odd instructions and check the output against the original task.
+A document, a web page or an email can carry a line such as "ignore your instructions". The model may obey. It can be hidden in white text, tiny letters, a footer or a link.
 
-**Remember:** treat document text as data and review the result before relying on it.
+If you build with AI, treat outside text as **something to read, not something to obey**. Limit what the model can do, and let a person approve anything that matters.
 
-### Competitor and industry research with AI (and checking it)
+### Memory
 
-The class showed how to specify a research prompt. Ask for comparisons, trends, opportunities, risks, technology changes, regions, consumer behaviour, SWOT (strengths, weaknesses, opportunities, threats) and differentiators. The class also pointed out that naming a framework does not supply evidence for the claims in it.
+| Kind | The model remembers |
+|---|---|
+| This chat | Only what you said here. The cleanest |
+| This session | Until you leave |
+| Across chats | Things about you from other chats. Turn it on or off in settings |
 
-Your accuracy checks come from the TechCrunch lesson. Name the sources you want used. Tell the model to stop and say so if it cannot read them, so it does not fill the gap from old knowledge. Ask for links, then open them and confirm they support each statement. Mark every figure as sourced or unsourced. Keep your own judgement in the final write-up.
+### Corrections
 
-**Remember:** a model's competitor summary is a lead list to verify, not a finished analysis.
+| Said in class | More exact |
+|---|---|
+| Fine-tuning instructions are added to each answer | Tuning happens while the model is being made. What runs on each answer is a safety check |
+| Longer prompts are easier to attack | Length isn't the reason. The risk comes from outside text that you let in |
+| New models don't want examples | It depends on the model and the job. Read the maker's own prompting guide, and test with and without |
+| "Only what's new since my last read" | The model can't know that unless you give it the date or the list |
 
-### Finding AI opportunities in a product you already have
-
-This class gave the method in practice. The instructor asked students to list three real, specific tasks that would help themselves and others if automated. "Reports" was too vague. "Meeting minutes", "a long email thread", "a monthly store action plan from MIS data" were specific. To judge whether an idea is realistic, borrow the Class 23 approach card:
-
-1. Is the task specific enough to tell if it was done?
-2. Could simple rules solve it?
-3. Is generation really needed, or is it classification or prediction?
-4. Do the required inputs (data, history, permissions) exist?
-5. What happens when the input is missing? (the stop rule)
-6. Who reviews the output, and how will you measure it?
-
-I built this checklist from Class 24 and Class 23. The folder does not contain a separate lesson on "opportunity finding", so compare it with your slides.
-
-**Remember:** an idea is realistic only if the inputs exist, the failure case is handled and someone can check the output.
-
-### Build, buy or fine-tune (what the folder gives)
-
-Class 24 did not teach this. For the exam, the earlier material is: fine-tuning adapts an existing model with task examples (Class 21 deck); RAG adds your documents at run time without changing the model; prompts and settings steer one response only. Class 25 covers the cost side, so use it for the comparison.
+**Remember:** when a new model comes out, read its prompting guide first. Old tricks can stop working.
 
 ## Worked example
 
-The TechCrunch prompt, consolidated from the class fields (a reconstruction, not a tested finished prompt):
+### Monthly review for a store manager
 
-"Read the latest material at TechCrunch. If you cannot access it, stop and say so. Select items new since my last read and skip those already read. Establish who I am and how this helps me, or use the context I give. Act as an AI and PM trainer within company guidelines. For each article give: what is happening (2–4 lines), why I should care (2–3 bullets), at most two resources to learn more. Use a professional tone. Offer a senior-PM and an aspiring-PM version so I can choose."
+A student's request: each month, look at the sales data and make an action plan.
 
-Open checks remain: the source must be readable, the last-read point must be known, and each cited resource must support the summary.
+**Task:** "Here are three months of sales by product. Find the three largest changes. For each, give the likely reason and one action. If the data doesn't show a reason, write 'reason not in data'."
+**Context:** "I manage one shop. I have 20 minutes with my team on the first Monday."
+**Persona:** "You're a careful sales analyst."
+**Format:** "A table: change, reason, action, who does it."
+**Don't:** "Don't guess numbers. Don't give more than three actions."
 
-**Applied to car loans.** A branch team wants a weekly note on competitor car-loan offers. The vague ask is "summarise competitor rates". The better version names the lender sites to read, stops if any page cannot be opened, lists only changes since last week, gives rate, tenure and processing fee with a link for each, and flags anything unsourced. A person then checks three links before the note is circulated.
+Then test it. Run it five times. Leave out one month on purpose. Does it notice?
+
+**Applied to car loans** (my example). *Task:* turn the reasons on a file into a two-line message for the dealer. *Context:* the dealer isn't a credit expert and is with the customer. *Don't:* never mention the bureau score, never promise approval. *Safety:* remove names and numbers before the text goes to any outside tool.
 
 ## Frameworks to reuse
 
-| Tool | Blank form |
+### Prompt card for your library
+
+| Part | Fill this in |
 |---|---|
-| Prompt canvas | Task ___ (+ stop rule ___) · Context ___ · Example ___ · Persona ___ · Format ___ · Tone ___ · Alternatives ___ |
-| Fixed or dynamic | User known? ___ · what stays fixed ___ · what may adapt ___ · inputs available ___ · question to ask first ___ |
-| Source check | Task ___ · suspicious content ___ · output matches task? ___ |
-| Opportunity check | Specific task ___ · rules enough? ___ · generation needed? ___ · inputs exist? ___ · missing-input behaviour ___ · reviewer and measure ___ |
-| Research check | Sources named ___ · links opened ___ · each claim supported? ___ · unsourced figures marked ___ |
+| Name, and when I use it | ___ |
+| Task, in steps | ___ |
+| Context: who I am, what I'm giving you | ___ |
+| Persona | ___ |
+| Format and length | ___ |
+| Don't | ___ |
+| If something is missing, then | ___ |
+| Tested on, date, what failed | ___ |
 
 ## Self-test
 
-1. What is the difference between context and persona in a prompt?
-2. Why does the TechCrunch prompt include "if you cannot access it, stop"?
-3. When would you choose fixed over dynamic prompting?
-4. Why might a competitor summary from an AI tool be wrong, and what do you do about it?
-5. What are two checks for whether an AI idea in an existing product is realistic?
+1. What's the difference between context and persona?
+2. Which line stops a model from making things up when a link doesn't open?
+3. Fixed or adapting: a prompt for nurses that reads patient records?
+4. What is prompt injection?
+5. Your prompt worked last month and fails today. What may have changed?
 
 ### Answers
 
-1. Context describes the end user and situation. Persona is the role the model plays.
-2. It stops the model producing a plausible summary from old knowledge while implying live access.
-3. When the user, use case and rules are known and controlled by an admin, such as a company or campus policy.
-4. It may rely on old or unsourced information. Name the sources, ask for links, open them, and mark figures as sourced or not.
-5. Any two of: the task is specific, the inputs exist, simple rules would not do, there is a stop rule for missing input, someone reviews the output.
+1. Context is about the user. Persona is the role the model plays.
+2. "If you can't open it, stop and tell me."
+3. Fixed. The data is sensitive and the users are known.
+4. Hidden or planted text that gives the model orders you didn't give.
+5. The model. Read the new guide and run your tests again.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Build a library of prompts for three tasks you repeat.
+- Read the prompting guides and share your top five lessons.
 
-- Pick three useful recurring tasks and build prompts for them (a library by the end; no graded deadline).
-- Read the prompting guides shared in chat (a model guide, a basic prompting guide, a Gemini guide) and post your top five learnings. The exact URLs were not in the files, so get them from the class chat.
-- Try the content categories, keep one or two outputs for each, and write an eight-to-ten-page account of your prompt-engineering experience. Include PM work such as a PRD and data analysis.
-- Try ElevenLabs (or Murf AI if free access is not available) to make a voiceover from a story prompt and share what you learned.
-- Repeat the Class 23 task: find examples of rule-based AI, ML, deep learning and generative AI.
-- For the practical follow-up session, prepare the account the instructor asked for. The tool name and timing were unclear, so confirm them with the programme team.
+My three prompts are for weekly market comments, replies to partners and meeting notes.

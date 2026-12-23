@@ -1,160 +1,148 @@
-# Class 11: From research to requirements, PRD and user stories
+# Class 11: Writing a PRD, part one
 
-17 August 2026 · Arun Nandewal · portal title "Academic Session 11"
+17 August 2026 · Arun Nandewal · Portal title: "From Research to Requirements: PRD & User Stories"
 
 ## The class in one minute
 
-- A PRD (product requirements document) explains what to build, for whom, why, and how success will be measured. It is written for many teams, not only for developers.
-- Every team reads it for a different reason: business wants the investment case, design wants the user problem, QA wants testable cases, data wants the measures.
-- You start with a user's difficulty, its consequence for the user and its impact on the business. Goals say what outcome you want; non-goals say what this work will not solve.
-- The class built a RedBus case live: a traveller misses a booked bus and wants to finish the trip the same night or within 24 hours. The live writing reached the problem statement, goals, non-goals and a persona. It stopped there and Class 12 continues it.
-- AI can draft personas and documents, but invented details are not research. Check what it gives you and understand the reasoning yourself.
+- A PRD (product requirement document) gets everyone to agree on what to build before money is spent.
+- It isn't only for engineers. Miss one team and that's where the product fails.
+- Write the problem without hiding a solution inside it.
+- Non-goals matter more than goals. They keep the work small.
+- Add real numbers to your persona. That's what turns an average PRD into a great one.
 
 ## Core ideas
 
-### Who reads a PRD, and what each reader needs
+### Who reads it, and why
 
-The first exercise asked the class to name the teams and say what each needs from the document. A stakeholder is anyone with a role in making the product succeed. A shareholder owns company shares. The instructor corrected students who mixed the two up: a PRD is not written for shareholders just because they hold shares.
+New PMs think a yes from engineering and design is enough.
 
-Developers need behaviour and integrations. Design needs the user problem. QA (quality assurance, the people who check that the product behaves as expected) needs conditions to test. Marketing needs messages and collateral (the material used to explain or sell the product). Leadership checks fit with business goals. Legal checks risk. Operations prepares fulfilment, support learns how to help users, sales needs the value story, and data needs measures. Sign-off means those people agree the work is clear enough to start.
+![Who reads the PRD](images/fig-1-who-reads-it.svg)
+*Each reader opens the same document with a different question.*
 
-![From user problem to agreed and testable work](images/class11-01-document-chain.png)
-*The document chain: problem and evidence first, then concept note, PRD, stories and acceptance criteria.*
+A **stakeholder** is anyone whose work the product depends on. Don't mix it up with a **shareholder**, who owns part of the company and won't read your PRD.
 
-```mermaid
-flowchart LR
- A[Customer problem and evidence] --> B[Concept note and decision]
- B --> C[PRD and stakeholder agreement]
- C --> D[User stories]
- D --> E[Acceptance criteria]
- E --> F[Build, measure, learn]
-```
+Arun told a story for each team that was left out:
 
-**Remember:** a PRD is signed off by every team that has to act on it, not just design and engineering.
+| Team left out | What happened |
+|---|---|
+| Business | Myntra's try and buy: customers loved it, but delivery cost per order went from about ₹50 to ₹173. The PM lost the job |
+| Engineering | Uber Pool: matching took long detours in traffic, and one-star ratings grew |
+| Design | Myntra's "press and hold to see similar items": nobody was told, so hardly anyone found it |
+| Marketing | Zomato Legends, food from other cities: good food, but in our class nobody had tried it |
+| Testing | One type of American Express card failed at Myntra for three months. It cost about ₹4 to 4.5 crore, and it was his own feature |
 
-### Business alignment: the offline-viewing story
+Stories and figures are as told in class.
 
-The instructor told a story about a streaming service deciding on offline downloads. He first asked what new users want, then changed the question to how they watch now and where it hurts. The answers moved from content to data cost, buffering and interruptions while travelling.
+**Remember:** every team you skip will find the problem later, and it will cost more.
 
-Leadership in the story argued that cheaper data and public connectivity made downloads less important, since most viewing sessions finish. The PM's job is to bring the missing user context: moving between home, transport and office networks, calls and power cuts can end a session against the viewer's will, and completed sessions do not count the interrupted ones. A rare situation can matter if it affects most users or most revenue, so ask what the percentage counts before choosing the bigger one.
+### Getting leaders to say yes
 
+This is the hard part of the job. When Netflix came to India, users wanted to download shows. In Arun's telling, the CEO said no, with three good reasons: data was getting cheap, public Wi-Fi was coming, and people finished what they started.
 
-Two more cautions came from sponsorship. Sponsorship is leadership support and resources, so a proposal must show how it advances the company's current goal. The Myntra try-and-buy story showed that users liking a feature is not enough: handling and return costs can sink it.
+The team went back and followed users through a whole day. The internet broke three or four times: walking to the cab, on the road, in a power cut. People didn't stop watching. The video stopped on them.
 
-**Remember:** leadership may hold valid data from another angle, so bring the user context and tie it to the business outcome.
+They won because they brought something leaders didn't have: what the day looks like for a real person. (I'd check the dates before using this story. Netflix added downloads around the world in late 2016.)
 
-### Controlled change, and why not start with Jira
+He also asked: would you fix something for 99% of cases or for 1%? Everyone said 99%. But if that 1% brings most of the revenue, or happens to everyone once a day, fix it.
 
-When requirements change after sign-off, earlier reviewers must review the new scope. The instructor discouraged uncontrolled changes but accepted genuine security or legal showstoppers: explain the cost of not acting and get renewed agreement. The slides also mention versioning and review, so a PRD can change, but only in a controlled way.
+**Remember:** leaders bring market numbers. You bring the user's day. A good PRD has both.
 
-The sequence he taught is: idea and business approval, cross-functional review, refinement, agreement, then Jira stories and epics. Jira is the tracking tool and an epic groups related work. Isolated tickets written first can leave the real problem unresolved.
+### Three documents
 
-**Remember:** agree the problem and scope first, then split the work into tickets.
+![BRD, PRD and FRD](images/fig-2-three-documents.svg)
+*From the company's goal down to each detail.*
 
-### Beyond the happy path: engineering, design, marketing and testing
+When should you write a PRD? Whenever you have an idea to pitch, a problem to solve or a product to improve. Once people sign it, the work goes into **Jira** as tasks. If you start in Jira, nobody has agreed to anything.
 
-The class ran through examples of what goes wrong when a team looks only at the first happy path.
+After sign-off, it shouldn't change. If it keeps changing, people hadn't decided what they wanted. New laws and security problems are the exception.
 
-- Engineering: a ride-pooling feature looks good until routing and traffic combinations are considered.
-- Design: in the Myntra app you press and hold a product to see similar items or colours. Many classmates did not know. A useful feature fails on discoverability if people cannot find it, so write how the user reaches the feature, not just what it does.
-- Marketing: a good offering (the Zomato Legends example) is wasted if potential customers have never heard of it.
-- Testing: a credit-card checkout feature missed one card and phone combination. The loss figure quoted in class has no incident report behind it. The lesson is to test the relevant payment, card and platform combinations and watch post-launch signals. Quality is not only QA's problem.
+Approval used to take his team two and a half to three months. With AI doing first reviews and reminders, it takes about three weeks.
 
-Internal products can be introduced through demos, roadshows, trials and internal beta use, which is called dogfooding. Telemetry means recorded product interactions used for measurement. Decide before building what evidence you need and what you will measure after launch, but do not track everything.
+### Part 1: the problem
 
-**Remember:** write for the whole journey: how it is found, how it fails, and how it is tested.
+The class wrote one PRD together. A user has booked on redBus and misses the bus.
 
-### BRD, PRD and FRD
+![A three-part problem statement](images/fig-3-problem-statement.svg)
+*Fill in: "I can't ___. So I ___. So the business loses ___."*
 
-A BRD (business requirements document) states the business outcome, such as revenue or retention. A PRD turns that into users, problems, journeys, choices and measures. An FRD (functional requirements document) spells out workflows and edge cases for the build. Each is detailed in a different area, so the question is not which has more pages. In the class's description, business or business-analysis roles own the BRD, product owns the PRD, and product with engineering owns the FRD. The slide shows the FRD as part of the PRD. Real companies differ.
+**Remember:** if a feature shows up in your problem statement, take it out.
 
-An interview example made the point: if you claim to own a product, know where its data comes from, how it refreshes and what happens end to end.
+### Part 2: goals and non-goals
 
-**Remember:** BRD is the why for the business, PRD is the what for the product, FRD is the how each function behaves.
+![Goals and non-goals](images/fig-4-goals-fence.svg)
+*Inside: what we'll solve. Outside: what we've decided not to.*
 
-### Problem, goals, non-goals and persona
+A non-goal is something a sensible person might expect, and you're saying no for now. Two mistakes from the class:
 
-The problem template links three things: what the user cannot do, what that costs the user, and what that costs the business. For RedBus: a traveller misses a booked bus, cannot find an alternative quickly, feels stressed, switches platforms and may not come back. That risks repeat purchases and customer lifetime value (the value of a customer over time; no formula was calculated). Cashback, refunds, cabs and selling empty seats are possible responses, not the problem. The instructor kept pushing the class not to jump to solutions.
+- **Writing a solution as a goal.** "Show food under 150 calories" is a feature. "People can find food that suits their health" is a goal.
+- **Using a non-goal as an excuse.** "We won't guarantee a visa" isn't a non-goal, just a fact.
 
-Goals state the outcome. Non-goals are problems deliberately left out so design, engineering and operations do not wander into side branches. The RedBus goal was finishing travel the same night or within 24 hours. Excluded: planned rescheduling, operator cancellations, travel on later dates, and shared arrangements such as cab-sharing with strangers. Non-goals are neutral boundaries, not a place to blame users.
+**Remember:** a non-goal saves arguments three weeks later.
 
-![Goals keep outcomes clear; non-goals bound this initiative](images/class11-02-scope-boundary.png)
-*Goals and non-goals together limit which solutions are worth considering.*
+### Part 3: persona, with proof
 
-```mermaid
-flowchart TD
- A[Missed bus problem] --> B[Goal: finish travel in the window]
- A --> C[Non-goals: planned changes and excluded cases]
- B --> D[Consider solutions inside scope]
- C --> D
-```
+Four parts: who they are, what they feel, how they use technology, and what drives them.
 
-The persona has four columns: demographics (who they are), psychographics (feelings and values), technographics (how they use technology) and motivations or needs. The live persona was a constructed 23-year-old associate PM from Delhi who travels often, compares apps and prices, prefers notifications and wants safe, predictable travel. The instructor showed how to strengthen it with a claim such as "23% of users match this, 2–4 trips a month over two years", but those numbers were illustrations with no data attached. ChatGPT also produced a different image persona, Arjun Sharma, aged 28–35, with assumptions labelled. The two are separate personas, not one real customer.
+Technology habits are useful. If your user ignores email but opens phone notifications, you know where to reach them.
 
-**Remember:** a polished persona is a hypothesis until real data backs it.
+If AI writes your persona, ask it for sources and check them. Don't copy numbers you can't trace.
+
+![Persona with and without proof](images/fig-5-persona-proof.svg)
+*The first two proofs are from class. The last two are my examples.*
+
+The class stopped here. The rest of the PRD came in the next session.
 
 ## Worked example
 
-RedBus, step by step, with what the class actually did and what it did not.
+### Three more fences
 
-1. Start with the task: the user misses the bus and wants to finish the trip quickly and safely.
-2. Connect the consequence to value: stress and switching hurt trust and repeat bookings. No lost-revenue figure was given.
-3. Bound the problem: same night or 24 hours, with the exclusions above.
-4. Describe the user with the constructed persona, and mark it for validation.
-5. Review with each team: business for value, design for entry and clarity, engineering for dependencies, QA for failures, data for measures, operations and support for readiness.
-6. The recording stops here. The saved Word file goes further (a journey map, a GPS and ETA data flow, and a North Star of the share of tracking users who catch the bus), but that was prepared material, not taught live, and it shifts the focus from recovering after a miss to preventing the miss. That conflict was left open.
+| Product | Goal | Not now |
+|---|---|---|
+| Zomato, healthy food | People can find and order food that suits their health | Checking each ingredient. Zomato can't look inside a restaurant's kitchen |
+| MakeMyTrip, visas | Tourist visas for trips up to 90 days | Work visas, and countries that need fingerprints |
+| redBus, missed bus | Reach within 24 hours | Trips you planned to move |
 
-![Proposed GPS and ETA flow with a reliability branch](images/class11-03-eta-dataflow.png)
-*From the saved file, not the live class: location is validated, stored, turned into an ETA, and checked for reliability.*
+Look at the reasons on the right. Each one is something the company can't control, or a different kind of customer.
 
-```mermaid
-flowchart TD
- A[Vehicle location] --> B[Validate and store]
- B --> C[Calculate ETA]
- C --> D{Data reliable?}
- D -->|Yes| E[Show ETA and alerts]
- D -->|No| F[Warn about data quality]
-```
-
-Applied to car loans: picture a credit officer whose approval screen is slow when a dealer's documents are incomplete. The problem is "the officer cannot decide a file quickly, so the dealer sends the customer to another lender, and we lose repeat business". A discount or an extra document checklist is a solution. A non-goal might be "used-car loans" or "top-ups". The reviewers would be credit, the dealer network, operations, IT and compliance, and each would ask the PRD a different question.
+**Applied to car loans** (my example). *Problem:* a buyer who has been approved can't tell when the money will reach the dealer. They call three people a day, and the dealer starts sending buyers to another lender. *Goal:* the buyer knows the payment date within one hour of approval. *Not now:* faster approval, used cars, loans for dealers.
 
 ## Frameworks to reuse
 
-| Item | Blank template |
+### First page of a PRD
+
+| Part | Fill this in |
 |---|---|
-| Problem statement | As a [user] I cannot [task], which causes [user consequence]; as a result the company [business impact]. |
-| Scope | Outcome [ ]; user [ ]; included situation [ ]; excluded situation [ ]; reason for boundary [ ]; assumption to test [ ] |
-| Persona | Demographics [ ] · Psychographics [ ] · Technographics [ ] · Motivations/needs [ ] |
-| User story | As a [user], I want [action], so that [benefit]. |
-| Acceptance criteria | Condition [ ]; expected behaviour [ ]; failure and recovery [ ]; how to test [ ] |
+| Problem | ___ can't ___. So they ___. So we lose ___ |
+| Goals (2 or 3) | ___ |
+| Non-goals (3 or 4) | ___, because ___ |
+| Persona | ___. Proof: ___ |
+| Who must agree | ___ |
 
-The PRD checklist in the slides asks six questions: what problem, which user, why it matters, what to build, how success is measured, what is excluded. A concept note is an early proposal for a new product or major feature; a one-pager is a short decision document used for alignment and investment. A small UI change or routine bug fix may need neither.
+### Before you send it
 
-User stories are checked with INVEST: Independent, Negotiable, Valuable, Estimable, Small. The slide's visible table omits the final T, so it was not shown. The slide's example for offline music listing needs an active Premium account, a download button on supported content, offline availability, sync when back online, and an error when storage is full. This is an illustration, not how the real service works.
-
-![Keep ease and effort scales separate](images/class11-04-priority-scales.png)
-*In the Word exercise a higher number means easier; on an effort scale a higher number means more work.*
-
-Do not mix the two scales when ranking features. The saved file scored GPS tracking and an ETA calculator highest and chose them.
+1. Can someone outside the team explain the problem back to you?
+2. Is there any solution hiding in the first page?
+3. Does each claim about users have a number or a source?
+4. Which of the nine readers haven't you spoken to?
 
 ## Self-test
 
-1. Who is the audience of a PRD: engineering only, every shareholder, or the relevant teams that make the product succeed?
-2. Which three links belong in a problem statement?
-3. Why are a cab or a refund not the RedBus goal?
-4. What is missing behind the 23% persona claim used in class?
-5. In the Word prioritisation table, a score of 5 means easy. Can you divide impact by that score as if it were effort?
+1. What's the difference between a stakeholder and a shareholder?
+2. How is a PRD different from an FRD?
+3. "As a user, I can't get cashback when I miss my bus." What's wrong?
+4. Why would you write down what you *won't* do?
+5. When should you fix a problem that affects only 1% of cases?
 
-**Answers**
+### Answers
 
-1. The relevant teams that make the product succeed.
-2. What the user cannot do, the consequence for the user, and the impact on the business.
-3. They are possible solutions. The goal is the outcome, finishing travel inside the scope.
-4. A real sample, the source analysis, the period and a definition of the segment. It was only an illustration.
-5. No. Ease and effort run in opposite directions, so read the rubric first.
+1. A stakeholder's work affects the product. A shareholder owns shares in the company.
+2. The PRD says what the user needs and why. The FRD says how each part will work.
+3. Cashback is a solution. The problem is that they can't reach their destination.
+4. It keeps the work small, and nobody builds or expects the wrong thing.
+5. When it brings most of the revenue, or when most users go through it at some point.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Write a problem statement, goals, non-goals and a persona for a product you choose. Do it yourself before using an AI prompt.
 
-Write along with the class for a product and problem of your choice: a problem statement, goals and non-goals, and a persona. Keep the reasoning and the output in your portfolio folder. The instructor wants you to understand each part before using the full-document prompt, and said he will continue from here. No calendar deadline was stated for this exercise. A mock evaluation was also announced for around 22 August, but the wording about the exact date is inconsistent, so check the LMS announcement.
+Mine is the UPI Recover PRD: getting money back after paying the wrong person.

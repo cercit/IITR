@@ -1,163 +1,154 @@
-# Class 14: Agile in practice, Jira ceremonies and execution
+# Class 14: Agile and Jira
 
-27 August 2026 · Saravana Jaikumar (as written in the transcript header) · portal "Academic Session 14"; the long notes file is called Session 14
+27 August 2026 · Saravana Jaikumar · Portal title: "Agile in Practice: Jira Ceremonies & Execution"
 
 ## The class in one minute
 
-- Agile means bringing customer feedback in early, on small pieces of work, instead of building everything and finding out at the end.
-- Five routines (called ceremonies) keep a team in step: backlog grooming, sprint planning, daily stand-up, sprint review and retrospective. Each has one job.
-- Jira is the shared record of the work. Its board, backlog and timeline are views of it, and it does not replace conversation.
-- A vague request becomes ready work only after it gets context, acceptance criteria, an epic and a team estimate. AI can polish the wording after the team decides what it means.
-- Story points compare the size of work inside one team, and velocity records what that team really finishes. Use the history to push back on unrealistic plans.
-
-The three supporting documents the instructor mentioned (a ceremony deck, a Jira screenshot deck and a handout) were not saved with this class. The notes below follow the spoken account only.
+- Agile means showing the customer small working parts early, not everything at the end.
+- Build the riskiest part first. If it fails, you want to know in week two.
+- Five regular meetings keep a team together. Each answers one question.
+- Plan with what you really finished last time, not with what you hope for.
+- Jira is where the work lives. If a decision isn't written there, it didn't happen.
 
 ## Core ideas
 
-### Waterfall versus Agile, using an exam-marking product
+### Waterfall and agile
 
-The running case was a product that marks exam answer sheets. An instructor creates a course and exam, uploads the question paper, confirms a rubric (the criteria used to judge an answer), and uploads answers. Handwritten answers must be turned into text with OCR (software that reads text from an image). Several AI models then grade each answer as a "council", a supervisor combines their marks and confidence, low-confidence cases go to a human, and reports are produced.
+The example is a tool that marks handwritten exam papers.
 
-In the waterfall comparison you write the whole requirements document, build the product, test it, and only then let the customer see it. If the customer wants something different, the document, build and tests all repeat. Organisations still use waterfall, so it is not extinct. The lesson is the cost of discovering a misunderstanding late.
+![Waterfall and agile](images/fig-1-waterfall-agile.svg)
+*In agile, a mistake costs you one part. In waterfall, it can cost you the whole product.*
 
-Agile starts by asking which parts could make or break the product. Here that is reading handwriting and grading reliably. If handwriting cannot be read, a handwritten-exam product fails. If a human must recheck almost everything (the 95% figure was a hypothetical), it delivers no benefit. So build and test those two parts first with varied handwriting samples and a confirmed rubric, show the client early, then do question structuring, setup and reports. Integration is still real work, and early feedback plus fixed-price contracts can lead to scope disputes, so boundaries need attention.
+Agile has a price too. The customer keeps asking for changes, so you must agree on what's included before you start. Waterfall can still suit work where nothing may change, such as a fixed legal form.
 
-```mermaid
-flowchart TD
- A[Evaluation product] --> B[Can handwriting be read?]
- A --> C[Can grading be trusted?]
- B --> D[Samples and client feedback]
- C --> D
- D --> E[Structure questions, confirm rubric]
- E --> F[Setup, reports, integration]
-```
+**A note on words.** In class each part was called a "microservice". That's a way to build software. You can work in small parts without it.
 
-**Remember:** test the uncertainty that could sink the product first, and keep integration and scope visible.
+### Which part first?
 
-### Measurable acceptance and spikes
+The class guessed the easy one. The answer was the one most likely to break the product.
 
-"OCR the answer sheets" is too vague. Break the PDF into pages, map content to question numbers, extract a block per question and flag low-confidence text for human reading. "Grades correctly" is also too vague. The class suggested a gold set (reference examples with agreed answers), for instance thirty scripts marked by the instructor, and agreement within one mark. The rule for larger differences was cut off in the transcript. Scores should cite the rubric point and record the model and prompt version used, so every result can be traced.
+![Build the risky parts first](images/fig-2-risky-first.svg)
+*Red: test these first.*
 
-A spike is a time-boxed investigation whose output is a decision. Examples: can an open model read the sample handwriting well enough, do three grading models beat one on the gold set, and what does an eighty-script exam cost in tokens (the units AI models charge by). No duration, result or price was given.
+Sometimes you don't know if a thing can be done at all. Then plan a **spike**: a short, fixed time to find out. It ends with a decision, not a feature. For example: "In two days, find out if a free model can read this handwriting."
 
-Two human decisions are required: approving the rubric, and reviewing low-confidence grading. Unclear handwriting is flagged separately. Confidence in reading the text is not the same as confidence in the grade. Invisible platform work (login permissions, storage, audit records, logging, cost controls) belongs in the backlog too.
+### Five meetings, five questions
 
-**Remember:** specify the sample, the measurement and the acceptable evidence, and use a spike when the answer is unknown.
+Agile teams call these **ceremonies**. The word just means a regular meeting with one job.
 
-### Sprints and the five ceremonies
+| Meeting | The question | Who | How long |
+|---|---|---|---|
+| Backlog grooming | Is this clear enough to start? | PM and a few of the team | Mid-sprint |
+| Sprint planning | What can we really finish? | Everyone doing the work | 1–2 hours |
+| Daily stand-up | Is anyone stuck? | The team | 15 minutes |
+| Sprint review | Did we build the right thing? | Team and stakeholders | 1 hour |
+| Retrospective | How do we work better? | The team only | 45 minutes |
 
-A sprint is a fixed block of time, two weeks in the examples. If work is unfinished, the period still ends. The list is agreed at the start; if urgent work arrives, something else leaves. Something working that you can show a customer should exist at the end.
+![A two-week sprint](images/fig-4-two-weeks.svg)
+*Two weeks is ten working days.*
 
-With a few people in one room everyone knows what is happening. With many people or sites, two engineers duplicate work, an almost-done ticket sits for weeks and a dependency goes unspoken. The routines fix that, and each has one question.
+With five people in one room you can skip some of these, because everyone hears everything. With 20 people in three countries, you can't.
 
-| Routine | Question it answers | Audience and length (class example) |
-|---|---|---|
-| Grooming | Is the work clear enough to start? | Team, during the current sprint |
-| Planning | Can we finish this selection? | People doing the work, 1–2 hours on day one |
-| Stand-up | Who is stuck, and what dependency needs help? | Team, 15 minutes daily |
-| Review | Did we build the right thing? | Stakeholders and team, about 1 hour |
-| Retrospective | How can we work better together? | Team only, about 45 minutes |
+**Good to know:** grooming is also called refinement. The official Scrum Guide treats it as ongoing work, not as a separate meeting.
 
-```mermaid
-flowchart LR
- A[Refine future work] --> B[Plan current sprint]
- B --> C[Work and daily unblock]
- C --> D[Review with stakeholders]
- D --> E[Team retrospective]
- E --> A
-```
+### 1. Grooming
 
-**Remember:** ask what each routine decides or changes, not whether a meeting took place.
+![A ticket before and after grooming](images/fig-3-grooming.svg)
+*Tiffin Track, the class example: students order lunch the night before.*
 
-### Jira vocabulary and the Tiffin Track case
+Grooming isn't about typing. It's about finding the question nobody asked.
 
-An issue is any unit of work in Jira (feature, bug, chore). A story is work written from the user's view. An epic groups related stories. The backlog holds possible future work, not yet committed. A blocker is an obstacle that stops work, such as waiting on an outside party; it is not a person.
+"The system marks correctly" isn't a check. This is: "On 30 sample papers, the tool and the teacher agree within one mark. No question is wrong by more than four."
 
-The case was Tiffin Track: students pre-order campus lunch the night before, pick a 15-minute pickup slot and pay in the app. It started with four engineers and one canteen, then grew to forty campuses and five squads (the transcript gives conflicting headcounts). Four epics: Ordering, Payments and Refunds, Notifications and Vendor Console.
+### 2. Planning, with points and velocity
 
-Jira was described as a database of work with board, backlog and timeline views. If a meeting reaches a decision and the ticket does not change, the next person cannot act on it. The demo used a free account, the Scrum template, a team-managed space (less admin than company-managed), project key TFN, story points instead of hours, and five statuses: Backlog, Ready for Sprint, In Progress, In Review, Done.
+A **story point** measures how big a job is compared with other jobs. Choose one small job everyone understands and call it 1. Something three times as big is a 3. Teams mostly use 1, 2, 3, 5, 8.
 
-![The five-column work board](images/session14-05-board.png)
-*Work moves left to right; stand-up attention starts near the right to help items finish.*
+Why not hours? A senior may need one hour and a new person six. The job is the same size.
 
-**Remember:** learn the hierarchy and the customer workflow before treating a board as a delivery system.
+**Velocity** is how many points the team finished in a sprint.
 
-### Grooming a vague request
+![Velocity over four sprints](images/fig-5-velocity.svg)
+*Promise 50, finish 36, and the rest follows you for months.*
 
-The raw backlog held lines like "users want to save favourites", "make search better" and "can we do dinner too?". Grooming means asking what the user needs, writing a title and story, adding observable acceptance criteria, choosing the epic, estimating and keeping the request's origin. Only then does the ticket go to Ready for Sprint.
+Don't compare two teams' velocity. Each team has its own idea of what "1" means.
 
-![From one-line request to ready work](images/session14-03-refinement.png)
-*AI improves the wording after people decide the behaviour and edge cases.*
+### 3. The stand-up
 
-The "make search better" example used meaning-based search (semantic search), where "bhindi" and "lady's fingers" find the same item. The pointers were: the wanted item in the first three results, results in two to three seconds, and accurate multilingual input. A student asked whether multilingual support is feasible. The instructor agreed the demo assumed it. If it does not exist, create separate work to decide the languages, translation service and how input reaches the search. Writing a criterion does not create a capability.
+It isn't a report to the boss.
 
-**Remember:** a polished story helps only when the requirement is understood and its dependencies are real.
+- **Wasted:** "I worked on three tickets. I'll do two more today."
+- **Useful:** "TFN-43 is blocked. The payment company hasn't sent the test login since Tuesday. Who can call them today?"
 
-### Planning, points, velocity, stand-up and review
+A **blocker** is something outside the team that stops the work. It should come up within a day, with a name next to it.
 
-Story points size work relative to a small known task called one, using steps like 1, 2, 3, 5, 8, and counting effort, complexity and uncertainty. The same task is the same size for a senior and a newcomer. Points are not hours and not a measure of a person. Velocity is the points one team actually finishes per sprint, so do not compare teams by it.
+### 4 and 5. Review and retrospective
 
-In planning, create the sprint, drag in prepared items, assign owners, check the point total against history, and start. The example history was 26, 29, 32 and 36 points over sprints 11 to 14. The instructor said 38 was a fair next discussion and 50 was not, since a team that keeps committing fifty and finishing thirty is making an unreal plan. The 38 is a judgement, not a forecast.
+The review shows only finished work, to the people who asked for it. Almost done doesn't count. The retrospective is private, so people can be honest. Leave with one change to try next time.
 
-At stand-up, the board is the agenda, walked from right to left so nearly finished work is completed first. A weak update lists tickets. A good one says that TFN-43 has waited since Tuesday for payment-gateway test credentials, the vendor has not replied, and a named person with vendor access will chase it by a deadline. Two blocked days in a ten-day sprint is one fifth, or 20%, of the period. The review shows working Done items to stakeholders and collects reactions. The retrospective, held with the team only, covers what helped, what did not, and what to change.
+### Jira in plain words
 
-**Remember:** completed work is evidence, a desired number is not; name the blocked work, the action owner and the next step.
+![The five columns of the board](images/fig-6-board.svg)
+*Two of these columns, "Ready for sprint" and "In review", are ones you add yourself.*
+
+| Word | Meaning |
+|---|---|
+| Issue (now "work item") | Any piece of work: a feature, a bug, a small job |
+| Epic | A big group of stories, such as Payments |
+| Backlog | Everything we might do one day |
+| Key | The short code on every ticket: TFN-1, TFN-2 |
+
+To set it up: free account, Scrum template, team-managed, a name and a key. Turn on story points. Add the two columns. Create your epics. Kanban has no sprints, so it doesn't fit this exercise.
+
+**Remember:** don't fill in Jira on Friday afternoon. Work from it every day.
 
 ## Worked example
 
-The favourites request, TFN-51, from raw line to ready work.
+### "Make search better"
 
-1. Capture the line "users want to save favourites" in the backlog, uncommitted.
-2. Clarify the benefit: reorder a usual meal without browsing the menu.
-3. Settle the product decisions: a past order can be saved; at most five favourites; adding a sixth drops the oldest; favourites appear on the home screen with one-tap reorder; an item not on today's menu shows as unavailable rather than hidden.
-4. Title it "Save up to five favourite meals and reorder them from the home screen", link it to Ordering, give it five points, move it to Ready for Sprint, and keep a note of where the request came from.
-5. Try Jira's AI writing help to expand the story, then check it kept the team's criteria. The assistant's name was garbled in the captions.
-6. Compare the planned sprint with recent completed work, then take the item through In Progress, In Review and Done, surfacing blockers early.
+One line, from a user. The class turned it into a ticket.
 
-Applied to car loans: a request such as "make dealer payout faster" is the same kind of raw line. Grooming asks which dealers, which step is slow, what counts as paid, and what happens if the bank account check fails. The ticket also gets an owner for the bank-integration dependency. If an AI step suggests dealer risk flags, run a spike on a set of past files first instead of promising the feature.
+1. **What do they mean?** Someone types "bhindi", another "lady's finger". Both want the same thing.
+2. **Story:** as a student, I want search to understand what I mean, so I find my lunch quickly.
+3. **Checks:** the right item is in the first three results. Results come in under three seconds. It works in more than one language.
+4. **Epic:** Ordering. **Points:** 5.
+5. **One more question:** can we search in several languages today? If not, that's a separate story, and it comes first.
+
+Jira's AI (Rovo) can tidy the wording. It can't know which question was missed.
+
+**Applied to car loans** (my example). The request: "Make the documents page better." After grooming: "As a dealer, I want to see which papers are missing, so I call the customer once." *Checks:* it lists each missing paper by name, and updates within a minute of an upload. *Risky part first:* can we tell a salary slip from a bank statement by itself? Do a two-day spike.
 
 ## Frameworks to reuse
 
-Refine a raw request:
+### Ready for sprint?
 
-| Field | Blank |
+| Check | Yes or no |
 |---|---|
-| Origin | Where did the request come from? |
-| User and need | Who wants what, and why? |
-| Title | A clear outcome |
-| Acceptance | Observable behaviour and edge cases |
-| Parent | Which epic? |
-| Estimate | Team-relative points |
-| State | Ready only once clear |
-
-Board status meanings: Backlog (possible, may be raw), Ready for Sprint (clear enough to start), In Progress (ideally one item per person), In Review (built, awaiting a check), Done (meets the agreed definition of done and can be shown).
-
-![The repeating delivery rhythm](images/session14-04-rhythm.png)
-*Prepare future work during the current cycle; product feedback and process learning feed the next one.*
+| Can someone start tomorrow without asking anything? | ___ |
+| Is each check a number or a clear yes/no? | ___ |
+| Does it say what happens when it goes wrong? | ___ |
+| Does it have an epic and points? | ___ |
+| Are we waiting for anyone outside the team? | ___ |
 
 ## Self-test
 
-1. Why test handwriting recognition early in the exam-marking product?
-2. Name four things "users want favourites" needs before it can go to Ready for Sprint.
-3. Are five story points five hours?
-4. What is the difference between an issue and a blocker?
-5. A team finished 26, 29, 32 and 36 points. A stakeholder asks for 50 next sprint. What do you do?
+1. Why build the handwriting reader before the reports page?
+2. The team finished 26, 29, 32 and 36 points. Someone promises 50. What do you say?
+3. Turn this into a useful stand-up line: "Still working on payments."
+4. Why don't stakeholders join the retrospective?
+5. How is a spike different from a story?
 
-**Answers**
+### Answers
 
-1. Failure there would invalidate the product, so the risk comes first.
-2. Any four of: user and context, a clear title, acceptance criteria with edge cases, an epic, an estimate, and the origin of the request.
-3. No. Points are relative size within one team, covering effort and uncertainty, with no fixed hours conversion.
-4. An issue is a Jira work record; a blocker is the obstacle stopping work, which can be flagged on an issue.
-5. Use actual completion as evidence and discuss availability and uncertainty. The class discussed about 38, not 50.
+1. If it can't read handwriting, there's no product. Find that out early.
+2. About 38 is realistic. Ask what would come out to make room for more.
+3. For example: "TFN-43 is blocked since Tuesday. I need the test login. Who can call the company today?"
+4. So the team can speak openly about how it works.
+5. A spike ends with a decision. A story ends with something that works.
 
 ## Homework from this class
 
-Sameer's to do. These are not done for you.
+- Open a free Jira account and set up Tiffin Track.
+- Set up a second project of your own.
 
-- Create a free Jira account and reach the workspace.
-- Recreate the Tiffin Track setup: team-managed Scrum project with key TFN, epics, the five statuses, backlog, story-point estimation and a sprint workflow.
-- Practise refining stories, planning a sprint, flagging blockers and recording what changes after a retrospective.
-- Repeat the setup for a second, hypothetical project so the tool feels familiar.
-
-No deadline, submission format or rubric was given. The instructor said the three reference documents would be shared in chat.
+I skipped Tiffin Track. I use Jira on two real projects instead: cercit and UPI Recover.

@@ -6,19 +6,19 @@
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=6">
+<link rel="stylesheet" href="../../assets/style.css?v=7">
 <title>Class 31: APIs as a Product and n8n | Masai PM Course Notes</title>
-<meta name="description" content="Class 31 notes, APIs as a Product and n8n (26 Oct 2026): Read each API as a contract: method, endpoint, parameters, authentication, status and payload.">
+<meta name="description" content="Class 31 notes, APIs as a Product and n8n (26 Oct 2026): An API lets one app ask another for something, by fixed rules.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/">
 <meta property="og:title" content="Class 31: APIs as a Product and n8n | Masai PM Course Notes">
-<meta property="og:description" content="Class 31 notes, APIs as a Product and n8n (26 Oct 2026): Read each API as a contract: method, endpoint, parameters, authentication, status and payload.">
+<meta property="og:description" content="Class 31 notes, APIs as a Product and n8n (26 Oct 2026): An API lets one app ask another for something, by fixed rules.">
 <meta property="og:url" content="https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
 <meta property="og:site_name" content="Masai Classes">
 <meta property="article:published_time" content="2026-10-26">
 <meta name="author" content="Sameer Shreenivas Mittimani">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 31: APIs as a Product and n8n", "item": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/#article", "headline": "Class 31: APIs as a Product and n8n", "description": "Class 31 notes, APIs as a Product and n8n (26 Oct 2026): Read each API as a contract: method, endpoint, parameters, authentication, status and payload.", "url": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-10-26", "dateModified": "2026-11-22", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 31: APIs as a Product and n8n", "item": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/#article", "headline": "Class 31: APIs as a Product and n8n", "description": "Class 31 notes, APIs as a Product and n8n (26 Oct 2026): An API lets one app ask another for something, by fixed rules.", "url": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-10-26", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 </head>
 <body>
@@ -32,281 +32,207 @@
   </header>
   
   <article class="note" id="note">
-<p>26 October 2026 · Arun Nandewal · Portal: APIs-as-a-Product &amp; Automation with Zapier</p>
+<p>26 October 2026 · Arun Nandewal · Portal title: "APIs-as-a-Product &amp; Automation with Zapier"</p>
 <h2>The class in one minute</h2>
 <ul>
-<li>
-<p>Read each API as a contract: method, endpoint, parameters, authentication, status and payload.</p>
-</li>
-<li>
-<p>Public access, authentication and commercial pricing answer different questions. An API can be free to begin and still require an account and key.</p>
-</li>
-<li>
-<p>n8n moves records between a trigger, typed actions, transformations and explicit error branches.</p>
-</li>
-<li>
-<p>For critical notifications, mark the same source record only after a successful send. Test repeated runs before scheduling.</p>
-</li>
-<li>
-<p>Choose a pricing and quota model with the actual requests and side effects in mind.</p>
-</li>
+<li>An API lets one app ask another for something, by fixed rules.</li>
+<li>Some companies sell their data this way: every call costs a little.</li>
+<li>Learn to read three things: the method, the address and the answer code.</li>
+<li>n8n joins apps in a flow: something starts it, then steps run one after another.</li>
+<li>Test with your own email first. Never with a real doctor's or customer's.</li>
 </ul>
+<p><strong>About the title.</strong> We used n8n, not Zapier. Zapier's free plan runs out fast. n8n can also run on your own laptop for free.</p>
 <h2>Core ideas</h2>
-<h3>An API is a contract between systems</h3>
-<p>An API lets one product request data or actions from another under a defined contract. The consumer sends a method, endpoint, parameters, headers and sometimes a body. The provider responds with a status and usually a payload. Authentication identifies the caller. Authorization controls what the caller can do. Rate limits protect the service and shape pricing.</p>
-<pre class="mermaid">flowchart LR
-  N0[&quot;n8n caller&lt;br/&gt;Method and URL&quot;]
-  N1[&quot;API endpoint&lt;br/&gt;Checks identity and input&quot;]
-  N2[&quot;Service&lt;br/&gt;Runs allowed operation&quot;]
-  N3[&quot;n8n output&lt;br/&gt;Status and payload&quot;]
-  N0 --&gt; N1 --&gt; N2 --&gt; N3
-</pre>
+<h3>The waiter</h3>
+<p><span class="fig" tabindex="0"><img alt="The waiter" src="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/images/fig-1-waiter.svg"></span>
+<em>API means Application Programming Interface.</em></p>
+<h3>APIs as a business</h3>
+<p>Trivago doesn't own hotels. Skyscanner doesn't own planes. They ask many companies through APIs and show the best price. Swiggy and Uber pay for map data the same way.</p>
+<p>Why give an API away for free? More people try it, more people find its faults, and you learn what they want. And sometimes a rival already gives it.</p>
+<p><strong>Not everything goes out.</strong> Prices and products can be public. Passwords and people's details can't.</p>
+<h3>Reading an API call</h3>
+<p><span class="fig" tabindex="0"><img alt="Parts of a call" src="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/images/fig-2-anatomy.svg"></span>
+<em>Type wttr.in/Chennai in your browser and you've used an API.</em></p>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Typical use in this lab</th>
+<th>Means</th>
+<th>In the clinic</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td>Read patient records or current weather.</td>
+<td>Read</td>
+<td>Show all cases</td>
 </tr>
 <tr>
 <td>POST</td>
-<td>Create a record or event.</td>
+<td>Add</td>
+<td>A new doctor</td>
 </tr>
 <tr>
-<td>PATCH</td>
-<td>Update selected fields, such as Doctor Notified.</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td>Replace the resource representation where supported.</td>
+<td>PUT / PATCH</td>
+<td>Change</td>
+<td>Correct a surname</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td>Remove a resource if the service permits it.</td>
+<td>Remove</td>
+<td>Delete a test entry</td>
 </tr>
 </tbody>
 </table>
-<h3>Status codes guide recovery</h3>
-<p><strong>200 or 201.</strong> The request succeeded or a resource was created. Inspect the actual response before mapping fields.</p>
-<p><strong>401, 403 or 404.</strong> Check credentials for 401, permission for 403 and the endpoint or record for 404.</p>
-<p><strong>429 or 503.</strong> Check retry guidance for throttling or temporary unavailability. Back off and avoid duplicating writes.</p>
-<h3>The API as a product</h3>
-<p>The slides compare per-transaction payment APIs, per-message communications APIs, usage-based maps and model APIs, and plan-bundled database APIs. A PM should specify the developer's first successful action, documentation, auth scopes, versioning, limits, observability and how usage maps to unit cost.</p>
-<p><strong>Remember.</strong> Inspect the request and its response before mapping fields.</p>
-<h3>Read a real response before mapping it</h3>
-<p>The lab's API Explorer shows an unauthenticated joke request, a weather endpoint with path and query parameters, and an authenticated Airtable request. In the weather example, Chennai is part of the path and format=j1 requests a JSON response. Read the response shape before building comparisons.</p>
-<pre><code class="language-text">GET /Chennai?format=j1
-</code></pre>
-<pre><code class="language-text">current_condition[0].weatherDesc[0].value
-</code></pre>
-<p>JSON objects use braces and arrays use brackets. The lab weather payload returns temp_C as a string. Convert it to a number before comparing it, and handle missing data before relying on that comparison. An Airtable list response contains records with an id and fields. Use the record ID for updates and named lookups for display values where available.</p>
-<h3>Assemble the critical-lab workflow</h3>
-<pre class="mermaid">flowchart LR
-  N0[&quot;Trigger&lt;br/&gt;Run on demand&quot;]
-  N1[&quot;Find critical labs&lt;br/&gt;Skip marked records&quot;]
-  N2[&quot;Send test email&lt;br/&gt;Use a controlled inbox&quot;]
-  N3[&quot;Update Airtable&lt;br/&gt;Mark successful send&quot;]
-  N0 --&gt; N1 --&gt; N2 --&gt; N3
-</pre>
-<p><strong>Trigger.</strong> Start with a Manual Trigger. The supplied workflow also includes a scheduled trigger. Verify test execution before enabling scheduling.</p>
-<p><strong>Read.</strong> Search Lab Results for Result Status = Critical and Doctor Notified unchecked. Read the doctor email lookup and keep the original record ID.</p>
-<p><strong>Send.</strong> Use the Gmail node with a test address you control. Build the subject and message from the demo record.</p>
-<p><strong>Close the loop.</strong> The main lab build can re-send when run again. The M1 version ticks Doctor Notified after the send succeeds, so subsequent searches skip those items.</p>
-<p><strong>Record identity.</strong> After Gmail runs, its output describes the sent message. Use the stored Airtable ID or refer to the earlier search node when updating the lab row.</p>
-<h3>Troubleshoot safely</h3>
-<p>If the same test record reappears, check the update node, filter and record ID. A checkbox reduces repeats during sequential runs. Overlapping runs or a send that succeeds before a write fails can still cause duplicates. A live design needs an idempotency key or a durable send-and-reconcile mechanism.</p>
-<p><img alt="Notification state" src="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/images/class-31-revision.png">
-<em>Use the steps as a check while repeating the exercise.</em></p>
-<p><strong>Remember.</strong> Use a stable ID through each workflow node.</p>
-<h3>Build variations and prove they work</h3>
+<p>The data usually travels as <strong>JSON</strong>: names and values, such as <code>{"city": "Delhi", "temp": 20}</code>.</p>
+<p><span class="fig" tabindex="0"><img alt="Answer codes" src="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/images/fig-3-codes.svg"></span>
+<em>The neighbour story is from class. I added 429.</em></p>
+<h3>When a crowd comes</h3>
+<p><span class="fig" tabindex="0"><img alt="Four ways" src="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/images/fig-4-traffic.svg"></span>
+<em>Limits also stop bad behaviour, like someone ordering all your stock and cancelling it later.</em></p>
+<h3>n8n</h3>
+<p><span class="fig" tabindex="0"><img alt="A flow" src="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/images/fig-5-flow.svg"></span>
+<em>The flow we ran. It found three critical results and sent three mails.</em></p>
+<p>A <strong>credential</strong> is where n8n keeps your Gmail sign-in or Airtable token. A red mark on a step means something is missing. Open each step and look at what came in and what went out. That's how you find the fault.</p>
+<h3>Corrections</h3>
 <table>
 <thead>
 <tr>
-<th>Workflow file</th>
-<th>What to learn</th>
+<th>Said in class</th>
+<th>More exact</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>p3_A_api_explorer.json</td>
-<td>Inspect public and authenticated calls and map nested JSON.</td>
+<td>Load balancing: 10,000 people want 100 seats</td>
+<td>That's a shortage. Load balancing spreads the requests over many machines</td>
 </tr>
 <tr>
-<td>p3_main_critical_lab_alert.json</td>
-<td>Search records and send a test email.</td>
+<td>Universal Resource Locator</td>
+<td><em>Uniform</em> Resource Locator</td>
 </tr>
 <tr>
-<td>p3_M1_lab_alert_close_the_loop.json</td>
-<td>Record successful notification and rerun to check duplicates.</td>
+<td>Log in with GET</td>
+<td>Passwords go with POST. What's in a GET address can end up in logs</td>
 </tr>
 <tr>
-<td>p3_E1_patient_register_to_sheets.json</td>
-<td>Append or update a row with a stable patient key.</td>
+<td>Data is always JSON</td>
+<td>Mostly. The weather call above gives plain text</td>
 </tr>
 <tr>
-<td>p3_E2_followup_calendar.json</td>
-<td>Map the calculated follow-up date into a calendar event.</td>
+<td>Airtable holds a million records</td>
+<td>It depends on the plan. The free one holds far fewer. Check their page</td>
 </tr>
 <tr>
-<td>p3_E3_gmail_to_airtable.json</td>
-<td>Read labeled mail and create an Inbound Reports row.</td>
-</tr>
-<tr>
-<td>p3_M2_daily_digest_raw_api.json</td>
-<td>Read open cases using REST and tolerate failure of the optional joke.</td>
+<td>This API is now fully free</td>
+<td>Often only a part is. Read the price page before you plan on it</td>
 </tr>
 </tbody>
 </table>
-<h3>Test before scheduling</h3>
-<p><strong>Success.</strong> A fictional critical result routes to the test doctor and the correct lab record is marked.</p>
-<p><strong>Filter.</strong> A normal or already-marked result produces no notification.</p>
-<p><strong>Bad destination.</strong> A missing recipient is routed for correction and is not counted as sent.</p>
-<p><strong>Repeat.</strong> Run again with the same data. Check logs and confirm the M1 path avoids a duplicate in sequential testing.</p>
-<h3>Budget requests</h3>
-<p>A 15-minute poll runs 96 times in a day. Even one API call per run gives 2,880 calls over 30 days, before write requests. Work out the effective quota and cost from the deployment's plan. A schedule copied from a teaching workflow may exceed a pilot's expected budget.</p>
-<p><strong>Remember.</strong> Measure cadence and duplicate risk before enabling a schedule.</p>
-<h3>Live n8n build and remaining exercises</h3>
-<p>The portal title names Zapier. The transcript shows an n8n walkthrough where the instructor imports the main critical-lab workflow, checks the Airtable search and maps a Gmail node. The class explains the search as pulling records, identifying critical cases and sending to the appropriate test inbox. Google Sheets and further exercise imports are discussed as extensions.</p>
-<p>The workshop's M1 version adds confirmation to the source record after a successful send. That difference matters when studying the live main workflow. The default demo can still select the same record on the next run.</p>
-<p><strong>Remember.</strong> Use a separate test inbox for notification practice.</p>
 <h2>Worked example</h2>
-<h3>Three eligible results, one failed send</h3>
-<p>Suppose L-002, L-005 and L-007 qualify. The first two messages send successfully. The third addresses a missing test recipient. The first two rows should be marked Doctor Notified, and the failing row should be visible to staff for review. Repair only the failed row and rerun it. In a live app, record which delivery attempts succeeded so a write failure after send can be reconciled without emailing again.</p>
-<p>The optional daily digest supplies a second failure design. If a joke request fails, the digest can still use valid open-case data. Optional and essential dependencies warrant different recovery rules.</p>
-<p><strong>Applied to car loans.</strong> Suppose a vehicle-finance team uses a partner API to receive application updates. A stable application ID connects the event to the correct row. A rejected request needs a response that the operator understands, and a repeated event should leave one status change. Count alerts sent separately from API requests so that polling frequency does not get mistaken for the number of real customer events.</p>
+<h3>Four calls, four answers</h3>
+<p>I had Claude make four real calls on 23 December 2026:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Answer</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weather in Delhi (wttr.in)</td>
+<td>200, +20°C</td>
+<td>Works</td>
+</tr>
+<tr>
+<td>Weather in Chennai (open-meteo.com)</td>
+<td>200, 28.8°C, no rain</td>
+<td>Works, in JSON</td>
+</tr>
+<tr>
+<td>The joke API from class</td>
+<td>503</td>
+<td>Their side is down today</td>
+</tr>
+<tr>
+<td>Airtable without a key</td>
+<td>401</td>
+<td>Who are you?</td>
+</tr>
+</tbody>
+</table>
+<p>The joke one is the best lesson. It worked in class and not today. So each flow needs an answer to "<strong>what if this step fails?</strong>" Try again, use a backup, or tell a person. Don't let it stop silently.</p>
+<p><strong>Applied to car loans</strong> (my example). <em>Start:</em> every morning at 9. <em>Read:</em> loan files. <em>Filter:</em> a paper missing for more than two days. <em>Send:</em> one mail to the officer with the list, not one mail for each file. <em>If it fails:</em> mail me. <em>Never in the mail:</em> PAN or income.</p>
 <h2>Frameworks to reuse</h2>
-<h3>6A. API contract template</h3>
+<h3>Plan a flow before you open n8n</h3>
 <table>
 <thead>
 <tr>
-<th>Part</th>
-<th>What the consumer needs</th>
+<th>Question</th>
+<th>Fill this in</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Endpoint and method</td>
-<td>A stable path and operation with examples.</td>
+<td>What starts it?</td>
+<td>___</td>
 </tr>
 <tr>
-<td>Scope and access</td>
-<td>Which identity can access which records and methods.</td>
+<td>What does it read, and from where?</td>
+<td>___</td>
 </tr>
 <tr>
-<td>Request and response</td>
-<td>Allowed inputs, required fields, types and sample success output.</td>
+<td>Which ones go on? (the filter)</td>
+<td>___</td>
 </tr>
 <tr>
-<td>Limits and failures</td>
-<td>Rate or quota window, relevant status codes, retry guidance and safe repeated writes.</td>
+<td>What does it do at the end?</td>
+<td>___</td>
 </tr>
 <tr>
-<td>Product measures</td>
-<td>First successful request, error rates, usage, cost and support issues.</td>
+<td>What if it runs twice?</td>
+<td>___</td>
+</tr>
+<tr>
+<td>What if a step fails?</td>
+<td>___</td>
+</tr>
+<tr>
+<td>Whose address do I test with?</td>
+<td>___</td>
 </tr>
 </tbody>
 </table>
-<h3>6B. Compare API business models</h3>
-<table>
-<thead>
-<tr>
-<th>Model</th>
-<th>Class example and product trade-off</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Per transaction</td>
-<td>Payment APIs align price with payment volume. Failed, refunded and disputed transactions require careful definitions.</td>
-</tr>
-<tr>
-<td>Per message or unit</td>
-<td>Communications and mapping APIs scale with usage. Give users predictable consumption information.</td>
-</tr>
-<tr>
-<td>Per token</td>
-<td>Model usage charges depend on input, output and model choice. Budget guardrails and retries.</td>
-</tr>
-<tr>
-<td>Bundled with plan</td>
-<td>Database API access can be part of a subscription with quotas or upgrade triggers.</td>
-</tr>
-</tbody>
-</table>
-<h3>Replay in brief</h3>
-<p><strong>1. Inspect the raw calls.</strong> Run API Explorer. Compare the joke response, nested weather response and authenticated Airtable records. Confirm base and role before connecting.</p>
-<p><strong>2. Set up credentials.</strong> Save the test Airtable and Gmail credentials in n8n. Scope the Airtable token to the sandbox base and intended operations. Replace example base IDs in any imported workflow.</p>
-<p><strong>3. Filter and map.</strong> Find Critical and unnotified labs. Read the original lab ID and pull the doctor email from the lookup if present. Many lab lookups come back as arrays.</p>
-<pre><code class="language-text">AND({Result Status}='Critical', NOT({Doctor Notified}))
-</code></pre>
-<h3>Checks to run on your own build</h3>
-<p>Make a small run log with the trigger time, source record ID, response code, downstream action and update result. Use a deliberately missing test recipient and a previously marked item. These can show different kinds of outcome: a failed action that needs handling, and an item that correctly produces no action. Keep these separate in a dashboard so a filter working as intended does not look like an email outage.</p>
-<p><strong>What makes an API public?</strong> It is offered to external consumers under a defined contract. It may still require credentials and impose quotas.</p>
-<p><strong>What changes after running Gmail?</strong> The current workflow item may be a send result instead of the Airtable row. Keep a reference to the source ID.</p>
-<p><strong>When should a 429 be retried?</strong> Follow the API's wait or retry guidance. Bound attempts and account for duplicate side effects.</p>
-<p><strong>Endpoint.</strong> The API address for an operation.</p>
-<p><strong>Credential scope.</strong> The operations or resources an identity may use.</p>
-<p><strong>Idempotency.</strong> Designing a repeated request or event to have the intended effect once.</p>
-<p>Write an API contract for a campus room booking service. Specify read access, a create operation, a recoverable duplicate request and how a consumer can test permissions and quota behavior before rollout.</p>
-<p>For a low-volume pilot, record how often the job runs even when nothing changes. Compare polling with an event trigger on effort, reliability and capacity. Pick an approach with a clear definition of what counts as a delivered notification and what the operator can do after an interrupted run.</p>
-<ul>
-<li>
-<p>Sending the whole record when only a few fields are needed.</p>
-</li>
-<li>
-<p>Reading a numeric string without converting and checking it.</p>
-</li>
-</ul>
+<h3>Before you build on someone's API</h3>
+<p>Price per call and free limit · what happens above the limit · how old the data is · what if they shut it down · may I store the data?</p>
 <h2>Self-test</h2>
 <ol>
-<li>
-<p>Which part of /Chennai?format=j1 selects a response format?</p>
-</li>
-<li>
-<p>A lookup returns [email]. What do you check?</p>
-</li>
-<li>
-<p>What happens if a retry repeats the send after an update fails?</p>
-</li>
-<li>
-<p>How do quotas affect a periodic integration?</p>
-</li>
-<li>
-<p>What should a late confirmation failure trigger?</p>
-</li>
+<li>What's the difference between throttling and load balancing?</li>
+<li>You get 401. Whose fault, and what do you check?</li>
+<li>You get 503. What should your app do?</li>
+<li>Which method adds a new patient?</li>
+<li>Name four ways to start a flow.</li>
 </ol>
 <h3>Answers</h3>
 <ol>
-<li>
-<p>The format query parameter. Chennai is a path value.</p>
-</li>
-<li>
-<p>Select the needed value, handle an empty array, and verify the resulting destination.</p>
-</li>
-<li>
-<p>It can notify twice. Track a stable event or send ID and reconcile the delivery.</p>
-</li>
-<li>
-<p>Poll frequency and requests per run determine baseline consumption. Include retries and changes.</p>
-</li>
-<li>
-<p>Reconcile the original send using a stable ID before sending anything again.</p>
-</li>
+<li>Throttling limits one user. Load balancing spreads everyone over many machines.</li>
+<li>Mine. The key is missing, wrong or expired.</li>
+<li>Wait, try again a few times, then use a backup or tell the user.</li>
+<li>POST.</li>
+<li>By hand, on a time, on an app event, by a form (also: a webhook, another flow).</li>
 </ol>
 <h2>Homework from this class</h2>
-<p>Sameer's to do.</p>
-<p>Finish the remaining shared API automation exercises, including the Airtable, Sheets and calendar practice. Inspect the provider's API and charging model. Begin with a manual test and classroom data before enabling a schedule.</p>
-<p>Sources and extended walkthroughs are listed in Class 31 - Notes.pdf.</p>
+<ul>
+<li>Run the nine ready flows from the class folder, and fix what breaks.</li>
+</ul>
+<p>These are in my own n8n account.</p>
   </article>
   <nav class="pager" aria-label="Other classes"><a href="../class-30-building-app-uis-with-softr/"><small>← Previous</small><b>Building App UIs with Softr</b></a><a href="../class-32-first-ai-agent-in-n8n/"><small>Next →</small><b>First AI Agent in n8n</b></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=6"></script>
+<script src="../../assets/app.js?v=7"></script>
 <script>runMermaid();</script>
 </body>
 </html>
