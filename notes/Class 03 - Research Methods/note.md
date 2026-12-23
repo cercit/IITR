@@ -143,4 +143,4 @@ What two questions would you ask him? "Would an emergency mode help?" is a poor 
 
 - Write survey questions, with answer choices, for emergency routing in Google Maps. Sharing it on LinkedIn was optional.
 
-I wrote three questions and explained how I'd read the answers. See "What I made" at the top of this page.
+I wrote three questions and explained how I'd read the answers. They are with my class work.

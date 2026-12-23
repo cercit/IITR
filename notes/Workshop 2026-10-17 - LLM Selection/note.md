@@ -100,4 +100,4 @@ Two surprises. The short prompt **made up refunds**: "I have gone ahead and proc
 
 ## Homework from this class
 
-Choose a model for ZestCart, test three prompts, write ten rows. See "What I made" at the top of this page.
+Choose a model for ZestCart, test three prompts, write ten rows. All done, with my class work.

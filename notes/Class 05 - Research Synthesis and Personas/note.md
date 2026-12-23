@@ -149,4 +149,4 @@ Pick an app you don't know. Write five pain points at breakfast, five at lunch a
 - Fill in the journey table for it: feelings, what works, what doesn't.
 - Read the Zepto journey before the next class.
 
-Mine is for slice, based on 507 public App Store reviews. See "What I made" at the top of this page.
+Mine is for slice, based on 507 public App Store reviews. It's with my class work.

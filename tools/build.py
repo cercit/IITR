@@ -99,10 +99,9 @@ for r in rows:
             for fn in sorted(f for f in files if not draft(f)):
                 made.append(os.path.relpath(os.path.join(root, fn), dsrc).replace(os.sep, "/"))
         made.sort(key=lambda p: (p.count("/"), p.lower() != "readme.md", p.lower()))
-    if has and note_src != src:  # the notes speak of a homework folder; visitors see "What I made" on the page, or nothing
+    if has and not made:  # no class work on the page yet: drop the sentence that points to it
         np = os.path.join(notes_dir, slug, "note.md")
-        t = read(np)
-        t = re.sub(r"(?<=[.\n])[^.\n|]*\bin (?:the|my) homework(?: folder)?\.", " See \"What I made\" at the top of this page." if made else "", t)
+        t = re.sub(r"(?<=[.\n])[^.\n|]*\bwith my class work\.", "", read(np))
         with open(np, "w", encoding="utf-8") as f:
             f.write(t)
     st = assign.get(key, [])

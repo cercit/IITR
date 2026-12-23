@@ -149,4 +149,4 @@ For each idea ask: does the user need a new machine, a new habit or a new rule? 
 - Pick another process. Map its users and steps, find ideas for each step, then simplify it.
 - Read the design thinking material he promised to share.
 
-Mine covers collecting documents for a new-car loan. See "What I made" at the top of this page.
+Mine covers collecting documents for a new-car loan. It's with my class work.

@@ -142,4 +142,4 @@ Rohit gave the class this complaint and asked how they would improve Excel. Almo
 - Run the interview prompt on a product you choose, and read the questions and the biases it finds.
 - Save your prompts and results for your portfolio.
 
-I ran it for Xbox Game Pass, then took ten weak questions about Zepto and fixed each one. See "What I made" at the top of this page.
+I ran it for Xbox Game Pass, then took ten weak questions about Zepto and fixed each one. Both are with my class work.
