@@ -68,8 +68,8 @@ loadData().then(({ modules, classes }) => {
     [`${cnt.Done}/${total}`, 'assignments done', cnt.Done / total],
     [next ? shortDate(next.exam) : 'Done', next ? next.final ? 'final exam' : `next exam · ${next.name}` : 'all exams taken', 0]
   ].map(([b, s, p]) => `<div class="stat"><b>${b}</b><span>${s}</span>${p ? `<div class="bar"><i style="width:${Math.round(p * 100)}%"></i></div>` : ''}</div>`).join('');
-  document.getElementById('latest').innerHTML = classes.filter(c => c.notes).slice(-4).reverse().map((c, i) =>
-    `<li${i ? '' : ' class="now"'}><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
+  document.getElementById('latest').innerHTML = classes.filter(c => c.notes).slice(-4).map((c, i, l) =>
+    `<li${i === l.length - 1 ? ' class="now"' : ''}><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
 });
 getJSON('data/projects.json').then(ps => {
   document.getElementById('featured').innerHTML = ps.filter(p => p.featured).map(cardHTML).join('');

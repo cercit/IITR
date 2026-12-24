@@ -23,7 +23,7 @@
 <script src="https://samsm.vercel.app/assets/frame.js?v=53" data-site="iitr"></script>
 <main>
 
-<section class="page-intro wrap"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11.5L15 9l2.5 4H6"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><span class="eyebrow">Roadmap</span><h1>Every class, newest first.</h1>
+<section class="page-intro wrap"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11.5L15 9l2.5 4H6"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><span class="eyebrow">Roadmap</span><h1>Every class, from first to last.</h1>
   <p class="lede">Grouped by the module each exam covers. Class numbers are the portal's Academic Session numbers. Each class has a short note with drawings, corrections, a self-test and a PDF.</p></section>
 <div class="wrap"><div class="controls"><div class="s-seg filter-buttons" id="f" data-seg>
   <button data-f="all" aria-pressed="true">All</button><button data-f="1" aria-pressed="false">Module 1</button><button data-f="2" aria-pressed="false">Module 2</button>
@@ -41,13 +41,13 @@ loadData().then(({ modules, classes }) => {
   const next = modules.find(m => m.exam >= today()), last = classes[classes.length - 1]; // the two orange knobs
   const draw = f => {
     let shown = 0;
-    box.innerHTML = [...modules].reverse().filter(m => f === 'all' || f === 'w' || String(m.id) === f).map(m => {
+    box.innerHTML = modules.filter(m => f === 'all' || f === 'w' || String(m.id) === f).map(m => {
       const list = classes.filter(c => c.module === m.id && (f !== 'w' || c.workshop));
       shown += list.length;
       if (!list.length) return '';
-      const rows = [...list].reverse().map(c => `<li${c === last ? ' class="now"' : ''}><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
+      const rows = list.map(c => `<li${c === last ? ' class="now"' : ''}><a class="row" href="${classHref(c)}"><time>${fmtDate(c.date)}</time><div><div class="k">${classLabel(c)}</div><div class="t">${esc(c.topic)}</div><div class="d">${esc(c.detail)}</div></div><div class="chips">${chips(c)}</div></a></li>`).join('');
       const exam = f === 'w' ? '' : `<li class="exam${m === next ? ' now' : ''}"><div class="row"><time>${fmtDate(m.exam)}</time><div><div class="k">Exam</div><div class="t">${m.final ? 'Final exam' : `${m.name} evaluation`}</div><div class="d">${m.final ? 'After Module 6' : '90 minutes · objective + subjective · 10% weightage'}${PRACTICE[m.id] ? ` · <a class="text-link" href="${PRACTICE[m.id]}">Practice paper</a>` : ''}</div></div><div class="chips"><span class="chip ${m.exam < today() ? 'good' : 'todo'}">${m.exam < today() ? 'Taken' : 'Upcoming'}</span></div></div></li>`;
-      return `<section class="module"><div class="module-head"><h2>${m.name}</h2><span class="meta">${m.label}</span></div><ol class="rail">${exam}${rows}</ol></section>`;
+      return `<section class="module"><div class="module-head"><h2>${m.name}</h2><span class="meta">${m.label}</span></div><ol class="rail">${rows}${exam}</ol></section>`;
     }).join('');
     document.getElementById('count').textContent = `${shown} ${shown === 1 ? 'class' : 'classes'}`;
   };

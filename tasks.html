@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=53">
 <link rel="stylesheet" href="assets/style.css?v=11">
 <title>PM Course Assignments, With the Work | Masai Classes</title>
-<meta name="description" content="Every assignment from the Masai x IIT Roorkee AI product management course, newest first, with a link to the finished work.">
-<meta property="og:description" content="Every assignment from the Masai x IIT Roorkee AI product management course, newest first, with a link to the finished work.">
+<meta name="description" content="Every assignment from the Masai x IIT Roorkee AI product management course, from the first class to the last, with a link to the finished work.">
+<meta property="og:description" content="Every assignment from the Masai x IIT Roorkee AI product management course, from the first class to the last, with a link to the finished work.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/tasks.html">
 <meta property="og:url" content="https://samsm.vercel.app/IITR/tasks.html">
 <meta property="og:title" content="PM Course Assignments, With the Work | Masai Classes">
@@ -24,7 +24,7 @@
 <main>
 
 <section class="page-intro wrap"><div class="s-dial intro-dial is-measure" style="--done:0" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24" class="is-tick"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><span class="eyebrow">Assignments</span><h1>What each class asked for, and what I made.</h1>
-  <p class="lede" id="sum">Newest first. Open one to see the work.</p></section>
+  <p class="lede" id="sum">From the first class to the last. Open one to see the work.</p></section>
 <div class="wrap"><ol class="rail" id="list"></ol></div>
 
 </main>
@@ -33,9 +33,9 @@
 
 getJSON('data/assignments.json').then(list => {
   const done = list.filter(a => a.status === 'Done').length;
-  document.getElementById('sum').textContent = `${done} of ${list.length} done. Newest first. Open one to see the work.`;
+  document.getElementById('sum').textContent = `${done} of ${list.length} done. From the first class to the last. Open one to see the work.`;
   document.querySelector('.intro-dial').style.setProperty('--done', done / list.length * 100);
-  document.getElementById('list').innerHTML = list.map(a => `<li${a.status === 'Done' ? '' : ' class="now"'}><a class="row" href="${a.url}"><time>${fmtDate(a.date)}</time><div><div class="k">${esc(a.label)}</div><div class="t">${esc(a.text)}</div><div class="d">${esc(a.topic)}</div></div><div class="chips"><span class="chip ${a.status === 'Done' ? 'good' : 'part'}">${a.status === 'Done' ? 'Done' : 'In progress'}</span></div></a></li>`).join('');
+  document.getElementById('list').innerHTML = [...list].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0).map(a => `<li${a.status === 'Done' ? '' : ' class="now"'}><a class="row" href="${a.url}"><time>${fmtDate(a.date)}</time><div><div class="k">${esc(a.label)}</div><div class="t">${esc(a.text)}</div><div class="d">${esc(a.topic)}</div></div><div class="chips"><span class="chip ${a.status === 'Done' ? 'good' : 'part'}">${a.status === 'Done' ? 'Done' : 'In progress'}</span></div></a></li>`).join('');
 });
 
 </script>
