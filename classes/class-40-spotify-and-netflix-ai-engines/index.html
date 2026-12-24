@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en" data-root="../../">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-<link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=9">
+<link rel="stylesheet" href="../../assets/fonts.css?v=51">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="../../assets/style.css?v=11">
 <title>Class 40: Spotify and Netflix AI Engines | Masai PM Course Notes</title>
 <meta name="description" content="Class 40 notes, Spotify and Netflix AI Engines (11 Dec 2026): A Netflix page isn&#x27;t one algorithm. Each row has its own.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/">
@@ -19,21 +20,20 @@
 <meta property="article:published_time" content="2026-12-11">
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 40: Spotify and Netflix AI Engines", "item": "https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/#article", "headline": "Class 40: Spotify and Netflix AI Engines", "description": "Class 40 notes, Spotify and Netflix AI Engines (11 Dec 2026): A Netflix page isn't one algorithm. Each row has its own.", "url": "https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-12-11", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="iitr"></script>
 <main>
 <div class="wrap">
-  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+  <header class="case-hero"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span>Roadmap</a></nav>
     <div class="case-meta"><span>Class 40</span><span><time datetime="2026-12-11">11 Dec 2026</time></span><span>Module 6</span></div>
     <h1>Spotify and Netflix AI Engines</h1><p class="section-intro">Netflix and Spotify recommendation case studies; RAG: why, pipeline, playground, chunking strategies, limits; Pinecone no-code build</p>
-    <div class="case-actions"><a class="button" href="../../notes/Class%2040%20-%20Spotify%20and%20Netflix%20AI%20Engines/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <div class="case-actions"><a class="s-btn s-btn-main go-down" href="../../notes/Class%2040%20-%20Spotify%20and%20Netflix%20AI%20Engines/note.pdf">Download PDF</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
-  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><details class="made-story" open><summary>Read the write-up</summary><div class="note-body"><h1>Cutting text for RAG, and what 1% is worth to Netflix</h1>
-<h2>1. Three ways to cut text</h2>
-<table>
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><details class="made-story" open><summary>Read the write-up</summary><div class="note-body has-title"><h2>Cutting text for RAG, and what 1% is worth to Netflix</h2>
+<h3>1. Three ways to cut text</h3>
+<div class="table"><table>
 <thead>
 <tr>
 <th></th>
@@ -74,14 +74,14 @@
 <td>Short FAQs</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Messy scans:</strong> clean them first. No way of cutting saves a badly read page.</p>
 <p>I also built this as <a href="https://github.com/cercit/AI-Skills/tree/main/automations">a small tool</a>: it cuts a text in all three ways and shows which piece a question finds.</p>
-<h2>2. Netflix: what is 1% worth?</h2>
+<h3>2. Netflix: what is 1% worth?</h3>
 <p><strong>What we know:</strong> 2025 revenue about $45.2 billion (<a href="https://s22.q4cdn.com/959853165/files/doc_financials/2025/q4/FINAL-Q4-25-Shareholder-Letter.pdf">shareholder letter</a>), over 325 million paid members. That's about $139 for each member in a year.</p>
 <p><strong>What the research says:</strong> going back to an older method would lose 4% of viewing. So today's system is already good. The next win is small, and hard.</p>
 <p><strong>My guess for "Tonight, for two":</strong></p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Step</th>
@@ -111,10 +111,10 @@
 <td></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>If the guess is 0.05%, it's half of that. So first test the 0.1%, before building it for the world.</p>
-<h2>3. Six of my course notes in a Pinecone assistant</h2>
-<table>
+<h3>3. Six of my course notes in a Pinecone assistant</h3>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -144,7 +144,7 @@
 <td>Mostly. It mixes up a golden set with an A/B test</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Lesson:</strong> the bot found the right correction and still followed the wrong question. When a question starts from a wrong fact, the answer should stop there.</p>
 <p><em>Made with Claude's help, December 2026.</em></p></div></details></section>
   <article class="note" id="note">
@@ -176,7 +176,7 @@
 <p><span class="fig" tabindex="0"><img alt="Three ways to cut" src="../../notes/Class%2040%20-%20Spotify%20and%20Netflix%20AI%20Engines/images/fig-4-chunks.svg"></span>
 <em>The overlap keeps a thought from being cut in two. In class: about 1 letter in 10.</em></p>
 <h3>Corrections</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Said in class</th>
@@ -205,7 +205,7 @@
 <td>It can, if you turn them into text first, or use a model that reads images</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Remember:</strong> RAG lowers made-up answers. It doesn't end them. Always ask it to say "I couldn't find it".</p>
 <h2>Worked example</h2>
 <h3>"Improve Netflix's page": my answer in two minutes</h3>
@@ -221,7 +221,7 @@
 <p><strong>Applied to car loans</strong> (my example). A dealer's app shows ten schemes. <em>Exploit:</em> the scheme this dealer uses most. <em>Explore:</em> one new scheme that fits this customer. <em>Explain:</em> "Because the customer is salaried and pays 20% down." For loans, the reason isn't only nice. It must be true, and a person must be able to check it.</p>
 <h2>Frameworks to reuse</h2>
 <h3>Plan a RAG helper</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -254,7 +254,7 @@
 <td>___</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>Self-test</h2>
 <ol>
 <li>What do R, A and G stand for?</li>
@@ -279,10 +279,10 @@
 </ul>
 <p>The table and the Netflix answer are done. Pinecone needs my own login.</p>
   </article>
-  <nav class="pager" aria-label="Other classes"><a href="../class-39-experimentation-design-and-ab-testing/"><small>← Previous</small><b>Experimentation Design and AB Testing</b></a><a href="../workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/"><small>Next →</small><b>Agentic AI RAG Dify and MCP</b></a></nav>
+  <nav class="pager" aria-label="Other classes"><a href="../class-39-experimentation-design-and-ab-testing/"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span><span><small>Previous</small><b>Experimentation Design and AB Testing</b></span></a><a href="../workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/"><span><small>Next</small><b>Agentic AI RAG Dify and MCP</b></span><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=9"></script>
+<script src="../../assets/app.js?v=11"></script>
 <script>runMermaid();</script>
 </body>
 </html>

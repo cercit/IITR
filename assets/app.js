@@ -32,8 +32,14 @@ function renderMarkdown(md, base) {
   return html;
 }
 
+// the drawing program (740 KB) is fetched only when a drawing is on the page
 function runMermaid() {
-  if (!window.mermaid) return;
+  if (!document.querySelector('.mermaid')) return;
+  if (!window.mermaid) {
+    if (document.getElementById('mermaid-js')) return;
+    const s = document.createElement('script'); s.id = 'mermaid-js'; s.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js'; s.onload = runMermaid;
+    document.head.append(s); return;
+  }
   const dark = document.documentElement.dataset.theme !== 'light';
   mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'DM Sans, Arial, sans-serif' });
   mermaid.run({ querySelector: '.mermaid' }).catch(() => {});

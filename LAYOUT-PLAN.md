@@ -1,11 +1,13 @@
 # Masai Classes: layout plan
 
-Theme copied from samsm.vercel.app (cercit/me) so the two sites feel like one:
-- **Colours:** `--canvas #0a0a0f` / `#f6f7fa`, `--surface`, `--ink`, `--muted`, `--line`, `--pale`, `--warm`, with amber `--green #f5a623` (`#925500` in light mode) as the only accent.
-- **Type:** DM Sans for everything, Newsreader italic for occasional emphasis. Same self-hosted font files.
-- **Header:** the "**S**ameer" monogram with an amber S, then "/ Masai Classes", the nav, an amber pill button linking back to the main site, and the same sun/moon theme toggle. It uses the same saved-theme key, so the choice carries over between the two sites.
-- **Timeline:** the me site's journey list (amber dot, thin rail, date column).
-- **Footer:** the pale "Let's talk product." band, with the same links.
+Soft design, Dec 2026. The look comes from the kit of the main site (`https://samsm.vercel.app/assets/soft.css`), so all sites feel like one:
+- **Material:** one surface for page, cards and controls. Raised = can be pressed (class rows, cards, buttons). Pressed in = holds something (tables, drawings, quotes, code, filter, exam rows). Words lie flat.
+- **Colour:** the `--s-*` variables, light and dark. Orange only for dots, rings, bars and the one main button.
+- **Type:** DM Sans.
+- **Timeline:** a pressed groove with a raised knob for each row; the orange knobs are the next exam and the newest class (or an assignment still open).
+- **Dial beside a title:** on Assignments its arc shows how many are done, on a class page how far into the course the class is.
+- **Drawings:** the svg files have a white ground. `mix-blend-mode: multiply` prints them on the page in light mode and on a warm sheet in dark mode.
+- **Top bar and contact card:** `assets/frame.js` of the main site.
 
 ## Pages
 

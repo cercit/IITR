@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/fonts.css?v=51">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="assets/style.css?v=11">
 <title>Projects Built While Learning PM | Masai Classes</title>
 <meta name="description" content="Projects from the Masai x IIT Roorkee PM course: cercit credit appraisal, UPI Recover PRD, exam prep site, Copilot-built games and more.">
 <meta property="og:description" content="Projects from the Masai x IIT Roorkee PM course: cercit credit appraisal, UPI Recover PRD, exam prep site, Copilot-built games and more.">
@@ -16,25 +17,25 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://samsm.vercel.app/assets/images/iitr.jpg">
 
-
+<script defer src="https://samsm.vercel.app/assets/soft.js?v=51"></script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="iitr"></script>
 <main>
 
-<section class="page-intro wrap"><span class="eyebrow">Hands-on</span><h1>What I built while learning.</h1>
+<section class="page-intro wrap"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><span class="eyebrow">Hands-on</span><h1>What I built while learning.</h1>
   <p class="lede">Each project started as a class exercise and grew into something real. The kicker on each card names the class it came from.</p></section>
-<div class="wrap"><div class="controls"><div class="filter-buttons" id="f">
+<div class="wrap"><div class="controls"><div class="s-seg filter-buttons" id="f" data-seg hidden>
   <button data-f="all" aria-pressed="true">All</button><button data-f="Live" aria-pressed="false">Live</button><button data-f="Local" aria-pressed="false">Not published yet</button></div>
   <span class="count" id="count"></span></div>
 <section class="section"><div class="card-grid" id="grid"></div></section></div>
 
 </main>
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=11"></script>
 <script>
 
 getJSON('data/projects.json').then(ps => {
-  const card = p => `<article class="card"><div class="visual"><div><b>${esc(p.short)}</b>${esc(p.visual)}</div></div><div class="kicker"><span>${esc(p.from)}</span><span>${esc(p.status)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.story)}</p>${p.url ? `<a class="text-link" href="${p.url}">${esc(p.linkText)} ↗︎</a>` : '<span class="count">Local only, not published yet</span>'}</article>`;
+  const card = p => `<article class="s-card card"><div class="visual"><div><b>${esc(p.short)}</b>${esc(p.visual)}</div></div><div class="kicker"><span>${esc(p.from)}</span><span>${esc(p.status)}</span></div><h2>${esc(p.title)}</h2><p>${esc(p.story)}</p>${p.url ? `<a class="s-btn go-out" href="${p.url}">${esc(p.linkText)}</a>` : '<span class="count">Local only, not published yet</span>'}</article>`;
   const draw = f => { const l = ps.filter(p => f === 'all' || p.status === f); document.getElementById('grid').innerHTML = l.map(card).join(''); document.getElementById('count').textContent = `${l.length} projects`; };
   document.getElementById('f').hidden = ps.every(p => p.status === 'Live');
   filters(document.getElementById('f'), draw); draw('all');

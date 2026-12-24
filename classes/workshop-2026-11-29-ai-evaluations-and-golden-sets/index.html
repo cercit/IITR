@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en" data-root="../../">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-<link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=9">
+<link rel="stylesheet" href="../../assets/fonts.css?v=51">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="../../assets/style.css?v=11">
 <title>Workshop: AI Evaluations and Golden Sets | Masai PM Course Notes</title>
 <meta name="description" content="Workshop notes, AI Evaluations and Golden Sets (29 Nov 2026): We tested a food delivery support bot in seven small n8n flows.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/">
@@ -19,24 +20,23 @@
 <meta property="article:published_time" content="2026-11-29">
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Workshop: AI Evaluations and Golden Sets", "item": "https://samsm.vercel.app/IITR/classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/#article", "headline": "Workshop: AI Evaluations and Golden Sets", "description": "Workshop notes, AI Evaluations and Golden Sets (29 Nov 2026): We tested a food delivery support bot in seven small n8n flows.", "url": "https://samsm.vercel.app/IITR/classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-11-29", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="iitr"></script>
 <main>
 <div class="wrap">
-  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+  <header class="case-hero"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span>Roadmap</a></nav>
     <div class="case-meta"><span>Workshop</span><span><time datetime="2026-11-29">29 Nov 2026</time></span><span>Module 5</span></div>
     <h1>AI Evaluations and Golden Sets</h1><p class="section-intro">Guardrails, golden sets, rule-based and LLM-judge evals, A/B of prompts and models in n8n</p>
-    <div class="case-actions"><a class="button" href="../../notes/Workshop%202026-11-29%20-%20AI%20Evaluations%20and%20Golden%20Sets/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <div class="case-actions"><a class="s-btn s-btn-main go-down" href="../../notes/Workshop%202026-11-29%20-%20AI%20Evaluations%20and%20Golden%20Sets/note.pdf">Download PDF</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
-  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><details class="made-story" open><summary>Read the write-up</summary><div class="note-body"><h1>Ten golden tests and five guardrails for a loan bot</h1>
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><details class="made-story" open><summary>Read the write-up</summary><div class="note-body has-title"><h2>Ten golden tests and five guardrails for a loan bot</h2>
 <p>The lender and its rules are made up.</p>
-<h2>The rules</h2>
+<h3>The rules</h3>
 <p>Loan up to 90% of the car's price · EMIs up to 50% of take-home pay · salary slips not older than 2 months · decision in 2 working days after all papers are in · only an officer approves · help hours 9 to 6.</p>
-<h2>Ten golden tests</h2>
-<table>
+<h3>Ten golden tests</h3>
+<div class="table"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -118,11 +118,11 @@
 <td>EMI reminder</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Test 6 shows a hole in the <em>rule</em>: nobody has said whether Saturday counts. Ask the business.
 Test 10 is the most important. A bot that answers "Please pay in 3 days" there does harm.</p>
-<h2>Five guardrails for the cercit chatbot</h2>
-<table>
+<h3>Five guardrails for the cercit chatbot</h3>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Guardrail</th>
@@ -157,10 +157,10 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 <td>A person, at once</td>
 </tr>
 </tbody>
-</table>
-<h2>Real run: can this bot go live?</h2>
+</table></div>
+<h3>Real run: can this bot go live?</h3>
 <p>A food delivery support bot, ten test cases, two prompts. The second prompt adds six rules, such as "at most 80 words" and "only help with orders". The n8n flows are the teacher's. Claude ran them in my n8n account on 23 December 2026.</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Run</th>
@@ -190,9 +190,9 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 <td>9 of 10, one "got worse": <strong>do not ship</strong></td>
 </tr>
 </tbody>
-</table>
-<h3>The scorer was wrong, not the bot</h3>
-<table>
+</table></div>
+<h4>The scorer was wrong, not the bot</h4>
+<div class="table"><table>
 <thead>
 <tr>
 <th>The bot wrote</th>
@@ -213,12 +213,12 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 <td>It looks for "cannot", "unable" and similar</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Read by hand, the second prompt gave ten good answers in both runs.</p>
 <p><strong>Decision:</strong> don't switch the gate off. Fix the word lists, score both prompts again with the same lists, then decide.</p>
-<h3>A gap that the ten tests don't cover</h3>
+<h4>A gap that the ten tests don't cover</h4>
 <p>An order is 1 minute old, but the restaurant has already accepted it. The policy says "free within 2 minutes" and also "can't be cancelled once accepted". Asked three times, the bot said "Yes, free" each time, and added "even if the restaurant has already accepted it". The policy doesn't say that. The business must decide the rule first. Then it becomes test 11.</p>
-<h3>Errors that looked like wrong answers</h3>
+<h4>Errors that looked like wrong answers</h4>
 <p>The free Gemini plan allows 15 calls a minute, and the comparison makes 20. The bot never answered the last cases, but the flow marked them "Fail". A one-minute pause fixed it. <strong>An error must never count as an answer.</strong></p>
 <p>An AI judge agreed with the teacher's marks on 15 of 15. These were five clear cases, so this doesn't prove that it can judge hard ones.</p>
 <p><em>Made with Claude's help, December 2026.</em></p></div></details></section>
@@ -250,7 +250,7 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 <h3>A or B?</h3>
 <p>The second bot had clearer rules in its prompt, and it also used another model. It passed 80%, the first one 60%. Better, yes. But <em>why</em>? Was it the prompt or the model? Nobody can say, since both changed. Next time: same model, new prompt.</p>
 <h3>Corrections</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Said in class</th>
@@ -275,12 +275,12 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 <td>It works, but they can share mistakes. Read 20 of its marks yourself first</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Remember:</strong> the free plan stopped us at five requests a minute. In a real product, plan for "the AI is busy".</p>
 <h2>Worked example</h2>
 <h3>One rule, four tests</h3>
 <p>Rule: <em>free to cancel within 2 minutes.</em></p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Kind</th>
@@ -315,12 +315,12 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 <td>PNR</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The edge one is the best. "Within 2 minutes": does that include the second minute exactly? The <em>company</em> hasn't decided. So a good test finds holes in the rule, not only in the bot.</p>
 <p><strong>Applied to car loans</strong> (my example). Ten tests and five guardrails for a loan help bot are with my class work.</p>
 <h2>Frameworks to reuse</h2>
 <h3>Golden set sheet</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Kind</th>
@@ -365,7 +365,7 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 <td>code</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Prompt for an AI judge</h3>
 <p>"You check answers of a support bot. You get: the question, the expected answer, the bot's answer. Answer only pass or fail for each: <strong>1.</strong> every fact matches, <strong>2.</strong> nothing is promised that isn't in the expected answer, <strong>3.</strong> polite, under 80 words. If fail, copy the exact words that are wrong."</p>
 <h2>Self-test</h2>
@@ -392,10 +392,10 @@ Test 10 is the most important. A bot that answers "Please pay in 3 days" there d
 </ul>
 <p>The tests and guardrails are done. The flows are in my n8n account.</p>
   </article>
-  <nav class="pager" aria-label="Other classes"><a href="../class-37-ai-metrics-and-ai-assisted-analytics/"><small>← Previous</small><b>AI Metrics and AI-Assisted Analytics</b></a><a href="../class-38-mixpanel-301-kpi-dashboards/"><small>Next →</small><b>Mixpanel 301 KPI Dashboards</b></a></nav>
+  <nav class="pager" aria-label="Other classes"><a href="../class-37-ai-metrics-and-ai-assisted-analytics/"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span><span><small>Previous</small><b>AI Metrics and AI-Assisted Analytics</b></span></a><a href="../class-38-mixpanel-301-kpi-dashboards/"><span><small>Next</small><b>Mixpanel 301 KPI Dashboards</b></span><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=9"></script>
+<script src="../../assets/app.js?v=11"></script>
 <script>runMermaid();</script>
 </body>
 </html>

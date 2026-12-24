@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en" data-root="../../">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-<link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=9">
+<link rel="stylesheet" href="../../assets/fonts.css?v=51">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="../../assets/style.css?v=11">
 <title>Class 31: APIs as a Product and n8n | Masai PM Course Notes</title>
 <meta name="description" content="Class 31 notes, APIs as a Product and n8n (26 Oct 2026): An API lets one app ask another for something, by fixed rules.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/">
@@ -19,16 +20,15 @@
 <meta property="article:published_time" content="2026-10-26">
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 31: APIs as a Product and n8n", "item": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/#article", "headline": "Class 31: APIs as a Product and n8n", "description": "Class 31 notes, APIs as a Product and n8n (26 Oct 2026): An API lets one app ask another for something, by fixed rules.", "url": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-10-26", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="iitr"></script>
 <main>
 <div class="wrap">
-  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+  <header class="case-hero"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span>Roadmap</a></nav>
     <div class="case-meta"><span>Class 31</span><span><time datetime="2026-10-26">26 Oct 2026</time></span><span>Module 5</span></div>
     <h1>APIs as a Product and n8n</h1><p class="section-intro">API contracts, n8n automation, quotas and repeated-run checks</p>
-    <div class="case-actions"><a class="button" href="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
+    <div class="case-actions"><a class="s-btn s-btn-main go-down" href="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/note.pdf">Download PDF</a><span class="chips"><span class="chip good">Notes</span><span class="chip muted">No assignment</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
   
@@ -54,7 +54,7 @@
 <h3>Reading an API call</h3>
 <p><span class="fig" tabindex="0"><img alt="Parts of a call" src="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/images/fig-2-anatomy.svg"></span>
 <em>Type wttr.in/Chennai in your browser and you've used an API.</em></p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Method</th>
@@ -84,7 +84,7 @@
 <td>Delete a test entry</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The data usually travels as <strong>JSON</strong>: names and values, such as <code>{"city": "Delhi", "temp": 20}</code>.</p>
 <p><span class="fig" tabindex="0"><img alt="Answer codes" src="../../notes/Class%2031%20-%20APIs%20as%20a%20Product%20and%20n8n/images/fig-3-codes.svg"></span>
 <em>The neighbour story is from class. I added 429.</em></p>
@@ -96,7 +96,7 @@
 <em>The flow we ran. It found three critical results and sent three mails.</em></p>
 <p>A <strong>credential</strong> is where n8n keeps your Gmail sign-in or Airtable token. A red mark on a step means something is missing. Open each step and look at what came in and what went out. That's how you find the fault.</p>
 <h3>Corrections</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Said in class</th>
@@ -129,11 +129,11 @@
 <td>Often only a part is. Read the price page before you plan on it</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>Worked example</h2>
 <h3>Four calls, four answers</h3>
 <p>I had Claude make four real calls on 23 December 2026:</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Call</th>
@@ -163,12 +163,12 @@
 <td>Who are you?</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The joke one is the best lesson. It worked in class and not today. So each flow needs an answer to "<strong>what if this step fails?</strong>" Try again, use a backup, or tell a person. Don't let it stop silently.</p>
 <p><strong>Applied to car loans</strong> (my example). <em>Start:</em> every morning at 9. <em>Read:</em> loan files. <em>Filter:</em> a paper missing for more than two days. <em>Send:</em> one mail to the officer with the list, not one mail for each file. <em>If it fails:</em> mail me. <em>Never in the mail:</em> PAN or income.</p>
 <h2>Frameworks to reuse</h2>
 <h3>Plan a flow before you open n8n</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -205,7 +205,7 @@
 <td>___</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Before you build on someone's API</h3>
 <p>Price per call and free limit · what happens above the limit · how old the data is · what if they shut it down · may I store the data?</p>
 <h2>Self-test</h2>
@@ -230,10 +230,10 @@
 </ul>
 <p>These are in my own n8n account.</p>
   </article>
-  <nav class="pager" aria-label="Other classes"><a href="../class-30-building-app-uis-with-softr/"><small>← Previous</small><b>Building App UIs with Softr</b></a><a href="../class-32-first-ai-agent-in-n8n/"><small>Next →</small><b>First AI Agent in n8n</b></a></nav>
+  <nav class="pager" aria-label="Other classes"><a href="../class-30-building-app-uis-with-softr/"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span><span><small>Previous</small><b>Building App UIs with Softr</b></span></a><a href="../class-32-first-ai-agent-in-n8n/"><span><small>Next</small><b>First AI Agent in n8n</b></span><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=9"></script>
+<script src="../../assets/app.js?v=11"></script>
 <script>runMermaid();</script>
 </body>
 </html>

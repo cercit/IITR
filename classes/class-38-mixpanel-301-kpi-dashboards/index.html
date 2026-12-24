@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en" data-root="../../">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-<link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=9">
+<link rel="stylesheet" href="../../assets/fonts.css?v=51">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="../../assets/style.css?v=11">
 <title>Class 38: Mixpanel 301 KPI Dashboards | Masai PM Course Notes</title>
 <meta name="description" content="Class 38 notes, Mixpanel 301 KPI Dashboards (4 Dec 2026): The tool collects clicks. You decide which question each chart answers.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/">
@@ -19,23 +20,22 @@
 <meta property="article:published_time" content="2026-12-04">
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 38: Mixpanel 301 KPI Dashboards", "item": "https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/#article", "headline": "Class 38: Mixpanel 301 KPI Dashboards", "description": "Class 38 notes, Mixpanel 301 KPI Dashboards (4 Dec 2026): The tool collects clicks. You decide which question each chart answers.", "url": "https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-12-04", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="iitr"></script>
 <main>
 <div class="wrap">
-  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+  <header class="case-hero"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span>Roadmap</a></nav>
     <div class="case-meta"><span>Class 38</span><span><time datetime="2026-12-04">4 Dec 2026</time></span><span>Module 6</span></div>
     <h1>Mixpanel 301 KPI Dashboards</h1><p class="section-intro">KPI dashboards in Mixpanel and Google Analytics: top/bottom line, SDK and telemetry, funnels, drill-through, GA reports and Explore</p>
-    <div class="case-actions"><a class="button" href="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <div class="case-actions"><a class="s-btn s-btn-main go-down" href="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/note.pdf">Download PDF</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
-  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><div class="made-pics"><a href="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-by-hour.jpg" target="_blank" rel="noopener"><img src="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-by-hour.jpg" alt="Mixpanel by hour" loading="lazy"><span>Mixpanel by hour</span></a><a href="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-funnel-by-device.jpg" target="_blank" rel="noopener"><img src="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-funnel-by-device.jpg" alt="Mixpanel funnel by device" loading="lazy"><span>Mixpanel funnel by device</span></a></div><ul class="made-files"><li><a href="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/path-explorer.html" target="_blank" rel="noopener">open and play ↗︎</a></li></ul><details class="made-story" open><summary>Read the write-up</summary><div class="note-body"><h1>Reading two demo dashboards, and four traps</h1>
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><div class="made-pics"><a href="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-by-hour.jpg" target="_blank" rel="noopener"><span class="s-window"><img src="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-by-hour.jpg" alt="Mixpanel by hour" loading="lazy"></span><span>Mixpanel by hour</span></a><a href="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-funnel-by-device.jpg" target="_blank" rel="noopener"><span class="s-window"><img src="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-funnel-by-device.jpg" alt="Mixpanel funnel by device" loading="lazy"></span><span>Mixpanel funnel by device</span></a></div><ul class="made-files"><li><a class="s-btn go-out" href="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/path-explorer.html" target="_blank" rel="noopener">open and play</a></li></ul><details class="made-story" open><summary>Read the write-up</summary><div class="note-body has-title"><h2>Reading two demo dashboards, and four traps</h2>
 <p>I used the free practice accounts of Mixpanel and Google Analytics. Claude ran the reports in my browser on 23 December 2026. The page that shows where users go is a separate file, with made-up numbers.</p>
-<h2>1. Mixpanel: a practice AI company</h2>
+<h3>1. Mixpanel: a practice AI company</h3>
 <p>Data from 20 April to 19 May 2025.</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -56,16 +56,16 @@
 <td>76% get another AI answer next. Under 1% leave</td>
 </tr>
 </tbody>
-</table>
-<h3>Trap 1: a daily peak that isn't real</h3>
-<p><img alt="People sending prompts, by hour" src="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-by-hour.jpg"></p>
+</table></div>
+<h4>Trap 1: a daily peak that isn't real</h4>
+<p><span class="s-window"><img alt="People sending prompts, by hour" src="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-by-hour.jpg" width="820" height="245" loading="lazy"></span></p>
 <p>On the days I checked, the peak was at exactly 5 PM Pacific. In May that's midnight UTC. Systems often store an event as midnight when the time is missing. So this is probably missing data, not a rush. I'd ask the data team before planning anything around 5 PM.</p>
-<h3>Trap 2: every part is better than the whole</h3>
-<p><img alt="The funnel, split by device" src="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-funnel-by-device.jpg"></p>
+<h4>Trap 2: every part is better than the whole</h4>
+<p><span class="s-window"><img alt="The funnel, split by device" src="../../notes/Class%2038%20-%20Mixpanel%20301%20KPI%20Dashboards/deliverable/mixpanel-funnel-by-device.jpg" width="820" height="512" loading="lazy"></span></p>
 <p>Overall, 66% finish. But each of the 19 devices shows 88% to 92%. That can't happen if each person is counted once. The devices add up to 13,349 people, though only 2,479 started. So each person is counted about five times.</p>
-<h2>2. Google Analytics: the Google Merchandise Store</h2>
+<h3>2. Google Analytics: the Google Merchandise Store</h3>
 <p>From 25 November to 22 December 2026.</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Step</th>
@@ -106,13 +106,13 @@
 <td>1,684</td>
 </tr>
 </tbody>
-</table>
-<h3>Trap 3: phones look 15 times worse</h3>
+</table></div>
+<h4>Trap 3: phones look 15 times worse</h4>
 <p>0.3% of phone visitors buy, against 4.3% on a laptop. But 38% of all visitors have no country, and almost none of them opened a product. They may be bots, or people who refused cookies.</p>
 <p>A fairer look starts from people who opened a product: 3.0% buy on a phone and 11.8% on a laptop. Still four times worse, but not fifteen.</p>
-<h3>Trap 4: the report can't say why</h3>
+<h4>Trap 4: the report can't say why</h4>
 <p>Some people look on a phone and buy later on a laptop. This report doesn't show that.</p>
-<h2>What I'd fix first</h2>
+<h3>What I'd fix first</h3>
 <ul>
 <li><strong>The AI company:</strong> get more people to open the AI. Almost everyone who opens it uses it.</li>
 <li><strong>The shop:</strong> find out what the visitors without a country are. Then watch five people try to buy on a phone, before changing anything.</li>
@@ -152,7 +152,7 @@
 <em>Many companies use both.</em></p>
 <p>In Google Analytics we opened: where users come from, phone against laptop, the buying steps, and <strong>Explore</strong>, where you make your own chart by dragging things in.</p>
 <h3>Corrections</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Said in class</th>
@@ -177,7 +177,7 @@
 <td>A fair first guess, not proof. Try two times of day and compare the sales</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Remember:</strong> tracking someone's face or eyes needs a clear yes first. "The user won't know" isn't a plan.</p>
 <h2>Worked example</h2>
 <h3>"How are we doing?" An answer in one minute</h3>
@@ -192,7 +192,7 @@
 <p><strong>Applied to car loans</strong> (my example). <em>Steps:</em> enquiry, papers complete, approved, paid out. Split by dealer and by car type. If papers get stuck for one dealer only, a new app won't help. A phone call might.</p>
 <h2>Frameworks to reuse</h2>
 <h3>Plan a dashboard on paper</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Question the boss will ask</th>
@@ -227,7 +227,7 @@
 <td>___</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>If nobody acts on a chart, take it off.</p>
 <h2>Self-test</h2>
 <ol>
@@ -252,10 +252,10 @@
 </ul>
 <p>The path page is built, with made-up data. The demo accounts need my own login.</p>
   </article>
-  <nav class="pager" aria-label="Other classes"><a href="../workshop-2026-11-29-ai-evaluations-and-golden-sets/"><small>← Previous</small><b>AI Evaluations and Golden Sets</b></a><a href="../class-39-experimentation-design-and-ab-testing/"><small>Next →</small><b>Experimentation Design and AB Testing</b></a></nav>
+  <nav class="pager" aria-label="Other classes"><a href="../workshop-2026-11-29-ai-evaluations-and-golden-sets/"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span><span><small>Previous</small><b>AI Evaluations and Golden Sets</b></span></a><a href="../class-39-experimentation-design-and-ab-testing/"><span><small>Next</small><b>Experimentation Design and AB Testing</b></span><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=9"></script>
+<script src="../../assets/app.js?v=11"></script>
 <script>runMermaid();</script>
 </body>
 </html>

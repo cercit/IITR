@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en" data-root="../../">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-<link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=9">
+<link rel="stylesheet" href="../../assets/fonts.css?v=51">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="../../assets/style.css?v=11">
 <title>Class 20: Capstone and LLM Fundamentals | Masai PM Course Notes</title>
 <meta name="description" content="Class 20 notes, Capstone and LLM Fundamentals (18 Sep 2026): The mini project: plan the launch of HireMate, an AI app for practice interviews.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-20-capstone-and-llm-fundamentals/">
@@ -19,16 +20,15 @@
 <meta property="article:published_time" content="2026-09-18">
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 20: Capstone and LLM Fundamentals", "item": "https://samsm.vercel.app/IITR/classes/class-20-capstone-and-llm-fundamentals/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-20-capstone-and-llm-fundamentals/#article", "headline": "Class 20: Capstone and LLM Fundamentals", "description": "Class 20 notes, Capstone and LLM Fundamentals (18 Sep 2026): The mini project: plan the launch of HireMate, an AI app for practice interviews.", "url": "https://samsm.vercel.app/IITR/classes/class-20-capstone-and-llm-fundamentals/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-20-capstone-and-llm-fundamentals/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-09-18", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="iitr"></script>
 <main>
 <div class="wrap">
-  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+  <header class="case-hero"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span>Roadmap</a></nav>
     <div class="case-meta"><span>Class 20</span><span><time datetime="2026-09-18">18 Sep 2026</time></span><span>Module 3</span></div>
     <h1>Capstone and LLM Fundamentals</h1><p class="section-intro">Capstone briefing and LLM fundamentals</p>
-    <div class="case-actions"><a class="button" href="../../notes/Class%2020%20-%20Capstone%20and%20LLM%20Fundamentals/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
+    <div class="case-actions"><a class="s-btn s-btn-main go-down" href="../../notes/Class%2020%20-%20Capstone%20and%20LLM%20Fundamentals/note.pdf">Download PDF</a><span class="chips"><span class="chip good">Notes</span><span class="chip good">Assignment done</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
   
@@ -74,7 +74,7 @@
 <p>The model gives every possible next token a score. <strong>Softmax</strong> turns the scores into chances that add up to 100%. Then it picks one.</p>
 <p><span class="fig" tabindex="0"><img alt="Temperature" src="../../notes/Class%2020%20-%20Capstone%20and%20LLM%20Fundamentals/images/fig-4-temperature.svg"></span>
 <em>"I need a cup of…" The scores are the same each time. Only the temperature changes.</em></p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Use a low temperature</th>
@@ -87,10 +87,10 @@
 <td>Slogans, stories, many ideas</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Corrections</h3>
 <p>Some class explanations were simplified so far that they became wrong. In an interview, use the right-hand side.</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Said in class</th>
@@ -119,7 +119,7 @@
 <td>Most companies charge "thinking" at the same price as output</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Remember:</strong> a model predicts likely text. Likely and true are often the same, but not always.</p>
 <h2>Worked example</h2>
 <h3>Explain it to your family</h3>
@@ -129,7 +129,7 @@
 <p><strong>Applied to car loans</strong> (my example). Use a low temperature to read a salary slip, so the same slip gives the same result. That still doesn't make it right. Check the amount against the bank statement, and send unclear slips to a person.</p>
 <h2>Frameworks to reuse</h2>
 <h3>Before you use an LLM in a product</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -158,9 +158,9 @@
 <td>___</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Words from Arun's quiz</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Short form</th>
@@ -185,7 +185,7 @@
 <td>Human in the loop: a person checks or decides</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Hugging Face is a site where people share open models and data. And a chat doesn't change the model while you use it, though a company may train on chats later if its terms allow.</p>
 <h2>Self-test</h2>
 <ol>
@@ -210,10 +210,10 @@
 </ul>
 <p>My HireMate is for freshers who want bank and lending jobs, because I know that field.</p>
   </article>
-  <nav class="pager" aria-label="Other classes"><a href="../class-19-growth-loops-and-lifecycle/"><small>← Previous</small><b>Growth Loops and Lifecycle</b></a><a href="../class-21-product-strategy-and-llm-types/"><small>Next →</small><b>Product Strategy and LLM Types</b></a></nav>
+  <nav class="pager" aria-label="Other classes"><a href="../class-19-growth-loops-and-lifecycle/"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span><span><small>Previous</small><b>Growth Loops and Lifecycle</b></span></a><a href="../class-21-product-strategy-and-llm-types/"><span><small>Next</small><b>Product Strategy and LLM Types</b></span><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=9"></script>
+<script src="../../assets/app.js?v=11"></script>
 <script>runMermaid();</script>
 </body>
 </html>

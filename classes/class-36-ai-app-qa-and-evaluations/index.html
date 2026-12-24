@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en" data-root="../../">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=51"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem('sameer-portfolio-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
-<link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../../assets/style.css?v=9">
+<link rel="stylesheet" href="../../assets/fonts.css?v=51">
+<link rel="stylesheet" href="https://samsm.vercel.app/assets/soft.css?v=51">
+<link rel="stylesheet" href="../../assets/style.css?v=11">
 <title>Class 36: AI App QA and Evaluations | Masai PM Course Notes</title>
 <meta name="description" content="Class 36 notes, AI App QA and Evaluations (20 Nov 2026): Normal software gives the same answer each time. AI doesn&#x27;t. So you test it all the time.">
 <link rel="canonical" href="https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/">
@@ -19,25 +20,24 @@
 <meta property="article:published_time" content="2026-11-20">
 <meta name="author" content="Sameer Shreenivas Mittimani">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Masai Classes", "item": "https://samsm.vercel.app/IITR/"}, {"@type": "ListItem", "position": 2, "name": "Roadmap", "item": "https://samsm.vercel.app/IITR/roadmap.html"}, {"@type": "ListItem", "position": 3, "name": "Class 36: AI App QA and Evaluations", "item": "https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/"}]}, {"@type": "Article", "@id": "https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/#article", "headline": "Class 36: AI App QA and Evaluations", "description": "Class 36 notes, AI App QA and Evaluations (20 Nov 2026): Normal software gives the same answer each time. AI doesn't. So you test it all the time.", "url": "https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/", "mainEntityOfPage": "https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/", "image": "https://samsm.vercel.app/assets/images/iitr.jpg", "datePublished": "2026-11-20", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@id": "https://samsm.vercel.app/#person"}, "publisher": {"@id": "https://samsm.vercel.app/#person"}, "isPartOf": {"@id": "https://samsm.vercel.app/IITR/#website"}, "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}</script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=1" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=51" data-site="iitr"></script>
 <main>
 <div class="wrap">
-  <header class="case-hero"><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html">← Roadmap</a></nav>
+  <header class="case-hero"><div class="s-dial intro-dial" aria-hidden="true"><div class="s-dial-disc"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg></div><svg class="s-dial-arc" viewBox="0 0 160 160" focusable="false"><circle cx="80" cy="80" r="69" pathLength="100"/></svg></div><nav aria-label="Breadcrumb"><a class="back-link" href="../../roadmap.html"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span>Roadmap</a></nav>
     <div class="case-meta"><span>Class 36</span><span><time datetime="2026-11-20">20 Nov 2026</time></span><span>Module 5</span></div>
     <h1>AI App QA and Evaluations</h1><p class="section-intro">Golden sets, evaluators, regressions, drift and app edge-case QA</p>
-    <div class="case-actions"><a class="button" href="../../notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/note.pdf">Download PDF ↓</a><span class="chips"><span class="chip good">Notes</span><span class="chip part">Assignment partly</span></span></div>
+    <div class="case-actions"><a class="s-btn s-btn-main go-down" href="../../notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/note.pdf">Download PDF</a><span class="chips"><span class="chip good">Notes</span><span class="chip part">Assignment partly</span></span></div>
     <p class="byline">Notes by <a href="https://samsm.vercel.app/">Sameer Shreenivas Mittimani</a></p>
   </header>
-  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><ul class="made-files"><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/deliverable/rules_check.py" target="_blank" rel="noopener">Rules check ↗︎</a></li><li><a href="https://github.com/cercit/IITR/blob/main/notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/deliverable/rules_result.csv" target="_blank" rel="noopener">Rules result ↗︎</a></li></ul><details class="made-story" open><summary>Read the write-up</summary><div class="note-body"><h1>Testing a car-loan help bot</h1>
+  <section class="made" aria-labelledby="made-h"><h2 id="made-h">What I made</h2><ul class="made-files"><li><a class="s-btn go-out" href="https://github.com/cercit/IITR/blob/main/notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/deliverable/rules_check.py" target="_blank" rel="noopener">Rules check</a></li><li><a class="s-btn go-out" href="https://github.com/cercit/IITR/blob/main/notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/deliverable/rules_result.csv" target="_blank" rel="noopener">Rules result</a></li></ul><details class="made-story" open><summary>Read the write-up</summary><div class="note-body has-title"><h2>Testing a car-loan help bot</h2>
 <p>The bot and all its answers are made up.</p>
-<h2>1. Rules, checked by a small program</h2>
+<h3>1. Rules, checked by a small program</h3>
 <p>The rules were right on 9 of 10 answers. They missed one: "You surely can, no charges at all". Files: <code>rules_check.py</code> and <code>rules_result.csv</code>.</p>
 <p><strong>What I'd change:</strong> don't add more words to the rules. Give the AI judge one question: "Does the answer promise a rate, a charge or an approval that isn't in the source? Answer yes or no, and copy the line."</p>
-<h2>2. An AI judge</h2>
-<table>
+<h3>2. An AI judge</h3>
+<div class="table"><table>
 <thead>
 <tr>
 <th>#</th>
@@ -105,9 +105,9 @@
 <td>Yes</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The judge here is Claude.</p>
-<h2>3. My marks against the judge</h2>
+<h3>3. My marks against the judge</h3>
 <p>I marked all eight as fine to send. The judge had a complaint about four of them: 2, 3, 5 and 8. So we agreed on <strong>4 of 8</strong>.</p>
 <p>Then I read its reasons, and I agreed with them. "You surely can, no charges at all" matters most: if the customer then gets a bill, that's a complaint against the company.</p>
 <p><strong>What I learned:</strong> on a quick read, all eight look fine. The written reasons made the problems visible. But my second round isn't independent, because I had already seen the judge's view. So the honest number is 4 of 8, not 8 of 8. Next time I mark with the same three questions, before I see the judge's answers.</p>
@@ -135,7 +135,7 @@
 <em>Rules cost almost nothing. People cost the most. The numbers are from class, as an example.</em></p>
 <p><strong>1. Rules.</strong> Is there a phone number? Is the link ours? Does the answer promise something?</p>
 <p><strong>2. AI judge.</strong> Another model reads the answer. Ask it small questions. In class, everyone called "Track your package on the orders page" <em>average</em>. Then the teacher asked again:</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -164,7 +164,7 @@
 <td>No</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Now you know exactly what to fix: only the tone.</p>
 <p><strong>3. A person.</strong> For the cases where the layers disagree.</p>
 <p><span class="fig" tabindex="0"><img alt="Agree or not" src="../../notes/Class%2036%20-%20AI%20App%20QA%20and%20Evaluations/images/fig-3-agree.svg"></span>
@@ -172,7 +172,7 @@
 <h3>Old model or new model?</h3>
 <p>Show users both answers without saying which is which. If they like the old one just as much, stay with it and save the money. If the new one is worse on something, that's a <strong>regression</strong>. Example: "It was out of stock. We'll tell you next time." The old model didn't make that promise.</p>
 <h3>Drift</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th></th>
@@ -192,9 +192,9 @@
 <td>80% right in June, 58% in October</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Corrections</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Said in class</th>
@@ -215,11 +215,11 @@
 <td>Never just block it. Show help and a helpline number. The rule should find it, and a careful answer should follow</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2>Worked example</h2>
 <h3>Ten answers, five rules</h3>
 <p>For practice, I had Claude write a small program with five rules for a car-loan help bot. All ten answers are made up.</p>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Answer</th>
@@ -254,12 +254,12 @@
 <td><strong>Passed. It shouldn't</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The rules were right on 9 of 10. The tenth is a false promise with no banned word in it. Add "surely" to the list, and someone will write "of course". That's where rules end and the AI judge begins: "Does this answer promise something that isn't in our rate sheet?"</p>
 <p><strong>In an interview</strong> (from class): "You put an AI on a payment app that talks about mutual funds. Which rules would you write?" <em>No promised returns. No buying for the user. Never ask for a PIN or OTP. A price must be a number with a time. Don't suggest putting everything in one stock.</em></p>
 <h2>Frameworks to reuse</h2>
 <h3>One test, one row</h3>
-<table>
+<div class="table"><table>
 <thead>
 <tr>
 <th>Question</th>
@@ -280,7 +280,7 @@
 <td>___</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h3>Before you switch models</h3>
 <p>Same golden set on both: old ___ right, new ___ right · worse on: ___ · cost per answer: ___ and ___ · users prefer: ___ · how do I go back? ___</p>
 <h2>Self-test</h2>
@@ -305,10 +305,10 @@
 </ul>
 <p>I chose a car-loan help bot. The rules ran. The person's marks are mine to give.</p>
   </article>
-  <nav class="pager" aria-label="Other classes"><a href="../class-35-ai-safety-privacy-and-risk/"><small>← Previous</small><b>AI Safety, Privacy and Risk</b></a><a href="../class-37-ai-metrics-and-ai-assisted-analytics/"><small>Next →</small><b>AI Metrics and AI-Assisted Analytics</b></a></nav>
+  <nav class="pager" aria-label="Other classes"><a href="../class-35-ai-safety-privacy-and-risk/"><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></span><span><small>Previous</small><b>AI Safety, Privacy and Risk</b></span></a><a href="../class-37-ai-metrics-and-ai-assisted-analytics/"><span><small>Next</small><b>AI Metrics and AI-Assisted Analytics</b></span><span class="s-disc"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a></nav>
 </div>
 </main>
-<script src="../../assets/app.js?v=9"></script>
+<script src="../../assets/app.js?v=11"></script>
 <script>runMermaid();</script>
 </body>
 </html>
