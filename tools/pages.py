@@ -5,7 +5,7 @@ import os
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = open(os.path.join(SITE, "tools", "head.html"), encoding="utf-8").read()
 V = "11"
-TABS = '<script defer src="https://samsm.vercel.app/assets/soft.js?v=53"></script>'  # the sliding tabs
+TABS = '<script defer src="https://samsm.vercel.app/assets/soft.js?v=54"></script>'  # the sliding tabs
 
 # SEO (audit 6 Dec 2026): public address, titles and descriptions per page
 ORIGIN = "https://samsm.vercel.app/IITR/"
@@ -41,12 +41,12 @@ def seo(name, title):
 def page(name, title, body, script, libs=""):
     html = f"""<!doctype html>
 <html lang="en">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=53"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=54"></script>
 {HEAD}{seo(name, title)}
 {libs}
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=53" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=54" data-site="iitr"></script>
 <main>
 {body}
 </main>
