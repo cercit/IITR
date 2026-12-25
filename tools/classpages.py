@@ -233,7 +233,7 @@ def write(site, modules, classes, head, v):
         pdf = f'<a class="s-btn s-btn-main go-down" href="{base}/note.pdf">Download PDF</a>' if c["pdf"] else ""
         page = f"""<!doctype html>
 <html lang="en" data-root="{ROOT}">
-<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=54"></script>
+<head><script async src="https://samsm.vercel.app/assets/gtm.js?v=55"></script>
 {head}<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
@@ -248,7 +248,7 @@ def write(site, modules, classes, head, v):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<script src="https://samsm.vercel.app/assets/frame.js?v=54" data-site="iitr"></script>
+<script src="https://samsm.vercel.app/assets/frame.js?v=55" data-site="iitr"></script>
 <main>
 <div class="wrap">
   <header class="case-hero">{DIAL}<nav aria-label="Breadcrumb"><a class="back-link" href="{ROOT}roadmap.html"><span class="s-disc">{LEFT}</span>Roadmap</a></nav>
