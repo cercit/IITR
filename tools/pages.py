@@ -4,7 +4,7 @@ import os
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HEAD = open(os.path.join(SITE, "tools", "head.html"), encoding="utf-8").read()
-V = "11"
+V = "12"
 TABS = '<script defer src="https://samsm.vercel.app/assets/soft.js"></script>'  # the sliding tabs
 
 # SEO (audit 6 Dec 2026): public address, titles and descriptions per page

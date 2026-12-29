@@ -53,3 +53,26 @@ function filters(el, onChange) {
   });
 }
 
+
+// Credit on copy: nothing shows on the page, but text copied from it carries the author and the link.
+// Short selections, code, diagrams and form fields are left alone so they paste clean.
+document.addEventListener('copy', e => {
+  const sel = getSelection(), text = String(sel);
+  if (!e.clipboardData || e.defaultPrevented || !sel.rangeCount || text.trim().length < 80) return;
+  const range = sel.getRangeAt(0), node = range.commonAncestorContainer;
+  const el = node.nodeType === 1 ? node : node.parentElement;
+  if (el.closest('pre, code, input, textarea, [contenteditable]')) return;
+  const link = document.querySelector('link[rel="canonical"]')?.href || location.href.split('#')[0];
+  const box = document.createElement('div');
+  box.append(range.cloneContents());
+  box.querySelectorAll('script, style').forEach(x => x.remove());
+  box.querySelectorAll('a[href]').forEach(a => { a.href = a.href; });
+  box.querySelectorAll('img[src]').forEach(i => { i.src = i.src; });
+  const p = document.createElement('p'), a = document.createElement('a');
+  a.href = link; a.textContent = link;
+  p.append('Source: notes by Sameer Shreenivas Mittimani, ', a);
+  box.append(p);
+  e.clipboardData.setData('text/plain', `${text}\n\nSource: notes by Sameer Shreenivas Mittimani, ${link}`);
+  e.clipboardData.setData('text/html', box.innerHTML);
+  e.preventDefault();
+});

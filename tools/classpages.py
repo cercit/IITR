@@ -224,6 +224,8 @@ def write(site, modules, classes, head, v):
              "description": desc, "url": url, "mainEntityOfPage": url, "image": IMAGE,
              "datePublished": c["date"], "dateModified": modified, "inLanguage": "en",
              "author": {"@id": PERSON}, "publisher": {"@id": PERSON},
+             "copyrightHolder": {"@id": PERSON}, "creditText": f"Notes by Sameer Shreenivas Mittimani, {url}",
+             "copyrightNotice": "Notes by Sameer Shreenivas Mittimani. Please credit the author and link to this page when reusing them.",
              "isPartOf": {"@id": ORIGIN + "#website"},
              "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}
         e = html.escape
