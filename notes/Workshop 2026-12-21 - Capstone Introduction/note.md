@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/workshop-2026-12-21-capstone-introduction/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Workshop: The capstone, and a design interview
 
 21 December 2026 · Arun Nandewal, with Rohit as the interviewer · Portal title: "Capstone Introduction Session"

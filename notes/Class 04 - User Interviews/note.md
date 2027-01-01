@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-04-user-interviews/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 04: The art of the user interview
 
 23 July 2026 · Arun Nandewal, with Rohit Roy · Portal title: "Workshop: The Art of the User Interview"

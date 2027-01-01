@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-22-capstone-mentoring-and-image-models/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 22: Project reviews, and how AI makes pictures
 
 25 September 2026 · Arun Nandewal · Portal title: "S1 Project Workshop: Comprehensive Mentoring"

@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-02-day-in-the-life-of-a-pm/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 02: A day in the life of a PM
 
 16 July 2026 · Rohit Roy (J.P. Morgan) and Arun Nandewal (Microsoft) · Portal title: "A Day in the Life: The PM's Toolkit"

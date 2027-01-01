@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/workshop-2026-09-27-prd-writing/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Workshop: Writing a PRD with AI
 
 27 September 2026 · Sunday workshop · Portal title: "How Flipkart's PMs Write PRDs That Actually Ship" (from the plan)

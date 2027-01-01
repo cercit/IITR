@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-30-building-app-uis-with-softr/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 30: A website on top of your database, with Softr
 
 23 October 2026 · Arun Nandewal · Portal title: "Workshop: Building App UIs with Glide"

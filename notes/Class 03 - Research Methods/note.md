@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-03-research-methods/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 03: Research methods for product managers
 
 20 July 2026 · Arun Nandewal, with Rohit Roy · Portal title: "The Researcher's Toolkit & New Product Development"

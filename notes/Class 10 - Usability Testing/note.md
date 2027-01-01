@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-10-usability-testing/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 10: Usability testing
 
 14 August 2026 · Arun Nandewal · Portal title: "Workshop: Usability Testing & Concept Validation"

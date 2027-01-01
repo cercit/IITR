@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-19-growth-loops-and-lifecycle/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 19: Funnels, growth loops and the product life cycle
 
 12 September 2026 · Arun Nandewal · Portal title: "Growth Loops & Product Lifecycles"

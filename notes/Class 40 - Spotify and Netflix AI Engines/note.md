@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 40: Netflix, Spotify, and how RAG works
 
 11 December 2026 · Arun Nandewal · Portal title: "Case Study: Spotify & Netflix AI Engines"

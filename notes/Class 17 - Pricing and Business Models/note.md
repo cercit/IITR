@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-17-pricing-and-business-models/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 17: Pricing
 
 7 September 2026 · Arun Nandewal · Portal title: "Pricing, Packaging & Business Model Analysis"

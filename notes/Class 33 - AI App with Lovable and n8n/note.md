@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 33: A website in front, an AI agent behind
 
 2 November 2026 · Arun Nandewal · Portal title: "AI App Architecture & Build-along: Setup"

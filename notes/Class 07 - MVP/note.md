@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-07-mvp/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 07: The MVP, a first version that works
 
 3 August 2026 · Arun Nandewal · Portal title: "Case Study: The MVP"

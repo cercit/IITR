@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 36: How to test an AI product (evals)
 
 20 November 2026 · Arun Nandewal · Portal title: "Ship & Debug: Final AI App QA & Edge Case Challenge"

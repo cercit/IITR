@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-37-ai-metrics-and-ai-assisted-analytics/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 37: Which numbers to watch in an AI product
 
 23 November 2026 · Arun Nandewal · Portal title: "AI Metrics & AI-Assisted Analytics"

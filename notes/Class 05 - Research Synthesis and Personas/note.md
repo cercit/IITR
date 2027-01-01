@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-05-research-synthesis-and-personas/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 05: From user comments to personas and journeys
 
 27 July 2026 · Arun Nandewal · Portal title: "Workshop: User Research Synthesis: Empathy Mapping, Affinity Clustering & Personas"

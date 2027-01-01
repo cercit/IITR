@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-00-inaugural-session/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 00: The first evening
 
 9 July 2026 · Priyanka (host), Savna Jaikumar, Arun Nandewal, Abdul · Portal title: "Virtual Inaugural Session"

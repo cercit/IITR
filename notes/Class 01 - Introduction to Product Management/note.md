@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-01-introduction-to-product-management/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 01: Product management with AI
 
 13 July 2026 · Prof. Saravana Jaikumar · Portal title: "Introduction to Product Management & the PM Ecosystem"

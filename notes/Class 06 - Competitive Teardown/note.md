@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-06-competitive-teardown/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 06: Competitor research and picking an opportunity
 
 30 July 2026 · Arun Nandewal, with Rohit Roy · Portal title: "Workshop: Competitive Teardown & Opportunity Assessment"

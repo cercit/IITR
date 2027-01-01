@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-13-design-sprint/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 13: From a PRD to a sprint plan
 
 24 August 2026 · Arun Nandewal, with Rohit · Portal title: "Workshop: End-to-End Design Sprint"

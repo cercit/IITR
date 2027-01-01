@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 34: AI product strategy, and Hugging Face
 
 13 November 2026 · Arun Nandewal · Portal title: "Workshop: Build-along: Complete & Ship Your AI App"

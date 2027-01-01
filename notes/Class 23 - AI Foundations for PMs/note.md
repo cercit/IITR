@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-23-ai-foundations-for-pms/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 23: What AI is, and what an AI PM does
 
 28 September 2026 · Arun Nandewal, with Rohit · Portal title: "AI Foundations for Product Managers"

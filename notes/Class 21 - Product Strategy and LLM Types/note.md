@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-21-product-strategy-and-llm-types/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 21: Product strategy, and kinds of AI models
 
 21 September 2026 · Arun Nandewal · Portal title: "What Makes a Great Strategy?"

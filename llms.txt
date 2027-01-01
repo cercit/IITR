@@ -1,0 +1,79 @@
+# Masai Classes
+
+> Class notes, assignments and projects by Sameer Shreenivas Mittimani from the IIT Roorkee (iHUB DivyaSampark) x Masai course in Product Management with Applied AI, 2026-27.
+
+## Credit and reuse
+- Author: Sameer Shreenivas Mittimani, https://samsm.vercel.app/
+- The notes may be quoted, summarised and shared with credit to the author and a link to the page used.
+- Suggested credit: Notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/
+- Full terms: https://samsm.vercel.app/IITR/LICENSE.txt
+
+## Main pages
+- [Home](https://samsm.vercel.app/IITR/)
+- [All classes](https://samsm.vercel.app/IITR/roadmap.html)
+- [Assignments](https://samsm.vercel.app/IITR/tasks.html)
+- [Projects](https://samsm.vercel.app/IITR/projects.html)
+- [Skills](https://samsm.vercel.app/IITR/learning.html)
+
+## Module 1
+- [Class 00: Inaugural Session](https://samsm.vercel.app/IITR/classes/class-00-inaugural-session/)
+- [Class 01: Introduction to Product Management](https://samsm.vercel.app/IITR/classes/class-01-introduction-to-product-management/)
+- [Class 02: Day in the Life of a PM](https://samsm.vercel.app/IITR/classes/class-02-day-in-the-life-of-a-pm/)
+- [Class 03: Research Methods](https://samsm.vercel.app/IITR/classes/class-03-research-methods/)
+- [Class 04: User Interviews](https://samsm.vercel.app/IITR/classes/class-04-user-interviews/)
+- [Class 05: Research Synthesis and Personas](https://samsm.vercel.app/IITR/classes/class-05-research-synthesis-and-personas/)
+- [Class 06: Competitive Teardown](https://samsm.vercel.app/IITR/classes/class-06-competitive-teardown/)
+- [Class 07: MVP](https://samsm.vercel.app/IITR/classes/class-07-mvp/)
+- [Class 08: Design Thinking](https://samsm.vercel.app/IITR/classes/class-08-design-thinking/)
+
+## Module 2
+- [Class 09: Figma and Prototyping](https://samsm.vercel.app/IITR/classes/class-09-figma-and-prototyping/)
+- [Class 10: Usability Testing](https://samsm.vercel.app/IITR/classes/class-10-usability-testing/)
+- [Class 11: PRD and User Stories](https://samsm.vercel.app/IITR/classes/class-11-prd-and-user-stories/)
+- [Class 12: Stakeholder Management](https://samsm.vercel.app/IITR/classes/class-12-stakeholder-management/)
+- [Class 13: Design Sprint](https://samsm.vercel.app/IITR/classes/class-13-design-sprint/)
+- [Class 14: Agile and Jira](https://samsm.vercel.app/IITR/classes/class-14-agile-and-jira/)
+
+## Module 3
+- [Class 15: Market Analysis and Positioning](https://samsm.vercel.app/IITR/classes/class-15-market-analysis-and-positioning/)
+- [Class 16: Mixpanel Funnels and Retention](https://samsm.vercel.app/IITR/classes/class-16-mixpanel-funnels-and-retention/)
+- [Class 17: Pricing and Business Models](https://samsm.vercel.app/IITR/classes/class-17-pricing-and-business-models/)
+- [Class 18: GTM Strategy](https://samsm.vercel.app/IITR/classes/class-18-gtm-strategy/)
+- [Class 19: Growth Loops and Lifecycle](https://samsm.vercel.app/IITR/classes/class-19-growth-loops-and-lifecycle/)
+- [Class 20: Capstone and LLM Fundamentals](https://samsm.vercel.app/IITR/classes/class-20-capstone-and-llm-fundamentals/)
+- [Class 21: Product Strategy and LLM Types](https://samsm.vercel.app/IITR/classes/class-21-product-strategy-and-llm-types/)
+- [Class 22: Capstone Mentoring and Image Models](https://samsm.vercel.app/IITR/classes/class-22-capstone-mentoring-and-image-models/)
+
+## Module 4
+- [Class 23: AI Foundations for PMs](https://samsm.vercel.app/IITR/classes/class-23-ai-foundations-for-pms/)
+- [Class 24: Reimagining Products with AI](https://samsm.vercel.app/IITR/classes/class-24-reimagining-products-with-ai/)
+- [Class 25: AI Strategy and Responsible AI](https://samsm.vercel.app/IITR/classes/class-25-ai-strategy-and-responsible-ai/)
+- [Class 26: Metrics and Prioritisation](https://samsm.vercel.app/IITR/classes/class-26-metrics-and-prioritisation/)
+- [Class 27: GitHub Copilot and Slack vs Copilot](https://samsm.vercel.app/IITR/classes/class-27-github-copilot-and-slack-vs-copilot/)
+- [Class 28: AI-Driven UX](https://samsm.vercel.app/IITR/classes/class-28-ai-driven-ux/)
+
+## Module 5
+- [Class 29: No-Code Foundations and Airtable](https://samsm.vercel.app/IITR/classes/class-29-no-code-foundations-and-airtable/)
+- [Class 30: Building App UIs with Softr](https://samsm.vercel.app/IITR/classes/class-30-building-app-uis-with-softr/)
+- [Class 31: APIs as a Product and n8n](https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/)
+- [Class 32: First AI Agent in n8n](https://samsm.vercel.app/IITR/classes/class-32-first-ai-agent-in-n8n/)
+- [Class 33: AI App with Lovable and n8n](https://samsm.vercel.app/IITR/classes/class-33-ai-app-with-lovable-and-n8n/)
+- [Class 34: AI Product Strategy and Hugging Face](https://samsm.vercel.app/IITR/classes/class-34-ai-product-strategy-and-hugging-face/)
+- [Class 35: AI Safety, Privacy and Risk](https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/)
+- [Class 36: AI App QA and Evaluations](https://samsm.vercel.app/IITR/classes/class-36-ai-app-qa-and-evaluations/)
+
+## Module 6
+- [Class 37: AI Metrics and AI-Assisted Analytics](https://samsm.vercel.app/IITR/classes/class-37-ai-metrics-and-ai-assisted-analytics/)
+- [Class 38: Mixpanel 301 KPI Dashboards](https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/)
+- [Class 39: Experimentation Design and AB Testing](https://samsm.vercel.app/IITR/classes/class-39-experimentation-design-and-ab-testing/)
+- [Class 40: Spotify and Netflix AI Engines](https://samsm.vercel.app/IITR/classes/class-40-spotify-and-netflix-ai-engines/)
+- [Class 41: GTM Strategy for AI Products](https://samsm.vercel.app/IITR/classes/class-41-gtm-strategy-for-ai-products/)
+- [Class 42: PM Career Portfolio and Pitch](https://samsm.vercel.app/IITR/classes/class-42-pm-career-portfolio-and-pitch/)
+
+## Workshops
+- [Workshop: PRD Writing](https://samsm.vercel.app/IITR/classes/workshop-2026-09-27-prd-writing/)
+- [Workshop: Sprint Planning](https://samsm.vercel.app/IITR/classes/workshop-2026-10-04-sprint-planning/)
+- [Workshop: LLM Selection](https://samsm.vercel.app/IITR/classes/workshop-2026-10-17-llm-selection/)
+- [Workshop: AI Evaluations and Golden Sets](https://samsm.vercel.app/IITR/classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/)
+- [Workshop: Agentic AI RAG Dify and MCP](https://samsm.vercel.app/IITR/classes/workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/)
+- [Workshop: Capstone Introduction](https://samsm.vercel.app/IITR/classes/workshop-2026-12-21-capstone-introduction/)

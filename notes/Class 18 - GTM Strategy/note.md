@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-18-gtm-strategy/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 18: Go-to-market strategy
 
 11 September 2026 · Arun Nandewal · Portal title: "GTM Strategy"

@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-28-ai-driven-ux/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 28: Designing AI products that people trust
 
 16 October 2026 · Arun Nandewal · Portal title: "AI-Driven UX Design & Ethical AI Interfaces"

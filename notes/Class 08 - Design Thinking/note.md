@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-08-design-thinking/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 08: Design thinking for product managers
 
 6 August 2026 · Prof. Saravana Jaikumar · Portal title: "Design Thinking for PMs"

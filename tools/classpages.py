@@ -204,7 +204,7 @@ def write(site, modules, classes, head, v):
     urls = []
     for i, c in enumerate(lst):
         with open(os.path.join(site, "notes", c["slug"], "note.md"), encoding="utf-8") as fh:
-            md = fh.read()
+            md = re.sub(r"\A<!-- Credit:.*?-->\s*", "", fh.read())  # the credit line is for copies of the file, not for the page
         md_body = re.sub(r"\A\s*# .*\n", "", md)  # the page header carries the title (one h1 per page)
         url = f"{ORIGIN}classes/{c['page']}/"
         urls.append(url)
@@ -224,7 +224,7 @@ def write(site, modules, classes, head, v):
              "description": desc, "url": url, "mainEntityOfPage": url, "image": IMAGE,
              "datePublished": c["date"], "dateModified": modified, "inLanguage": "en",
              "author": {"@id": PERSON}, "publisher": {"@id": PERSON},
-             "copyrightHolder": {"@id": PERSON}, "creditText": f"Notes by Sameer Shreenivas Mittimani, {url}",
+             "license": "https://samsm.vercel.app/IITR/LICENSE.txt", "copyrightHolder": {"@id": PERSON}, "creditText": f"Notes by Sameer Shreenivas Mittimani, {url}",
              "copyrightNotice": "Notes by Sameer Shreenivas Mittimani. Please credit the author and link to this page when reusing them.",
              "isPartOf": {"@id": ORIGIN + "#website"},
              "about": "IIT Roorkee x Masai Future-Ready Product Management with Applied AI course"}]}
@@ -246,7 +246,6 @@ def write(site, modules, classes, head, v):
 <meta property="og:image" content="{IMAGE}">
 <meta property="og:site_name" content="Masai Classes">
 <meta property="article:published_time" content="{c['date']}">
-<meta name="author" content="Sameer Shreenivas Mittimani">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>

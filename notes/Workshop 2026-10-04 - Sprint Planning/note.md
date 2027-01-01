@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/workshop-2026-10-04-sprint-planning/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Workshop: From a PRD to a sprint
 
 4 October 2026 · Sunday workshop · Title of the guide: "PRD to Sprint Backlog"

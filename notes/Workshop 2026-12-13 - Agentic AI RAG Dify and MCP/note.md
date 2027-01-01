@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/workshop-2026-12-13-agentic-ai-rag-dify-and-mcp/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Workshop: Build a bot that answers from your resume
 
 13 December 2026 · Arun Nandewal · Portal title: "Agentic AI for Product Managers: RAG, Dify and MCP"

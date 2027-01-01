@@ -103,6 +103,12 @@ for r in rows:
         t = re.sub(r"(?<=[.\n])[^.\n|]*\bwith my class work\.", "", read(np))
         with open(np, "w", encoding="utf-8") as f:
             f.write(t)
+    if has:  # hidden credit on top of the note file, so a copy from the repo carries the author; classpages.py leaves it out of the page
+        np = os.path.join(notes_dir, slug, "note.md")
+        t, when = read(np), os.path.getmtime(np)
+        with open(np, "w", encoding="utf-8") as f:
+            f.write(f"<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/{PAGE_SLUG(folder)}/ . Share with this credit and link; terms in LICENSE.txt -->\n\n" + t)
+        os.utime(np, (when, when))  # the page shows the note's own date
     st = assign.get(key, [])
     if not st:
         a = "none"

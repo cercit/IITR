@@ -11,3 +11,7 @@ Update:
 - Bump `?v=` in `tools/pages.py` and `tools/head.html` after any CSS or JS change.
 
 Layout plan: `LAYOUT-PLAN.md`.
+
+## Licence
+
+Notes, drawings and project work by Sameer Shreenivas Mittimani. Share them with credit and a link; see [LICENSE.txt](LICENSE.txt).

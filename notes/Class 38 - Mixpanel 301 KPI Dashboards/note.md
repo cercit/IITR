@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-38-mixpanel-301-kpi-dashboards/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 38: Dashboards in Mixpanel and Google Analytics
 
 4 December 2026 · Arun Nandewal · Portal title: "Workshop: Mixpanel 301: KPI Dashboards"

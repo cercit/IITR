@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-12-stakeholder-management/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 12: Finishing the PRD, and working with people
 
 21 August 2026 · Arun Nandewal · Portal title: "Stakeholder Management: Communication, Alignment & Case Study"

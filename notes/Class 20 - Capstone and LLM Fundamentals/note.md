@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-20-capstone-and-llm-fundamentals/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 20: The HireMate project, and how an LLM works
 
 18 September 2026 · Arun Nandewal · Portal title: "S1 Capstone Project Briefing"

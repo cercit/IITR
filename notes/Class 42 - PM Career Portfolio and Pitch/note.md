@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-42-pm-career-portfolio-and-pitch/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 42: The product interview
 
 18 December 2026 · Arun Nandewal · Portal title: "Workshop: PM Career, Portfolio & Pitch"

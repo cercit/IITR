@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-41-gtm-strategy-for-ai-products/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 41: How to sell and price an AI product, and MCP
 
 14 December 2026 · Arun Nandewal · Portal title: "GTM Strategy for AI Products"

@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-35-ai-safety-privacy-and-risk/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 35: Private data, made-up facts, and how to check AI
 
 16 November 2026 · Sarvana Jaikumar · Portal title: "AI Safety, Privacy & Risk Assessment Workshop"

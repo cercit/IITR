@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-14-agile-and-jira/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 14: Agile and Jira
 
 27 August 2026 · Saravana Jaikumar · Portal title: "Agile in Practice: Jira Ceremonies & Execution"

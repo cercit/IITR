@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/workshop-2026-11-29-ai-evaluations-and-golden-sets/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Workshop: Golden sets and testing an AI bot
 
 29 November 2026 · Arun Nandewal · Portal title: "Testing AI Product Evaluations & Golden Sets"

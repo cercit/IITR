@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-26-metrics-and-prioritisation/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 26: Metrics, and deciding what to build first
 
 9 October 2026 · Arun Nandewal, with Rohit · Portal title: "Workshop: AI-Powered Ideation & PRD Drafting"

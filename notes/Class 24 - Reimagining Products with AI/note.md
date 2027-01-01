@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-24-reimagining-products-with-ai/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 24: Writing prompts that work again and again
 
 2 October 2026 · Arun Nandewal, with Rohit · Portal title: "Workshop: Re-imagining Products with an AI Lens"

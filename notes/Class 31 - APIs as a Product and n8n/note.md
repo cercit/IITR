@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-31-apis-as-a-product-and-n8n/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 31: APIs, and your first n8n flows
 
 26 October 2026 · Arun Nandewal · Portal title: "APIs-as-a-Product & Automation with Zapier"

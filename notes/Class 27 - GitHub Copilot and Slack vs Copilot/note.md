@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-27-github-copilot-and-slack-vs-copilot/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 27: Build something with GitHub Copilot
 
 12 October 2026 · Arun Nandewal · Portal title: "AI Product Teardown: Slack AI vs. Microsoft Copilot"

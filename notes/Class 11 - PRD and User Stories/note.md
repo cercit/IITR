@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-11-prd-and-user-stories/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 11: Writing a PRD, part one
 
 17 August 2026 · Arun Nandewal · Portal title: "From Research to Requirements: PRD & User Stories"

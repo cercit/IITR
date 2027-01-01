@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-29-no-code-foundations-and-airtable/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 29: No-code tools, and a database in Airtable
 
 19 October 2026 · Arun Nandewal · Portal title: "No-Code Foundations & Database Design with Airtable"

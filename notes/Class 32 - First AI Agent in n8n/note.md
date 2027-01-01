@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-32-first-ai-agent-in-n8n/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 32: First AI agent in n8n
 
 30 October 2026 · Arun Nandewal · Portal title: "Workshop: Connecting the OpenAI API (No-Code)". The class used Google's Gemini instead of OpenAI.

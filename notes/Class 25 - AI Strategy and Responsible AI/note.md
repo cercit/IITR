@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-25-ai-strategy-and-responsible-ai/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 25: Choosing the right AI model
 
 5 October 2026 · Arun Nandewal · Portal title: "AI Strategy, Research Acceleration & Responsible AI"

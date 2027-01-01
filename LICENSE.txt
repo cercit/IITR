@@ -1,0 +1,23 @@
+Copyright (c) 2026-2027 Sameer Shreenivas Mittimani. All rights reserved, except as allowed below.
+
+These are my class notes, drawings and project work, published at
+https://samsm.vercel.app/IITR/
+
+You may read, quote, share and translate them, in full or in part, if you:
+
+1. credit the author by name: Sameer Shreenivas Mittimani,
+2. link to the page you took it from, or to https://samsm.vercel.app/IITR/, and
+3. say so if you changed anything.
+
+This also applies when an AI tool or other software copies, rewrites or summarises them for you.
+
+You may not sell them, present them as your own work, or remove the credit,
+without my written permission.
+
+Some material here belongs to other people: course content from Masai, iHUB DivyaSampark
+(IIT Roorkee) and the instructors, and the names, logos, screenshots, photos, quotes and fonts
+of others. It stays theirs, and this licence does not cover it.
+
+The notes are shared as they are, with no promise that they are complete or correct.
+
+Contact: samsm@outlook.in

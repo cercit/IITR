@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/workshop-2026-10-17-llm-selection/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Workshop: Which AI model for the job?
 
 17 October 2026 · Sunday workshop · Title of the guide: "LLM Selection, Fine Tuning, Benchmarks"

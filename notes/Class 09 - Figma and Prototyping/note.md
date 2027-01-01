@@ -1,3 +1,5 @@
+<!-- Credit: notes by Sameer Shreenivas Mittimani, https://samsm.vercel.app/IITR/classes/class-09-figma-and-prototyping/ . Share with this credit and link; terms in LICENSE.txt -->
+
 # Class 09: From a pen sketch to a prototype
 
 10 August 2026 · Arun Nandewal · Portal title: "Workshop: Figma Essentials: Wireframing to Prototyping"
